@@ -28,6 +28,8 @@ const links = {
   austrianMonitorRepo:
     "https://github.com/JimBLogic/AustrianBusinessCycleMonitor",
   homelab: "https://github.com/JimBLogic/defensive-homelab-blue-team",
+  homelabEvidence: "https://github.com/JimBLogic/defensive-homelab-blue-team/pull/18",
+  interactiveLab: "https://lab.jimblogic.chatgpt.site/",
   portfolio: "https://github.com/JimBLogic/jimblogic.github.io",
   blueTeam:
     "https://github.com/JimBLogic/Security-Blue-Team-Learning-Journey-Certificates",
@@ -147,15 +149,15 @@ const content = {
           summary:
             "An automated, source-backed daily threat-intelligence brief that collects public advisories, scores and curates defensive signals, validates its own outputs and publishes an auditable report.",
           metrics: [
-            ["24 h", "rolling coverage"],
+            ["48 h", "NVD publication window"],
             ["CVE", "KEV + EPSS context"],
-            ["3", "core sources monitored"],
+            ["2", "core sources for closure"],
           ],
           notes: [
-            "GitHub Actions pipeline with safe publishing",
+            "ChatGPT Sites collection with verified daily closures",
             "CISA KEV · NVD · FIRST EPSS · stateful CVE tracking",
             "State transitions, correlation and prioritisation",
-            "Source health, explicit degradation and publication SLO monitoring",
+            "Source health, explicit degradation and durable closure evidence",
           ],
           pipeline: {
             label: "Auditable daily pipeline",
@@ -163,7 +165,7 @@ const content = {
               ["01", "Collect", "Official advisories + defensive sources"],
               ["02", "Validate", "Schema, freshness and source quorum"],
               ["03", "Prioritise", "CVE · KEV · EPSS · analyst context"],
-              ["04", "Publish", "Checked report + portfolio snapshot"],
+              ["04", "Publish", "Persisted report + closure evidence"],
             ],
           },
           href: links.cyberDailyLab,
@@ -176,7 +178,7 @@ const content = {
           kicker: "Linux + containers + monitoring",
           title: "Defensive Homelab",
           summary:
-            "Reproducible security lab with a real WSL2 / Docker Desktop LITE pilot: four running services, Prometheus targets and Grafana checks. Filesystem telemetry and manual controls remain incomplete; Raspberry Pi is not tested.",
+            "Reproducible security lab with a real WSL2 / Docker Desktop LITE pilot: four running services, Prometheus targets and Grafana checks. FS-001 filesystem telemetry recovered and was verified in WSL2; Raspberry Pi has not been tested.",
           metrics: [
             ["4/4", "services running"],
             ["2/2", "Prometheus UP"],
@@ -186,11 +188,11 @@ const content = {
             "Configuration for Prometheus, Grafana, Node Exporter and Uptime Kuma",
             "Local-first exposure and least-privilege decisions",
             "Sanitized documentation and trust boundaries",
-            "DEGRADED: filesystem metrics and manual review pending; Raspberry Pi NOT TESTED",
+            "FS-001 spot check: 9 size and 9 available filesystem series recovered; no claim of sustained reliability",
           ],
           href: links.homelab,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.homelabEvidence,
+          secondaryLabel: "View FS-001 evidence",
           featured: false,
         },
         {
@@ -218,8 +220,8 @@ const content = {
             targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
           },
           href: links.portfolio,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.interactiveLab,
+          secondaryLabel: "Explore the 3D Lab",
           featured: false,
         },
         {
@@ -227,7 +229,7 @@ const content = {
           kicker: "Economics + data provenance + product thinking",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, runs on ChatGPT Sites.",
+            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, is a private research project on Sites.",
           metrics: [
             ["3", "analytical pillars"],
             ["MACRO", "economic indicators"],
@@ -504,7 +506,7 @@ const content = {
       degraded: "Estado del pipeline disponible",
       assessed: "novedades analizadas",
       threshold: "sobre el umbral",
-      sources: "fuentes principales sanas",
+      sources: "fuentes núcleo del cierre sanas",
       updated: "ACTUALIZADO",
     },
     scan: {
@@ -535,15 +537,15 @@ const content = {
           summary:
             "Un informe diario de inteligencia de amenazas, automatizado y basado en fuentes, que recopila avisos públicos, puntúa y selecciona señales defensivas, valida sus salidas y publica un resultado auditable.",
           metrics: [
-            ["24 h", "cobertura móvil"],
+            ["48 h", "ventana de publicación NVD"],
             ["CVE", "contexto KEV + EPSS"],
-            ["3", "fuentes principales"],
+            ["2", "fuentes núcleo del cierre"],
           ],
           notes: [
-            "Pipeline de GitHub Actions con publicación segura",
+            "Recopilación en ChatGPT Sites con cierres diarios verificables",
             "CISA KEV · NVD · FIRST EPSS · seguimiento persistente de CVE",
             "Transiciones de estado, correlación y priorización",
-            "Salud de fuentes, degradación explícita y seguimiento del SLO",
+            "Salud de fuentes, degradación explícita y evidencia del cierre guardado",
           ],
           pipeline: {
             label: "Pipeline diario auditable",
@@ -551,7 +553,7 @@ const content = {
               ["01", "Recopilar", "Avisos oficiales + fuentes defensivas"],
               ["02", "Validar", "Esquema, actualidad y cuórum de fuentes"],
               ["03", "Priorizar", "CVE · KEV · EPSS · contexto analista"],
-              ["04", "Publicar", "Informe validado + snapshot del portfolio"],
+              ["04", "Publicar", "Informe guardado + evidencia del cierre"],
             ],
           },
           href: links.cyberDailyLab,
@@ -564,7 +566,7 @@ const content = {
           kicker: "Linux + contenedores + monitorización",
           title: "Homelab defensivo",
           summary:
-            "Laboratorio de seguridad reproducible con piloto LITE real en WSL2 / Docker Desktop: cuatro servicios activos, targets de Prometheus y comprobaciones de Grafana. Quedan pendientes telemetría de filesystem y controles manuales; Raspberry Pi no probado.",
+            "Laboratorio de seguridad reproducible con piloto LITE real en WSL2 / Docker Desktop: cuatro servicios activos, targets de Prometheus y comprobaciones de Grafana. La telemetría de almacenamiento FS-001 se recuperó y verificó en WSL2; Raspberry Pi sigue sin probar.",
           metrics: [
             ["4/4", "servicios activos"],
             ["2/2", "Prometheus UP"],
@@ -574,11 +576,11 @@ const content = {
             "Configuración de Prometheus, Grafana, Node Exporter y Uptime Kuma",
             "Exposición local y decisiones de mínimo privilegio",
             "Documentación saneada y límites de confianza",
-            "DEGRADED: filesystem y revisión manual pendientes; Raspberry Pi NOT TESTED",
+            "Comprobación puntual FS-001: recuperadas 9 series de tamaño y 9 de espacio libre; no demuestra estabilidad sostenida",
           ],
           href: links.homelab,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.homelabEvidence,
+          secondaryLabel: "Ver evidencia FS-001",
           featured: false,
         },
         {
@@ -606,8 +608,8 @@ const content = {
             targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
           },
           href: links.portfolio,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.interactiveLab,
+          secondaryLabel: "Explorar el Lab 3D",
           featured: false,
         },
         {
@@ -615,7 +617,7 @@ const content = {
           kicker: "Economía + procedencia de datos + producto",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, se opera desde ChatGPT Sites.",
+            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, está en fase de investigación privada en Sites.",
           metrics: [
             ["3", "pilares analíticos"],
             ["MACRO", "indicadores económicos"],
@@ -892,7 +894,7 @@ const content = {
       degraded: "Estat del pipeline disponible",
       assessed: "novetats analitzades",
       threshold: "sobre el llindar",
-      sources: "fonts principals sanes",
+      sources: "fonts nucli del tancament sanes",
       updated: "ACTUALITZAT",
     },
     scan: {
@@ -923,15 +925,15 @@ const content = {
           summary:
             "Un informe diari d’intel·ligència d’amenaces, automatitzat i basat en fonts, que recopila avisos públics, puntua i selecciona senyals defensius, valida els resultats i publica un informe auditable.",
           metrics: [
-            ["24 h", "cobertura mòbil"],
+            ["48 h", "finestra de publicació NVD"],
             ["CVE", "context KEV + EPSS"],
-            ["3", "fonts principals"],
+            ["2", "fonts nucli del tancament"],
           ],
           notes: [
-            "Pipeline de GitHub Actions amb publicació segura",
+            "Recopilació a ChatGPT Sites amb tancaments diaris verificables",
             "CISA KEV · NVD · FIRST EPSS · seguiment persistent de CVE",
             "Transicions d’estat, correlació i priorització",
-            "Salut de fonts, degradació explícita i seguiment de l’SLO",
+            "Salut de fonts, degradació explícita i evidència del tancament desat",
           ],
           pipeline: {
             label: "Pipeline diari auditable",
@@ -939,7 +941,7 @@ const content = {
               ["01", "Recopilar", "Avisos oficials + fonts defensives"],
               ["02", "Validar", "Esquema, actualitat i quòrum de fonts"],
               ["03", "Prioritzar", "CVE · KEV · EPSS · context analista"],
-              ["04", "Publicar", "Informe validat + snapshot del portfolio"],
+              ["04", "Publicar", "Informe desat + evidència del tancament"],
             ],
           },
           href: links.cyberDailyLab,
@@ -952,7 +954,7 @@ const content = {
           kicker: "Linux + contenidors + monitoratge",
           title: "Homelab defensiu",
           summary:
-            "Laboratori de seguretat reproduïble amb pilot LITE real a WSL2 / Docker Desktop: quatre serveis actius, targets de Prometheus i comprovacions de Grafana. Resten pendents telemetria de filesystem i controls manuals; Raspberry Pi no provat.",
+            "Laboratori de seguretat reproduïble amb pilot LITE real a WSL2 / Docker Desktop: quatre serveis actius, targets de Prometheus i comprovacions de Grafana. La telemetria d’emmagatzematge FS-001 es va recuperar i verificar a WSL2; Raspberry Pi encara no s’ha provat.",
           metrics: [
             ["4/4", "serveis actius"],
             ["2/2", "Prometheus UP"],
@@ -962,11 +964,11 @@ const content = {
             "Configuració de Prometheus, Grafana, Node Exporter i Uptime Kuma",
             "Exposició local i decisions de mínim privilegi",
             "Documentació sanejada i límits de confiança",
-            "DEGRADED: filesystem i revisió manual pendents; Raspberry Pi NOT TESTED",
+            "Comprovació puntual FS-001: recuperades 9 sèries de mida i 9 d’espai lliure; no demostra estabilitat sostinguda",
           ],
           href: links.homelab,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.homelabEvidence,
+          secondaryLabel: "Veure evidència FS-001",
           featured: false,
         },
         {
@@ -994,8 +996,8 @@ const content = {
             targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
           },
           href: links.portfolio,
-          secondaryHref: "",
-          secondaryLabel: "",
+          secondaryHref: links.interactiveLab,
+          secondaryLabel: "Explorar el Lab 3D",
           featured: false,
         },
         {
@@ -1003,7 +1005,7 @@ const content = {
           kicker: "Economia + procedència de dades + producte",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, s’opera des de ChatGPT Sites.",
+            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, és un projecte de recerca privat a Sites.",
           metrics: [
             ["3", "pilars analítics"],
             ["MACRO", "indicadors econòmics"],

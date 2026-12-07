@@ -23,6 +23,12 @@ const labConfig = {
   },
 } as const;
 
+const closureEvidence = {
+  en: { title: "SOC case study: a verifiable closure", text: "On 7 December 2026 at 05:02:45 (Menorca), Sites confirmed a persisted daily report with CISA KEV and NVD complete. A later check did not publish a second edition. EPSS provides probability context, not confirmation of exploitation.", link: "Check the latest closure status" },
+  es: { title: "Caso SOC: un cierre verificable", text: "El 7 de diciembre de 2026 a las 05:02:45 (Menorca), Sites confirmó un informe diario guardado con CISA KEV y NVD completos. Una comprobación posterior no publicó otra edición. EPSS aporta una estimación, no confirma explotación.", link: "Comprobar el estado del último cierre" },
+  ca: { title: "Cas SOC: un tancament verificable", text: "El 7 de desembre de 2026 a les 05:02:45 (Menorca), Sites va confirmar un informe diari desat amb CISA KEV i NVD complets. Una comprovació posterior no va publicar una altra edició. EPSS aporta una estimació, no confirma explotació.", link: "Comprovar l’estat de l’últim tancament" },
+} as const;
+
 const copy = {
   en: {
     skip: "Skip to project",
@@ -56,7 +62,7 @@ const copy = {
     projectsCopy: {
       cyberdailylog: {
         title: "CyberDailyLog",
-        eyebrow: "Threat intelligence",
+        eyebrow: "Blue Team intelligence system",
         statement:
           "From source validation to an analyst-ready daily defensive brief.",
         intro:
@@ -66,8 +72,8 @@ const copy = {
         insideItems: [
           "CISA KEV, NVD and FIRST EPSS; stateful CVE tracking",
           "State transitions, source health and explicit degradation",
-          "Thirty-day history plus JSON/CSV exports",
-          "Publication SLO monitoring and reproducible reports",
+          "Observed Sites history, with JSON/CSV exports",
+          "Closure confirmed by CISA + NVD coverage, persistence and publication ID",
         ],
         reviewItems: [
           "Check the timestamp and source quorum",
@@ -78,19 +84,19 @@ const copy = {
         boundaryText:
           "A defensive research and learning project. It supports analyst review; it does not replace organisational telemetry, enrichment or human escalation decisions.",
         metrics: [
-          ["24 h", "rolling window"],
+          ["48 h", "NVD publication window"],
           ["CVE", "KEV + EPSS"],
-          ["3", "core sources"],
+          ["2", "core sources for closure"],
         ],
         accessTitle: "The working system, one click away",
         accessLead:
           "This page is only a short project brief. Continue to the real deployed dashboard for the complete experience.",
         findText:
-          "A live 24-hour defensive brief, qualified developments, source health, a 30-day history, watchlists and JSON/CSV exports.",
+          "A daily defensive brief, source health, observed history, watchlists and JSON/CSV exports.",
         showsText:
           "Source validation, Python automation, data normalisation, prioritisation, documentation and bilingual product delivery.",
         relationshipText:
-          "A threat-intelligence and security automation project supporting my wider cybersecurity practice, from offensive vulnerability research to defensive prioritisation and reporting.",
+          "My main Blue Team experimentation project. It turns daily learning into an auditable analyst workflow supporting my wider cybersecurity and vulnerability-analysis practice.",
         accessItems: [
           ["Live dashboard", "Qualified developments, history and source health"],
           ["Public evidence", "Exports, methodology and source repository"],
@@ -103,7 +109,7 @@ const copy = {
         statement:
           "A transparent macro lens for liquidity, credit and business-cycle conditions.",
         intro:
-          "Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, runs on ChatGPT Sites.",
+          "An educational macro dashboard originally automated with GitHub Actions. ABCM is now a read-only archive on ChatGPT Sites; BrangeCycle is its successor and remains in private research.",
         purposeText:
           "Organise macro signals through an Austrian-economics framework while preserving the distinction between observed data, interpretation and educational context.",
         insideItems: [
@@ -123,11 +129,11 @@ const copy = {
         metrics: [
           ["3", "signal pillars"],
           ["MACRO", "economic indicators"],
-          ["ARCHIVE", "historical data"],
+          ["ARCHIVE", "read-only archive"],
         ],
-        accessTitle: "Explore the historical archive",
+        accessTitle: "Open the historical archive",
         accessLead:
-          "The deployed archive preserves the historical readings, data sources and methodology.",
+          "Open the last saved edition to review its data and methodology. ABCM no longer refreshes.",
         findText:
           "Macro indicators organised around liquidity, credit, productive activity and market structure, with source health and methodology visible.",
         showsText:
@@ -135,9 +141,9 @@ const copy = {
         relationshipText:
           "A personal interest in Austrian economics turned into a technical product. It shows that I can apply rigorous data and product thinking beyond a single domain.",
         accessItems: [
-          ["Historical archive", "Macro indicators, cycle signals and data health"],
+          ["Historical archive", "Last saved indicators, cycle signals and source context"],
           ["Public evidence", "Methodology, source states and repository"],
-          ["Review order", "Freshness → pillars → divergences"],
+          ["Review order", "Archive dates → pillars → divergences"],
         ],
       },
     },
@@ -174,7 +180,7 @@ const copy = {
     projectsCopy: {
       cyberdailylog: {
         title: "CyberDailyLog",
-        eyebrow: "Inteligencia de amenazas",
+        eyebrow: "Sistema de inteligencia Blue Team",
         statement:
           "De la validación de fuentes a un informe defensivo diario listo para el analista.",
         intro:
@@ -184,8 +190,8 @@ const copy = {
         insideItems: [
           "CISA KEV, NVD y FIRST EPSS; seguimiento persistente de CVE",
           "Transiciones de estado, salud de fuentes y degradación explícita",
-          "Histórico de 30 días y exportación JSON/CSV",
-          "Seguimiento del SLO de publicación e informes reproducibles",
+          "Histórico observado en Sites y exportación JSON/CSV",
+          "Cierre comprobado con cobertura CISA + NVD, persistencia e identificador",
         ],
         reviewItems: [
           "Comprobar timestamp y cuórum de fuentes",
@@ -196,19 +202,19 @@ const copy = {
         boundaryText:
           "Proyecto defensivo de investigación y aprendizaje. Ayuda a la revisión del analista; no sustituye telemetría interna, enriquecimiento ni decisiones humanas de escalado.",
         metrics: [
-          ["24 h", "ventana móvil"],
+          ["48 h", "ventana de publicación NVD"],
           ["CVE", "KEV + EPSS"],
-          ["3", "fuentes núcleo"],
+          ["2", "fuentes núcleo del cierre"],
         ],
         accessTitle: "El sistema real, a un clic",
         accessLead:
           "Esta página es solo un resumen breve. Continúa al dashboard real desplegado para ver la experiencia completa.",
         findText:
-          "Un informe defensivo vivo de 24 horas, novedades cualificadas, salud de fuentes, histórico de 30 días, watchlists y exportaciones JSON/CSV.",
+          "Un informe defensivo diario, salud de fuentes, histórico observado, listas de seguimiento y exportación JSON/CSV.",
         showsText:
           "Validación de fuentes, automatización con Python, normalización de datos, priorización, documentación y entrega bilingüe de producto.",
         relationshipText:
-          "Proyecto de inteligencia de amenazas y automatización que complementa mi formación en ciberseguridad, desde el análisis de vulnerabilidades hasta la priorización defensiva y la elaboración de informes.",
+          "Mi principal proyecto de experimentación Blue Team. Convierte el aprendizaje diario en un flujo de analista auditable y que complementa mi práctica en ciberseguridad y análisis de vulnerabilidades.",
         accessItems: [
           ["Dashboard en vivo", "Novedades cualificadas, histórico y salud de fuentes"],
           ["Evidencia pública", "Exportaciones, metodología y repositorio"],
@@ -221,7 +227,7 @@ const copy = {
         statement:
           "Una lente macro transparente para liquidez, crédito y condiciones del ciclo económico.",
         intro:
-          "Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, se opera desde ChatGPT Sites.",
+          "Monitor macroeconómico educativo que automaticé con GitHub Actions. Hoy ABCM es un archivo de solo lectura en ChatGPT Sites y su sucesor, BrangeCycle, sigue en investigación privada.",
         purposeText:
           "Organizar señales macro mediante un marco de economía austriaca, manteniendo la distinción entre datos observados, interpretación y contexto educativo.",
         insideItems: [
@@ -241,11 +247,11 @@ const copy = {
         metrics: [
           ["3", "pilares de señal"],
           ["MACRO", "indicadores económicos"],
-          ["ARCHIVO", "datos históricos"],
+          ["ARCHIVO", "archivo de solo lectura"],
         ],
-        accessTitle: "Explora el archivo histórico",
+        accessTitle: "Abrir el archivo histórico",
         accessLead:
-          "El archivo conserva las lecturas históricas, las fuentes y la metodología.",
+          "Consulta la última edición guardada, sus datos y metodología. ABCM ya no se actualiza.",
         findText:
           "Indicadores macro organizados en torno a liquidez, crédito, actividad productiva y estructura de mercado, con salud de fuentes y metodología visibles.",
         showsText:
@@ -253,9 +259,9 @@ const copy = {
         relationshipText:
           "Un interés personal por la economía austriaca convertido en producto técnico. Demuestra que aplico rigor de datos y criterio de producto más allá de un único ámbito.",
         accessItems: [
-          ["Archivo histórico", "Indicadores macro, señales de ciclo y salud de datos"],
+          ["Archivo histórico", "Indicadores, señales de ciclo y fuentes de la última edición"],
           ["Evidencia pública", "Metodología, estados de fuentes y repositorio"],
-          ["Orden de revisión", "Actualidad → pilares → divergencias"],
+          ["Orden de revisión", "Fechas del archivo → pilares → divergencias"],
         ],
       },
     },
@@ -292,7 +298,7 @@ const copy = {
     projectsCopy: {
       cyberdailylog: {
         title: "CyberDailyLog",
-        eyebrow: "Intel·ligència d’amenaces",
+        eyebrow: "Sistema d’intel·ligència Blue Team",
         statement:
           "De la validació de fonts a un informe defensiu diari llest per a l’analista.",
         intro:
@@ -302,8 +308,8 @@ const copy = {
         insideItems: [
           "CISA KEV, NVD i FIRST EPSS; seguiment persistent de CVE",
           "Transicions d’estat, salut de fonts i degradació explícita",
-          "Històric de 30 dies i exportació JSON/CSV",
-          "Seguiment de l’SLO de publicació i informes reproduïbles",
+          "Històric observat a Sites i exportació JSON/CSV",
+          "Tancament comprovat amb cobertura CISA + NVD, persistència i identificador",
         ],
         reviewItems: [
           "Comprovar timestamp i quòrum de fonts",
@@ -314,19 +320,19 @@ const copy = {
         boundaryText:
           "Projecte defensiu de recerca i aprenentatge. Ajuda la revisió de l’analista; no substitueix telemetria interna, enriquiment ni decisions humanes d’escalat.",
         metrics: [
-          ["24 h", "finestra mòbil"],
+          ["48 h", "finestra de publicació NVD"],
           ["CVE", "KEV + EPSS"],
-          ["3", "fonts nucli"],
+          ["2", "fonts nucli del tancament"],
         ],
         accessTitle: "El sistema real, a un clic",
         accessLead:
           "Aquesta pàgina és només un resum breu. Continua al dashboard real desplegat per veure l’experiència completa.",
         findText:
-          "Un informe defensiu viu de 24 hores, novetats qualificades, salut de fonts, històric de 30 dies, watchlists i exportacions JSON/CSV.",
+          "Un informe defensiu diari, salut de fonts, històric observat, llistes de seguiment i exportació JSON/CSV.",
         showsText:
           "Validació de fonts, automatització amb Python, normalització de dades, priorització, documentació i lliurament bilingüe de producte.",
         relationshipText:
-          "Projecte d’intel·ligència d’amenaces i automatització que complementa la meva formació en ciberseguretat, des de l’anàlisi de vulnerabilitats fins a la priorització defensiva i l’elaboració d’informes.",
+          "El meu principal projecte d’experimentació Blue Team. Converteix l’aprenentatge diari en un flux d’analista auditable i que complementa la meva pràctica en ciberseguretat i anàlisi de vulnerabilitats.",
         accessItems: [
           ["Dashboard en viu", "Novetats qualificades, històric i salut de fonts"],
           ["Evidència pública", "Exportacions, metodologia i repositori"],
@@ -339,7 +345,7 @@ const copy = {
         statement:
           "Una lent macro transparent per a liquiditat, crèdit i condicions del cicle econòmic.",
         intro:
-          "Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, s’opera des de ChatGPT Sites.",
+          "Monitor macroeconòmic educatiu que vaig automatitzar amb GitHub Actions. Ara ABCM és un arxiu de només lectura a ChatGPT Sites i el seu successor, BrangeCycle, continua en recerca privada.",
         purposeText:
           "Organitzar senyals macro mitjançant un marc d’economia austríaca, mantenint la distinció entre dades observades, interpretació i context educatiu.",
         insideItems: [
@@ -359,11 +365,11 @@ const copy = {
         metrics: [
           ["3", "pilars de senyal"],
           ["MACRO", "indicadors econòmics"],
-          ["ARXIU", "dades històriques"],
+          ["ARXIU", "arxiu de només lectura"],
         ],
-        accessTitle: "Explora l’arxiu històric",
+        accessTitle: "Obre l’arxiu històric",
         accessLead:
-          "L’arxiu conserva les lectures històriques, les fonts i la metodologia.",
+          "Consulta l’última edició desada, les dades i la metodologia. ABCM ja no s’actualitza.",
         findText:
           "Indicadors macro organitzats al voltant de liquiditat, crèdit, activitat productiva i estructura de mercat, amb salut de fonts i metodologia visibles.",
         showsText:
@@ -371,9 +377,9 @@ const copy = {
         relationshipText:
           "Un interès personal per l’economia austríaca convertit en producte tècnic. Demostra que aplico rigor de dades i criteri de producte més enllà d’un únic àmbit.",
         accessItems: [
-          ["Arxiu històric", "Indicadors macro, senyals de cicle i salut de dades"],
+          ["Arxiu històric", "Indicadors, senyals de cicle i fonts de l’última edició"],
           ["Evidència pública", "Metodologia, estats de fonts i repositori"],
-          ["Ordre de revisió", "Actualitat → pilars → divergències"],
+          ["Ordre de revisió", "Dates de l’arxiu → pilars → divergències"],
         ],
       },
     },
@@ -388,14 +394,12 @@ export default function LabPage({ lab }: { lab: LabId }) {
   const [language, setLanguage] = useLanguage();
   const config = labConfig[lab];
   const t = copy[language];
-  const archiveLabels = {
-    en: ["Historical archive · read-only", "Open the historical archive"],
-    es: ["Archivo histórico · solo lectura", "Abrir el archivo histórico"],
-    ca: ["Arxiu històric · només lectura", "Obrir l’arxiu històric"],
-  } as const;
-  const [accessStatus, accessAction] = lab === "austrian-monitor" ? archiveLabels[language] : [t.status, t.open];
   const project = t.projectsCopy[lab];
   const sibling = t.projectsCopy[config.sibling];
+  const isArchive = lab === "austrian-monitor";
+  const statusLabel = isArchive
+    ? ({ en: "Read-only archive", es: "Archivo de solo lectura", ca: "Arxiu de només lectura" } as const)[language]
+    : t.status;
 
 
 
@@ -445,9 +449,9 @@ export default function LabPage({ lab }: { lab: LabId }) {
 
               <div className="lab-status-line">
                 <span className="status-dot" aria-hidden="true" />
-                {accessStatus}
+                {statusLabel}
               </div>
-              <p className="eyebrow">{t.gateway} · {project.eyebrow}</p>
+              <p className="eyebrow">{isArchive ? statusLabel : t.gateway} · {project.eyebrow}</p>
               <h1 id="lab-title">{project.title}</h1>
               <p className="lab-statement">{project.statement}</p>
               <p className="lab-intro">{project.intro}</p>
@@ -456,7 +460,7 @@ export default function LabPage({ lab }: { lab: LabId }) {
             <aside className="lab-access-card" aria-labelledby="lab-access-title">
               <div className="lab-access-topline">
                 <span>{config.code}</span>
-                <strong><i aria-hidden="true" /> {accessStatus}</strong>
+                <strong><i aria-hidden="true" /> {statusLabel}</strong>
               </div>
               <h2 id="lab-access-title">{project.accessTitle}</h2>
               <p>{project.accessLead}</p>
@@ -468,8 +472,8 @@ export default function LabPage({ lab }: { lab: LabId }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>{accessStatus}</span>
-                  <strong>{accessAction}</strong>
+                  <span>{statusLabel}</span>
+                  <strong>{isArchive ? project.accessTitle : t.open}</strong>
                   <Arrow />
                 </a>
                 <a
@@ -551,6 +555,16 @@ export default function LabPage({ lab }: { lab: LabId }) {
               </aside>
             </div>
           </section>
+
+          {!isArchive && (
+            <section className="lab-method" aria-labelledby="closure-evidence">
+              <div className="section-heading compact">
+                <h2 id="closure-evidence">{closureEvidence[language].title}</h2>
+                <p>{closureEvidence[language].text}</p>
+                <a className="lab-repo-link" href="https://cyberdailylog.jimblogic.chatgpt.site/api/health" target="_blank" rel="noopener noreferrer">{closureEvidence[language].link} <Arrow /></a>
+              </div>
+            </section>
+          )}
 
           <nav className="lab-next" aria-label={t.related}>
             <a

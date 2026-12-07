@@ -59,6 +59,8 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /EU \+ UK work rights/);
   assert.match(html, /first exam attempt on 29 September 2026/);
   assert.match(html, /GitHub main mirror/);
+  assert.match(html, /https:\/\/lab\.jimblogic\.chatgpt\.site\//);
+  assert.match(html, /defensive-homelab-blue-team\/pull\/18/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /ProfilePage/);
   assert.match(html, /SoftwareSourceCode/);
@@ -95,6 +97,9 @@ test("renders every public portfolio route from the same production worker", asy
     assert.ok(html.includes(`href="https://jimblogic.github.io${pathname}/"`), pathname);
     assert.equal(response.headers.get("set-cookie"), null);
     if (pathname === "/labs/cyberdailylog") {
+      assert.match(html, /SOC case study: a verifiable closure/);
+      assert.match(html, /05:02:45/);
+      assert.match(html, /cyberdailylog\.jimblogic\.chatgpt\.site\/api\/health/);
       assert.match(html, /https:\/\/cyberdailylog\.jimblogic\.chatgpt\.site/);
       assert.doesNotMatch(
         html,

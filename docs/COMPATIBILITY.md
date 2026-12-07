@@ -12,6 +12,6 @@ Run `npm ci` then `npm run verify:mirror`. To verify the Sites adapter, run `npm
 
 The canonical origin is https://jimblogic.github.io/ on both publications. Each content route has its own canonical URL. The source snapshot preserves the existing Sites project identity; credentials and generated output are excluded. Forks must register their own Site identity.
 
-A GitHub push publishes Pages through Actions. Sites publication uses the native Sites workflow after checking the same application source. Daily public feed updates are mirrored in source and served by Sites through its own server, without browser calls to GitHub.
+A GitHub push updates the source mirror but does not publish Pages. The current custom Pages workflow is manual and is not part of the Sites release. Sites publication uses the native Sites workflow after checking the same application source. Daily public feed updates are mirrored in source and served by Sites through its own server, without browser calls to GitHub.
 
 See [the privacy inventory and deployment procedure](PRIVACY_AUDIT.md).

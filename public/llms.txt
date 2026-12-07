@@ -7,7 +7,8 @@ Cybersecurity, ethical hacking and AWS cloud candidate. Open to junior Red Team/
 - CyberDailyLog (flagship): CISA KEV, NVD, FIRST EPSS, stateful CVE tracking and transitions, structured feeds and advisory text, correlation, prioritisation, reproducible reports, source health, explicit degradation and publication SLO monitoring. A learning project, not a SIEM or enterprise SOC service. https://github.com/JimBLogic/CyberDailyLog
 - State implementation: https://github.com/JimBLogic/CyberDailyLog/blob/main/src/cyberdailylog/state.py
 - Publication evidence: https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/publication-timing.json
-- Defensive Homelab: local WSL2 / Docker Desktop LITE pilot, 4–5 November 2026. Four services running; Prometheus 2/2 UP. DEGRADED: filesystem metrics and manual controls incomplete. Public PR #14: 31/31 synthetic tests; operator subsequently reported 35/35 local tests on 5 November (code tests, not live security controls). Raspberry Pi NOT TESTED; Exercise 001 open. https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14
+- Defensive Homelab: local WSL2 / Docker Desktop LITE pilot, 4–5 November 2026. Four services running; Prometheus 2/2 UP. Filesystem telemetry recovered in the WSL2 FS-001 spot check (draft PR #18); no claim of sustained stability or Pi compatibility. Public PR #14: 31/31 synthetic tests; operator subsequently reported 35/35 local tests on 5 November (code tests, not live security controls). Raspberry Pi NOT TESTED; Exercise 001 open. https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14
+- Interactive Lab 3D: public portfolio with a 2D fallback. https://lab.jimblogic.chatgpt.site/
 - Austrian Business Cycle Monitor: educational macro-data project; no investment advice or guaranteed data availability. https://github.com/JimBLogic/AustrianBusinessCycleMonitor
 - Portfolio: https://github.com/JimBLogic/jimblogic.github.io
 

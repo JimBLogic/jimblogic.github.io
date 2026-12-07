@@ -7,13 +7,13 @@
 UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours). Open to junior **Red Team / pentesting**, **Blue Team / threat intelligence** and **AWS cloud security** roles, with hands-on practice in authorised laboratories, Linux, Docker, web request inspection, automation and technical reporting.
 
 - **Training evidence:** [UpgradeHub diploma](public/documents/UpgradeHub-Cert.pdf), [verifiable certificates and labs](https://github.com/JimBLogic/jimblogic.github.io/tree/main/app/certifications), [TryHackMe profile](https://tryhackme.com/p/JimBLogic).
-- **Local lab evidence:** [Defensive Homelab WSL2 validation and limitations](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14).
+- **Local lab evidence:** [Defensive Homelab WSL2 validation](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14) and [FS-001 recovery evidence and limitations](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/18).
 - **Technical projects:** [CyberDailyLog](https://github.com/JimBLogic/CyberDailyLog), [Austrian Business Cycle Monitor](https://github.com/JimBLogic/AustrianBusinessCycleMonitor).
-- **Additional portfolio host:** [portfolio.jimblogic.chatgpt.site](https://portfolio.jimblogic.chatgpt.site/). Its publication is independent of GitHub Pages; latest publication status should be verified on the live site.
+- **Current portfolio:** [portfolio.jimblogic.chatgpt.site](https://portfolio.jimblogic.chatgpt.site/) · [CyberDailyLog SOC case study](https://portfolio.jimblogic.chatgpt.site/labs/cyberdailylog/) · [Interactive Lab 3D](https://lab.jimblogic.chatgpt.site/).
 
 **AWS status:** studying for CLF-C02; AIF-C01 attempted but not passed. AWS training badges are **not** official AWS certifications.
 
-**Note for visitors:** GitHub Pages can temporarily show an older release when publishing is unavailable; this repository's `main` branch is the source of truth for the updated profile. No GitHub Actions billing or runner is required to read this documentation.
+**Publication status:** ChatGPT Sites is the current public version. This repository maintains the source mirror. GitHub Pages serves an older release and updating the repository does not update that deployment.
 
 ---
 
@@ -67,10 +67,10 @@ npm run start     # preview the generated out/ directory
 
 ## Live versions
 
-- GitHub Pages: <https://jimblogic.github.io/>
-- ChatGPT Sites mirror: <https://portfolio.jimblogic.chatgpt.site/>
+- ChatGPT Sites (current public version): <https://portfolio.jimblogic.chatgpt.site/>
+- GitHub Pages (older deployment): <https://jimblogic.github.io/>
 
-The UI, translations, portfolio content and lab routes match the published Sites version reviewed on 21 August 2026. Platform adapters remain deliberately separate: GitHub uses a static Next.js export, while Sites uses its Cloudflare-compatible runtime. This keeps the user-facing source equivalent without breaking GitHub Pages, localhost or the Docker/Nginx self-host path.
+The shared source keeps the UI, translations, portfolio content and lab routes in sync. The two public deployments can differ when GitHub Pages has not been republished. Platform adapters remain deliberately separate: GitHub uses a static Next.js export, while Sites uses its Cloudflare-compatible runtime. This keeps the user-facing source equivalent without breaking GitHub Pages, localhost or the Docker/Nginx self-host path.
 
 ## Rollback archive
 
