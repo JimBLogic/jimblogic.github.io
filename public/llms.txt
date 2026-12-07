@@ -20,9 +20,6 @@ Cybersecurity, ethical hacking and AWS cloud candidate. Open to junior Red Team/
 - TryHackMe, Security Blue Team and guided Splunk exercises: training, not professional SOC employment. https://tryhackme.com/p/JimBLogic
 - Individual learning records: https://jimblogic.github.io/certifications/
 
-## Forks / upstream experiments
-- PEASS-ng, RaspiBlitz, DeepSeek-R1, public-apis, Odysseus and Lightning Network Book are third-party work, not original JimBLogic products. A fork alone is not evidence of a contribution.
-
 ## Professional background
 Administration, customer operations and practical IT support. No paid SOC experience is claimed. Languages: English and Spanish (native), Catalan (professional). Menorca; remote/hybrid Spain and EU, UK eligible.
 
