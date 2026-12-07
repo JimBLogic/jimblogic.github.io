@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/portfolio-origin";
 
-const siteUrl = "https://jimblogic.github.io";
 
 export const metadata: Metadata = {
   title: "Cybersecurity Certifications & Labs",

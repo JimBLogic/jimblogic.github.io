@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/portfolio-origin";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://jimblogic.github.io";
 
 export default function robots(): MetadataRoute.Robots {
   return {

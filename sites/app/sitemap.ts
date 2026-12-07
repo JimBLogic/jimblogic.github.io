@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/portfolio-origin";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://jimblogic.github.io";
-const lastModified = new Date("2026-11-16T00:00:00.000Z");
+const lastModified = new Date("2026-12-07T00:00:00.000Z");
+const privacyLastModified = new Date("2026-11-16T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -31,6 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.75,
     },
-    { url: `${siteUrl}/privacy/`, lastModified, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${siteUrl}/privacy/`, lastModified: privacyLastModified, changeFrequency: "yearly", priority: 0.4 },
   ];
 }

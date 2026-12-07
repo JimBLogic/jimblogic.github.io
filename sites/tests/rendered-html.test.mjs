@@ -63,6 +63,7 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /defensive-homelab-blue-team\/pull\/18/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /ProfilePage/);
+  assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/?"/);
   assert.match(html, /SoftwareSourceCode/);
   assert.match(html, /JimBLogic Portfolio/);
   assert.match(html, /sitemap\.xml|manifest\.webmanifest/);
@@ -94,8 +95,17 @@ test("renders every public portfolio route from the same production worker", asy
     assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
     const html = await response.text();
     assert.match(html, expected);
-    assert.ok(html.includes(`href="https://jimblogic.github.io${pathname}/"`), pathname);
+    const canonicals = html.match(/<link[^>]+rel="canonical"[^>]*>/g) ?? [];
+    assert.equal(canonicals.length, 1, pathname);
+    assert.ok(canonicals[0].includes(`href="https://portfolio.jimblogic.chatgpt.site${pathname}/"`), pathname);
     assert.equal(response.headers.get("set-cookie"), null);
+    if (pathname === "/labs/austrian-monitor") {
+      assert.match(html, /read-only archive/i);
+      assert.match(html, /originally automated with GitHub Actions/);
+      assert.match(html, /BrangeCycle/);
+      assert.match(html, /https:\/\/austrian-business-cycle-monitor\.jimblogic\.chatgpt\.site/);
+      assert.doesNotMatch(html, /brangecycle\.jimblogic\.chatgpt\.site/i);
+    }
     if (pathname === "/labs/cyberdailylog") {
       assert.match(html, /SOC case study: a verifiable closure/);
       assert.match(html, /05:02:45/);
@@ -124,7 +134,7 @@ test("serves crawl discovery routes", async () => {
   const robotsText = await robots.text();
   assert.match(robotsText, /User-Agent: \*/);
   assert.match(robotsText, /User-Agent: Googlebot/);
-  assert.match(robotsText, /Sitemap: .*\/sitemap\.xml/);
+  assert.match(robotsText, /Sitemap: https:\/\/portfolio\.jimblogic\.chatgpt\.site\/sitemap\.xml/);
 
   const sitemap = await worker.fetch(
     new Request("https://portfolio.jimblogic.chatgpt.site/sitemap.xml"),
@@ -133,7 +143,9 @@ test("serves crawl discovery routes", async () => {
   );
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
-  assert.match(xml, /<loc>.*\/certifications\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/portfolio\.jimblogic\.chatgpt\.site\/certifications\/<\/loc>/);
+  assert.doesNotMatch(xml, /jimblogic\.github\.io/);
+  assert.match(xml, /<lastmod>2026-12-07/);
   assert.match(xml, /<lastmod>2026-11-16/);
 
   const manifest = await worker.fetch(

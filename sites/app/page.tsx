@@ -92,9 +92,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automated daily",
+          status: "Daily intelligence project",
           detail: "Source-backed 24-hour pipeline",
-          stamp: "LIVE FEED",
+          stamp: "PROJECT",
           href: links.cyberDailyLab,
         },
         {
@@ -114,12 +114,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operational",
-      degraded: "Pipeline status available",
+      snapshot: "Dated report snapshot",
+      current: "See current status in CyberDailyLog",
       assessed: "developments assessed",
       threshold: "above threshold",
-      sources: "core sources healthy",
-      updated: "UPDATED",
+      snapshotTag: "SNAPSHOT",
     },
     scan: {
       eyebrow: "Recruiter route",
@@ -480,9 +479,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automatizado a diario",
+          status: "Proyecto de inteligencia diaria",
           detail: "Pipeline de 24 horas basado en fuentes",
-          stamp: "DATOS EN VIVO",
+          stamp: "PROYECTO",
           href: links.cyberDailyLab,
         },
         {
@@ -502,12 +501,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operativo",
-      degraded: "Estado del pipeline disponible",
+      snapshot: "Copia fechada del informe",
+      current: "Ver el estado actual en CyberDailyLog",
       assessed: "novedades analizadas",
       threshold: "sobre el umbral",
-      sources: "fuentes núcleo del cierre sanas",
-      updated: "ACTUALIZADO",
+      snapshotTag: "COPIA FECHADA",
     },
     scan: {
       eyebrow: "Ruta para recruiters",
@@ -868,9 +866,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automatitzat diàriament",
+          status: "Projecte d’intel·ligència diària",
           detail: "Pipeline de 24 hores basat en fonts",
-          stamp: "DADES EN VIU",
+          stamp: "PROJECTE",
           href: links.cyberDailyLab,
         },
         {
@@ -890,12 +888,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operatiu",
-      degraded: "Estat del pipeline disponible",
+      snapshot: "Còpia datada de l’informe",
+      current: "Consulta l’estat actual a CyberDailyLog",
       assessed: "novetats analitzades",
       threshold: "sobre el llindar",
-      sources: "fonts nucli del tancament sanes",
-      updated: "ACTUALITZAT",
+      snapshotTag: "CÒPIA DATADA",
     },
     scan: {
       eyebrow: "Ruta per a recruiters",
@@ -1327,10 +1324,11 @@ export default function Home() {
     ca: "ca-ES",
   }[language];
 
-  const liveDate = cyberDailySnapshot
+  const snapshotDate = cyberDailySnapshot
     ? new Intl.DateTimeFormat(dateLocale, {
         day: "2-digit",
         month: "short",
+        year: "numeric",
         timeZone: "Europe/Madrid",
       })
         .format(new Date(cyberDailySnapshot.generated_at))
@@ -1341,36 +1339,12 @@ export default function Home() {
     index === 0 && cyberDailySnapshot
       ? {
           ...signal,
-          status:
-            cyberDailySnapshot.pipeline_status.toLowerCase() === "operational"
-              ? t.liveFeed.operational
-              : t.liveFeed.degraded,
+          status: t.liveFeed.snapshot,
           detail: `${cyberDailySnapshot.qualified_developments} ${t.liveFeed.assessed} · ${cyberDailySnapshot.above_threshold} ${t.liveFeed.threshold}`,
-          stamp: `${t.liveFeed.updated} ${liveDate}`,
+          stamp: t.liveFeed.snapshotTag,
+          href: links.cyberDailyLive,
         }
       : signal,
-  );
-
-  const workCards = t.work.cards.map((project, index) =>
-    index === 0 && cyberDailySnapshot
-      ? {
-          ...project,
-          metrics: [
-            [
-              String(cyberDailySnapshot.qualified_developments),
-              t.liveFeed.assessed,
-            ],
-            [
-              String(cyberDailySnapshot.above_threshold),
-              t.liveFeed.threshold,
-            ],
-            [
-              `${cyberDailySnapshot.source_health.core.healthy}/${cyberDailySnapshot.source_health.core.total}`,
-              t.liveFeed.sources,
-            ],
-          ],
-        }
-      : project,
   );
 
   return (
@@ -1529,8 +1503,9 @@ export default function Home() {
                   <span className="status-dot" aria-hidden="true" />
                   <span className="signal-copy">
                     <strong>{signal.name}</strong>
-                    <span>{signal.status}</span>
+                    <span>{signal.status}{index === 0 && cyberDailySnapshot && snapshotDate && <> · <time dateTime={cyberDailySnapshot.generated_at}>{snapshotDate}</time></>}</span>
                     <small>{signal.detail}</small>
+                    {index === 0 && cyberDailySnapshot && <small>{t.liveFeed.current}</small>}
                   </span>
                   <span className="signal-stamp">{signal.stamp}</span>
                   <Arrow />
@@ -1572,7 +1547,7 @@ export default function Home() {
             </div>
 
             <div className="work-grid">
-              {workCards.map((project) => (
+              {t.work.cards.map((project) => (
                 <article
                   className={`project-card ${project.featured ? "is-featured" : ""} ${project.index === "04" ? "is-wide" : ""}`}
                   key={project.title}
