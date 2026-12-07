@@ -103,7 +103,7 @@ const copy = {
         statement:
           "A transparent macro lens for liquidity, credit and business-cycle conditions.",
         intro:
-          "A live analytical dashboard that makes its data layers, source health and divergences visible instead of collapsing a complex cycle into a single magic number.",
+          "Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, runs on ChatGPT Sites.",
         purposeText:
           "Organise macro signals through an Austrian-economics framework while preserving the distinction between observed data, interpretation and educational context.",
         insideItems: [
@@ -123,11 +123,11 @@ const copy = {
         metrics: [
           ["3", "signal pillars"],
           ["MACRO", "economic indicators"],
-          ["LIVE", "data health"],
+          ["ARCHIVE", "historical data"],
         ],
-        accessTitle: "The working monitor, one click away",
+        accessTitle: "Explore the historical archive",
         accessLead:
-          "This page is only a short project brief. Continue to the real deployed macro dashboard for the complete experience.",
+          "The deployed archive preserves the historical readings, data sources and methodology.",
         findText:
           "Macro indicators organised around liquidity, credit, productive activity and market structure, with source health and methodology visible.",
         showsText:
@@ -135,7 +135,7 @@ const copy = {
         relationshipText:
           "A personal interest in Austrian economics turned into a technical product. It shows that I can apply rigorous data and product thinking beyond a single domain.",
         accessItems: [
-          ["Live dashboard", "Macro indicators, cycle signals and data health"],
+          ["Historical archive", "Macro indicators, cycle signals and data health"],
           ["Public evidence", "Methodology, source states and repository"],
           ["Review order", "Freshness → pillars → divergences"],
         ],
@@ -221,7 +221,7 @@ const copy = {
         statement:
           "Una lente macro transparente para liquidez, crédito y condiciones del ciclo económico.",
         intro:
-          "Un dashboard analítico vivo que hace visibles sus capas de datos, salud de fuentes y divergencias, en vez de reducir un ciclo complejo a un único número mágico.",
+          "Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, se opera desde ChatGPT Sites.",
         purposeText:
           "Organizar señales macro mediante un marco de economía austriaca, manteniendo la distinción entre datos observados, interpretación y contexto educativo.",
         insideItems: [
@@ -241,11 +241,11 @@ const copy = {
         metrics: [
           ["3", "pilares de señal"],
           ["MACRO", "indicadores económicos"],
-          ["LIVE", "salud de datos"],
+          ["ARCHIVO", "datos históricos"],
         ],
-        accessTitle: "El monitor real, a un clic",
+        accessTitle: "Explora el archivo histórico",
         accessLead:
-          "Esta página es solo un resumen breve. Continúa al dashboard macro real desplegado para ver la experiencia completa.",
+          "El archivo conserva las lecturas históricas, las fuentes y la metodología.",
         findText:
           "Indicadores macro organizados en torno a liquidez, crédito, actividad productiva y estructura de mercado, con salud de fuentes y metodología visibles.",
         showsText:
@@ -253,7 +253,7 @@ const copy = {
         relationshipText:
           "Un interés personal por la economía austriaca convertido en producto técnico. Demuestra que aplico rigor de datos y criterio de producto más allá de un único ámbito.",
         accessItems: [
-          ["Dashboard en vivo", "Indicadores macro, señales de ciclo y salud de datos"],
+          ["Archivo histórico", "Indicadores macro, señales de ciclo y salud de datos"],
           ["Evidencia pública", "Metodología, estados de fuentes y repositorio"],
           ["Orden de revisión", "Actualidad → pilares → divergencias"],
         ],
@@ -339,7 +339,7 @@ const copy = {
         statement:
           "Una lent macro transparent per a liquiditat, crèdit i condicions del cicle econòmic.",
         intro:
-          "Un dashboard analític viu que mostra les capes de dades, la salut de les fonts i les divergències, en lloc de reduir un cicle complex a un únic número màgic.",
+          "Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, s’opera des de ChatGPT Sites.",
         purposeText:
           "Organitzar senyals macro mitjançant un marc d’economia austríaca, mantenint la distinció entre dades observades, interpretació i context educatiu.",
         insideItems: [
@@ -359,11 +359,11 @@ const copy = {
         metrics: [
           ["3", "pilars de senyal"],
           ["MACRO", "indicadors econòmics"],
-          ["LIVE", "salut de dades"],
+          ["ARXIU", "dades històriques"],
         ],
-        accessTitle: "El monitor real, a un clic",
+        accessTitle: "Explora l’arxiu històric",
         accessLead:
-          "Aquesta pàgina és només un resum breu. Continua al dashboard macro real desplegat per veure l’experiència completa.",
+          "L’arxiu conserva les lectures històriques, les fonts i la metodologia.",
         findText:
           "Indicadors macro organitzats al voltant de liquiditat, crèdit, activitat productiva i estructura de mercat, amb salut de fonts i metodologia visibles.",
         showsText:
@@ -371,7 +371,7 @@ const copy = {
         relationshipText:
           "Un interès personal per l’economia austríaca convertit en producte tècnic. Demostra que aplico rigor de dades i criteri de producte més enllà d’un únic àmbit.",
         accessItems: [
-          ["Dashboard en viu", "Indicadors macro, senyals de cicle i salut de dades"],
+          ["Arxiu històric", "Indicadors macro, senyals de cicle i salut de dades"],
           ["Evidència pública", "Metodologia, estats de fonts i repositori"],
           ["Ordre de revisió", "Actualitat → pilars → divergències"],
         ],
@@ -388,6 +388,12 @@ export default function LabPage({ lab }: { lab: LabId }) {
   const [language, setLanguage] = useLanguage();
   const config = labConfig[lab];
   const t = copy[language];
+  const archiveLabels = {
+    en: ["Historical archive · read-only", "Open the historical archive"],
+    es: ["Archivo histórico · solo lectura", "Abrir el archivo histórico"],
+    ca: ["Arxiu històric · només lectura", "Obrir l’arxiu històric"],
+  } as const;
+  const [accessStatus, accessAction] = lab === "austrian-monitor" ? archiveLabels[language] : [t.status, t.open];
   const project = t.projectsCopy[lab];
   const sibling = t.projectsCopy[config.sibling];
 
@@ -439,7 +445,7 @@ export default function LabPage({ lab }: { lab: LabId }) {
 
               <div className="lab-status-line">
                 <span className="status-dot" aria-hidden="true" />
-                {t.status}
+                {accessStatus}
               </div>
               <p className="eyebrow">{t.gateway} · {project.eyebrow}</p>
               <h1 id="lab-title">{project.title}</h1>
@@ -450,7 +456,7 @@ export default function LabPage({ lab }: { lab: LabId }) {
             <aside className="lab-access-card" aria-labelledby="lab-access-title">
               <div className="lab-access-topline">
                 <span>{config.code}</span>
-                <strong><i aria-hidden="true" /> {t.status}</strong>
+                <strong><i aria-hidden="true" /> {accessStatus}</strong>
               </div>
               <h2 id="lab-access-title">{project.accessTitle}</h2>
               <p>{project.accessLead}</p>
@@ -462,8 +468,8 @@ export default function LabPage({ lab }: { lab: LabId }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>{t.status}</span>
-                  <strong>{t.open}</strong>
+                  <span>{accessStatus}</span>
+                  <strong>{accessAction}</strong>
                   <Arrow />
                 </a>
                 <a

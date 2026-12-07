@@ -227,11 +227,11 @@ const content = {
           kicker: "Economics + data provenance + product thinking",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible.",
+            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, runs on ChatGPT Sites.",
           metrics: [
             ["3", "analytical pillars"],
             ["MACRO", "economic indicators"],
-            ["LIVE", "data health"],
+            ["ARCHIVE", "historical data"],
           ],
           notes: [
             "Liquidity, credit and market-structure layers",
@@ -615,11 +615,11 @@ const content = {
           kicker: "Economía + procedencia de datos + producto",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo.",
+            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, se opera desde ChatGPT Sites.",
           metrics: [
             ["3", "pilares analíticos"],
             ["MACRO", "indicadores económicos"],
-            ["LIVE", "salud de datos"],
+            ["ARCHIVO", "datos históricos"],
           ],
           notes: [
             "Capas de liquidez, crédito y estructura de mercado",
@@ -1003,11 +1003,11 @@ const content = {
           kicker: "Economia + procedència de dades + producte",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model.",
+            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, s’opera des de ChatGPT Sites.",
           metrics: [
             ["3", "pilars analítics"],
             ["MACRO", "indicadors econòmics"],
-            ["LIVE", "salut de dades"],
+            ["ARXIU", "dades històriques"],
           ],
           notes: [
             "Capes de liquiditat, crèdit i estructura de mercat",
