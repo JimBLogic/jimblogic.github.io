@@ -9,6 +9,12 @@ import type { Language } from "@/lib/local-preferences";
 
 import { isCyberDailySnapshot, type CyberDailySnapshot } from "@/lib/feed";
 
+const pageTitles: Record<Language, string> = {
+  en: "JimBLogic | Cybersecurity, Ethical Hacking & AWS Cloud Portfolio",
+  es: "JimBLogic | Portfolio de Ciberseguridad, Hacking Ético y AWS Cloud",
+  ca: "JimBLogic | Portafolis de Ciberseguretat, Hacking Ètic i AWS Cloud",
+};
+
 const links = {
   github: "https://github.com/JimBLogic",
   linkedin: "https://www.linkedin.com/in/jimblogic/",
@@ -92,9 +98,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automated daily",
+          status: "Daily intelligence project",
           detail: "Source-backed 24-hour pipeline",
-          stamp: "LIVE FEED",
+          stamp: "PROJECT",
           href: links.cyberDailyLab,
         },
         {
@@ -114,12 +120,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operational",
-      degraded: "Pipeline status available",
+      snapshot: "Dated report snapshot",
+      current: "See current status in CyberDailyLog",
       assessed: "developments assessed",
       threshold: "above threshold",
-      sources: "core sources healthy",
-      updated: "UPDATED",
+      snapshotTag: "SNAPSHOT",
     },
     scan: {
       eyebrow: "Recruiter route",
@@ -229,7 +234,7 @@ const content = {
           kicker: "Economics + data provenance + product thinking",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, is a private research project on Sites.",
+            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, is available as a public beta on Sites.",
           metrics: [
             ["3", "analytical pillars"],
             ["MACRO", "economic indicators"],
@@ -480,9 +485,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automatizado a diario",
+          status: "Proyecto de inteligencia diaria",
           detail: "Pipeline de 24 horas basado en fuentes",
-          stamp: "DATOS EN VIVO",
+          stamp: "PROYECTO",
           href: links.cyberDailyLab,
         },
         {
@@ -502,12 +507,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operativo",
-      degraded: "Estado del pipeline disponible",
+      snapshot: "Copia fechada del informe",
+      current: "Ver el estado actual en CyberDailyLog",
       assessed: "novedades analizadas",
       threshold: "sobre el umbral",
-      sources: "fuentes núcleo del cierre sanas",
-      updated: "ACTUALIZADO",
+      snapshotTag: "COPIA FECHADA",
     },
     scan: {
       eyebrow: "Ruta para recruiters",
@@ -617,7 +621,7 @@ const content = {
           kicker: "Economía + procedencia de datos + producto",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, está en fase de investigación privada en Sites.",
+            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, está disponible como beta pública en Sites.",
           metrics: [
             ["3", "pilares analíticos"],
             ["MACRO", "indicadores económicos"],
@@ -868,9 +872,9 @@ const content = {
       signals: [
         {
           name: "CyberDailyLog",
-          status: "Automatitzat diàriament",
+          status: "Projecte d’intel·ligència diària",
           detail: "Pipeline de 24 hores basat en fonts",
-          stamp: "DADES EN VIU",
+          stamp: "PROJECTE",
           href: links.cyberDailyLab,
         },
         {
@@ -890,12 +894,11 @@ const content = {
       ],
     },
     liveFeed: {
-      operational: "Pipeline operatiu",
-      degraded: "Estat del pipeline disponible",
+      snapshot: "Còpia datada de l’informe",
+      current: "Consulta l’estat actual a CyberDailyLog",
       assessed: "novetats analitzades",
       threshold: "sobre el llindar",
-      sources: "fonts nucli del tancament sanes",
-      updated: "ACTUALITZAT",
+      snapshotTag: "CÒPIA DATADA",
     },
     scan: {
       eyebrow: "Ruta per a recruiters",
@@ -1005,7 +1008,7 @@ const content = {
           kicker: "Economia + procedència de dades + producte",
           title: "Austrian Business Cycle Monitor",
           summary:
-            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, és un projecte de recerca privat a Sites.",
+            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, està disponible en beta pública a Sites.",
           metrics: [
             ["3", "pilars analítics"],
             ["MACRO", "indicadors econòmics"],
@@ -1237,6 +1240,9 @@ export default function Home() {
     useState<CyberDailySnapshot | null>(null);
   const t = content[language];
 
+  useEffect(() => {
+    document.title = pageTitles[language];
+  }, [language]);
 
 
   useEffect(() => {
@@ -1327,10 +1333,11 @@ export default function Home() {
     ca: "ca-ES",
   }[language];
 
-  const liveDate = cyberDailySnapshot
+  const snapshotDate = cyberDailySnapshot
     ? new Intl.DateTimeFormat(dateLocale, {
         day: "2-digit",
         month: "short",
+        year: "numeric",
         timeZone: "Europe/Madrid",
       })
         .format(new Date(cyberDailySnapshot.generated_at))
@@ -1341,36 +1348,12 @@ export default function Home() {
     index === 0 && cyberDailySnapshot
       ? {
           ...signal,
-          status:
-            cyberDailySnapshot.pipeline_status.toLowerCase() === "operational"
-              ? t.liveFeed.operational
-              : t.liveFeed.degraded,
+          status: t.liveFeed.snapshot,
           detail: `${cyberDailySnapshot.qualified_developments} ${t.liveFeed.assessed} · ${cyberDailySnapshot.above_threshold} ${t.liveFeed.threshold}`,
-          stamp: `${t.liveFeed.updated} ${liveDate}`,
+          stamp: t.liveFeed.snapshotTag,
+          href: links.cyberDailyLive,
         }
       : signal,
-  );
-
-  const workCards = t.work.cards.map((project, index) =>
-    index === 0 && cyberDailySnapshot
-      ? {
-          ...project,
-          metrics: [
-            [
-              String(cyberDailySnapshot.qualified_developments),
-              t.liveFeed.assessed,
-            ],
-            [
-              String(cyberDailySnapshot.above_threshold),
-              t.liveFeed.threshold,
-            ],
-            [
-              `${cyberDailySnapshot.source_health.core.healthy}/${cyberDailySnapshot.source_health.core.total}`,
-              t.liveFeed.sources,
-            ],
-          ],
-        }
-      : project,
   );
 
   return (
@@ -1529,8 +1512,9 @@ export default function Home() {
                   <span className="status-dot" aria-hidden="true" />
                   <span className="signal-copy">
                     <strong>{signal.name}</strong>
-                    <span>{signal.status}</span>
+                    <span>{signal.status}{index === 0 && cyberDailySnapshot && snapshotDate && <> · <time dateTime={cyberDailySnapshot.generated_at}>{snapshotDate}</time></>}</span>
                     <small>{signal.detail}</small>
+                    {index === 0 && cyberDailySnapshot && <small>{t.liveFeed.current}</small>}
                   </span>
                   <span className="signal-stamp">{signal.stamp}</span>
                   <Arrow />
@@ -1572,7 +1556,7 @@ export default function Home() {
             </div>
 
             <div className="work-grid">
-              {workCards.map((project) => (
+              {t.work.cards.map((project) => (
                 <article
                   className={`project-card ${project.featured ? "is-featured" : ""} ${project.index === "04" ? "is-wide" : ""}`}
                   key={project.title}

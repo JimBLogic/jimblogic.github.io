@@ -1,6 +1,6 @@
 # JimBLogic - Jaime Ramsden de Frutos
 
-Professional content reviewed: 2026-11-16.
+Professional content reviewed: 2026-12-07.
 Cybersecurity, ethical hacking and AWS cloud candidate. Open to junior Red Team/pentesting, Blue Team/threat intelligence and cloud-security roles. UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours, 2024); AWS certifications in preparation.
 
 ## Original project repositories
@@ -13,21 +13,19 @@ Cybersecurity, ethical hacking and AWS cloud candidate. Open to junior Red Team/
 - Portfolio: https://github.com/JimBLogic/jimblogic.github.io
 
 ## Learning and certification status
-- UpgradeHub: completed Cybersecurity, Ethical Hacking & Cloud bootcamp, 350 hours (2024). Diploma: https://jimblogic.github.io/documents/UpgradeHub-Cert.pdf
+- UpgradeHub: completed Cybersecurity, Ethical Hacking & Cloud bootcamp, 350 hours (2024). Diploma: https://portfolio.jimblogic.chatgpt.site/documents/UpgradeHub-Cert.pdf
 - AIF-C01: first attempt completed 29 September 2026, not passed; targeted AWS AI study continues before a future retake. Not an earned AWS certification.
 - AWS Cloud Practitioner CLF-C02: preparing, not certified.
 - AWS SimuLearn and Skill Builder badges: learning activities, not AWS Certification exam passes.
 - TryHackMe, Security Blue Team and guided Splunk exercises: training, not professional SOC employment. https://tryhackme.com/p/JimBLogic
-- Individual learning records: https://jimblogic.github.io/certifications/
-
-## Forks / upstream experiments
-- PEASS-ng, RaspiBlitz, DeepSeek-R1, public-apis, Odysseus and Lightning Network Book are third-party work, not original JimBLogic products. A fork alone is not evidence of a contribution.
+- Individual learning records: https://portfolio.jimblogic.chatgpt.site/certifications
 
 ## Professional background
 Administration, customer operations and practical IT support. No paid SOC experience is claimed. Languages: English and Spanish (native), Catalan (professional). Menorca; remote/hybrid Spain and EU, UK eligible.
 
-Canonical: https://jimblogic.github.io/
-Sites mirror: https://portfolio.jimblogic.chatgpt.site/
-Privacy: https://jimblogic.github.io/privacy/
-CV: https://jimblogic.github.io/documents/Jaime-Ramsden-de-Frutos-CV.pdf
+Canonical: https://portfolio.jimblogic.chatgpt.site/
+GitHub source mirror: https://github.com/JimBLogic/jimblogic.github.io
+GitHub Pages (may not reflect the latest update): https://jimblogic.github.io/
+Privacy: https://portfolio.jimblogic.chatgpt.site/privacy/
+CV: https://portfolio.jimblogic.chatgpt.site/documents/Jaime-Ramsden-de-Frutos-CV.pdf
 Contact: mailto:jrf91@pm.me

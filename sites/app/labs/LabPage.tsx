@@ -109,7 +109,7 @@ const copy = {
         statement:
           "A transparent macro lens for liquidity, credit and business-cycle conditions.",
         intro:
-          "An educational macro dashboard originally automated with GitHub Actions. ABCM is now a read-only archive on ChatGPT Sites; BrangeCycle is its successor and remains in private research.",
+          "An educational macro dashboard originally automated with GitHub Actions. ABCM is now a read-only archive on ChatGPT Sites; BrangeCycle is its successor and is available as a public beta.",
         purposeText:
           "Organise macro signals through an Austrian-economics framework while preserving the distinction between observed data, interpretation and educational context.",
         insideItems: [
@@ -227,7 +227,7 @@ const copy = {
         statement:
           "Una lente macro transparente para liquidez, crédito y condiciones del ciclo económico.",
         intro:
-          "Monitor macroeconómico educativo que automaticé con GitHub Actions. Hoy ABCM es un archivo de solo lectura en ChatGPT Sites y su sucesor, BrangeCycle, sigue en investigación privada.",
+          "Monitor macroeconómico educativo que automaticé con GitHub Actions. Hoy ABCM es un archivo de solo lectura en ChatGPT Sites y su sucesor, BrangeCycle, está disponible como beta pública.",
         purposeText:
           "Organizar señales macro mediante un marco de economía austriaca, manteniendo la distinción entre datos observados, interpretación y contexto educativo.",
         insideItems: [
@@ -345,7 +345,7 @@ const copy = {
         statement:
           "Una lent macro transparent per a liquiditat, crèdit i condicions del cicle econòmic.",
         intro:
-          "Monitor macroeconòmic educatiu que vaig automatitzar amb GitHub Actions. Ara ABCM és un arxiu de només lectura a ChatGPT Sites i el seu successor, BrangeCycle, continua en recerca privada.",
+          "Monitor macroeconòmic educatiu que vaig automatitzar amb GitHub Actions. Ara ABCM és un arxiu de només lectura a ChatGPT Sites i el seu successor, BrangeCycle, està disponible en beta pública.",
         purposeText:
           "Organitzar senyals macro mitjançant un marc d’economia austríaca, mantenint la distinció entre dades observades, interpretació i context educatiu.",
         insideItems: [
@@ -484,6 +484,16 @@ export default function LabPage({ lab }: { lab: LabId }) {
                 >
                   {t.repo} <Arrow />
                 </a>
+                {isArchive && (
+                  <a
+                    className="lab-repo-link"
+                    href="https://brangecycle.jimblogic.chatgpt.site/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ en: "Open BrangeCycle public beta", es: "Abrir la beta pública de BrangeCycle", ca: "Obrir la beta pública de BrangeCycle" }[language]}
+                  </a>
+                )}
               </div>
               <p className="lab-new-tab">{t.keepOpen}</p>
 

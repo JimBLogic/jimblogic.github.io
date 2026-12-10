@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/portfolio-origin";
 
-const siteUrl = "https://jimblogic.github.io";
 
 export const metadata: Metadata = {
   title: "Cybersecurity Certifications & Labs",
   description:
     "Search and verify ethical hacking, Red Team/pentesting, defensive security, AWS cloud, digital forensics, threat intelligence and Linux learning evidence.",
   alternates: {
-    canonical: `${siteUrl}/certifications/`,
+    canonical: `${siteUrl}/certifications`,
   },
   openGraph: {
     title: "Cybersecurity certifications and labs | JimBLogic",
     description:
       "A searchable record of verifiable ethical hacking, AWS and cybersecurity learning evidence.",
-    url: `${siteUrl}/certifications/`,
+    url: `${siteUrl}/certifications`,
     type: "website",
     images: [
       {
@@ -37,7 +37,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": `${siteUrl}/certifications#collection`,
-  url: `${siteUrl}/certifications/`,
+  url: `${siteUrl}/certifications`,
   name: "JimBLogic cybersecurity certifications and labs",
   description:
     "A searchable collection of 37 verifiable cybersecurity learning records from Security Blue Team, AWS, Cisco, Cybrary, IBM, UpgradeHub and other issuers.",
@@ -64,7 +64,7 @@ const structuredData = {
         "@type": "ListItem",
         position: 2,
         name: "Certifications and labs",
-        item: `${siteUrl}/certifications/`,
+        item: `${siteUrl}/certifications`,
       },
     ],
   },

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/portfolio-origin";
 import "./globals.css";
 import { contentSecurityPolicy } from "@/lib/security";
 
-const siteUrl = "https://jimblogic.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -143,7 +143,7 @@ const structuredData = {
     },
     {
       "@type": "ProfilePage",
-      dateModified: "2026-11-16",
+      dateModified: "2026-12-07",
       "@id": `${siteUrl}/#profile-page`,
       url: siteUrl,
       name: "JimBLogic — Cybersecurity & Ethical Hacking Portfolio",
