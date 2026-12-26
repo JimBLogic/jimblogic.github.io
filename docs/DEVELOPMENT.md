@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 22 or newer.
+- Node.js 22.13 or newer.
 - npm 10 or newer.
 
 ## Local development
@@ -41,6 +41,6 @@ npm run start
 2. Edit only the relevant source or public asset.
 3. Preserve the stable routes listed in [ARCHITECTURE.md](ARCHITECTURE.md).
 4. Run `npm run lint` and `npm test`.
-5. Open a pull request and let GitHub Actions repeat the checks.
+5. Run `npm run verify:mirror`, record actual check outcomes and open a pull request. The historical Pages workflow is manual-only: no automatic checks or deployment are implied by a PR. For Sites, follow the [mirror contract](COMPATIBILITY.md).
 
 Generated directories (`.next/` and `out/`) are intentionally ignored and must not be committed.

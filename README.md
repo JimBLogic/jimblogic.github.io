@@ -1,25 +1,32 @@
-# JimBLogic cybersecurity portfolio
+# JimBLogic — cybersecurity portfolio
 
-## Current professional profile · 16 November 2026
+**Junior SOC / Blue Team candidate · Threat intelligence · Linux and cloud foundations**
 
-**Cybersecurity · Ethical Hacking · AWS Cloud**
+A multilingual (English, Spanish and Catalan) portfolio for Jaime Ramsden de Frutos, with reproducible project documentation, authorised lab practice, verified training evidence and professional background. The project is designed for technical review, not just a list of tools.
 
-UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours). Open to junior **Red Team / pentesting**, **Blue Team / threat intelligence** and **AWS cloud security** roles, with hands-on practice in authorised laboratories, Linux, Docker, web request inspection, automation and technical reporting.
+[**Visit the maintained portfolio**](https://portfolio.jimblogic.chatgpt.site/) · [CV](https://portfolio.jimblogic.chatgpt.site/documents/Jaime-Ramsden-de-Frutos-CV.pdf) · [Training and certificates](https://portfolio.jimblogic.chatgpt.site/certifications/) · [GitHub profile](https://github.com/JimBLogic)
 
-- **Training evidence:** [UpgradeHub diploma](public/documents/UpgradeHub-Cert.pdf), [verifiable certificates and labs](https://github.com/JimBLogic/jimblogic.github.io/tree/main/app/certifications), [TryHackMe profile](https://tryhackme.com/p/JimBLogic).
-- **Local lab evidence:** [Defensive Homelab WSL2 validation](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14) and [FS-001 recovery evidence and limitations](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/18).
-- **Technical projects:** [CyberDailyLog](https://github.com/JimBLogic/CyberDailyLog), [Austrian Business Cycle Monitor](https://github.com/JimBLogic/AustrianBusinessCycleMonitor).
-- **Current portfolio:** [portfolio.jimblogic.chatgpt.site](https://portfolio.jimblogic.chatgpt.site/) · [CyberDailyLog SOC case study](https://portfolio.jimblogic.chatgpt.site/labs/cyberdailylog/) · [Interactive Lab 3D](https://lab.jimblogic.chatgpt.site/).
+## Selected projects
 
-**AWS status:** studying for CLF-C02; AIF-C01 attempted but not passed. AWS training badges are **not** official AWS certifications.
+| Project | Scope and evidence |
+|---|---|
+| **[CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/)** | Defensive intelligence, source provenance and CVE prioritisation. [Case study](https://portfolio.jimblogic.chatgpt.site/labs/cyberdailylog/) · [Source](https://github.com/JimBLogic/CyberDailyLog). This portfolio's bundled snapshot is historical; open the live dashboard for current editions. |
+| **[Defensive Homelab](https://github.com/JimBLogic/defensive-homelab-blue-team)** | Repeatable monitoring and hardening experiments. [WSL2 pilot validation](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14) · [FS-001 evidence and limitations](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/18). Raspberry Pi deployment and full Exercise 001 remain unverified. |
+| **[BrangeCycle](https://brangecycle.jimblogic.chatgpt.site/)** | Educational macroeconomic data analysis, indicator freshness and provenance. [ABCM predecessor](https://github.com/JimBLogic/AustrianBusinessCycleMonitor) remains historical research, not an investment-advice service. |
+| **Portfolio / [Interactive Lab 3D](https://lab.jimblogic.chatgpt.site/)** | Multilingual publication, privacy by design, local source validation and an optional interactive learning environment. |
+| **[SatsIsfactory](https://github.com/JimBLogic/SatsIsfactory)** | Experimental research using Bitcoin Regtest, Lightning, local Nostr fixtures and Rust tests. Read the [evidence map](https://github.com/JimBLogic/SatsIsfactory/blob/main/docs/evidence-map.md) for what has been demonstrated and what remains unproven. No real funds or production arbitration. |
 
-**Publication status:** ChatGPT Sites is the current public version. This repository maintains the source mirror. GitHub Pages serves an older release and updating the repository does not update that deployment.
+## Professional evidence
 
----
+UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours). Open to junior SOC, Blue Team / threat-intelligence and cybersecurity roles, with related cloud-security and authorised-lab learning.
 
-Recruiter-first portfolio for Jaime Ramsden de Frutos, presenting cybersecurity, ethical hacking, junior Red Team/pentesting, defensive security and AWS cloud foundations through verifiable evidence. This repository is the public, reproducible compatibility source for the GitHub Pages edition and the published ChatGPT Sites version. It supports English, Spanish and Catalan and produces one static artifact for GitHub Pages or self-hosting.
+- [UpgradeHub diploma](public/documents/UpgradeHub-Cert.pdf) · [Certification explorer](https://portfolio.jimblogic.chatgpt.site/certifications/) · [TryHackMe](https://tryhackme.com/p/JimBLogic).
+- AWS CLF-C02 in preparation; AIF-C01 attempted but not passed. AWS learning badges are not official AWS certifications.
+- [Professional claims review](docs/PROFESSIONAL_CLAIMS_AUDIT.md) records the historical evidence and explicit limitations. Guided labs and synthetic research do not establish professional SOC employment.
 
 ## Quick start
+
+Requirements: Git, Node.js **22.13 or newer** and npm. Use the committed lockfile.
 
 ```bash
 git clone https://github.com/JimBLogic/jimblogic.github.io.git
@@ -28,58 +35,47 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. Windows PowerShell, Linux and macOS can run these commands where the requirements are installed; the Sites-specific build uses Bash and should follow the [adapter instructions](docs/COMPATIBILITY.md).
+
+### Validate or reproduce the static artifact
+
+```bash
+npm run verify:mirror
+npm run start
+```
+
+The check runs lint, byte-for-byte shared-source comparison, privacy and professional-claim tests, a historical framework dependency-floor regression check, a production build and static-artifact validation. See [development and validation](docs/DEVELOPMENT.md) for the individual commands. The start script serves the generated `out/` artifact and may fetch its declared serving utility if it is not already available.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `app/` | Next.js routes, portfolio content, SEO and styling |
-| `app/certifications/` | Searchable certification explorer |
-| `app/labs/` | Portable project briefs and gateways to the live applications |
-| `public/images/` | Production portfolio imagery |
-| `public/documents/` | Stable public CV and certificate routes |
-| `docs/` | Architecture, development, deployment and rollback guides |
-| `infra/nginx/` | Nginx configuration used by the self-hosted image |
-| `scripts/` | Static artifact validation |
-| `.github/workflows/` | Pull-request validation and GitHub Pages deployment |
-| `Dockerfile` / `compose.yaml` | Standard zero-guesswork Docker entry points |
+| [`app/`](app/) | Next.js routes, copy, SEO and styling |
+| [`lib/`](lib/) | Shared presentation, feed validation, career status and local preferences |
+| [`public/`](public/) | Publicly displayed evidence, imagery and bundled historical feed |
+| [`sites/`](sites/) | Cloudflare-compatible Sites source mirror and adapter |
+| [`scripts/`](scripts/) · [`tests/`](tests/) | Reproducible checks and tests |
+| [`docs/`](docs/) | Architecture, compatibility, deployment and historical audit notes |
+| [`infra/nginx/`](infra/nginx/) · [Dockerfile](Dockerfile) | Optional self-hosting |
+| [Pages workflow](.github/workflows/deploy-pages.yml) | Historical, manual-only workflow; not automatic CI or deployment |
 
-Files such as `package.json`, `next.config.ts`, `tsconfig.json`, PostCSS and ESLint intentionally remain in the repository root because their tools discover them there automatically.
+## Deployment and documentation
 
-## Commands
+| Destination | Status |
+|---|---|
+| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Maintained public portfolio and canonical origin. |
+| [GitHub Pages](https://jimblogic.github.io/) | Older independently published edition. Source merges do not republish it. |
+| Local/Docker | Portable Next.js static export; [self-hosting guide](docs/DEPLOYMENT.md). |
 
-```bash
-npm run dev       # local development
-npm run lint      # source checks
-npm test          # production build + artifact validation
-npm run build:compat  # generate the portable static out/ artifact
-npm run verify:mirror # lint, build and validate every mirrored route
-npm run start     # preview the generated out/ directory
-```
+The public GitHub repository preserves the source and build instructions. Shared application files should match the Sites mirror, while platform-specific adapters keep separate build configurations. A GitHub commit is not proof of a Sites deployment.
 
-## Documentation
-
-- [Architecture and content map](docs/ARCHITECTURE.md)
+- [Architecture and stable public paths](docs/ARCHITECTURE.md)
 - [Development and validation](docs/DEVELOPMENT.md)
-- [GitHub Pages and self-hosting](docs/DEPLOYMENT.md)
+- [Deployment and rollback](docs/DEPLOYMENT.md)
 - [Compatibility and mirror contract](docs/COMPATIBILITY.md)
+- [Historical privacy audit](docs/PRIVACY_AUDIT.md) · [Current privacy notice](https://portfolio.jimblogic.chatgpt.site/privacy/)
+- [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
-## Live versions
+## License and reuse
 
-- ChatGPT Sites (current public version): <https://portfolio.jimblogic.chatgpt.site/>
-- GitHub Pages (older deployment): <https://jimblogic.github.io/>
-
-The shared source keeps the UI, translations, portfolio content and lab routes in sync. The two public deployments can differ when GitHub Pages has not been republished. Platform adapters remain deliberately separate: GitHub uses a static Next.js export, while Sites uses its Cloudflare-compatible runtime. This keeps the user-facing source equivalent without breaking GitHub Pages, localhost or the Docker/Nginx self-host path.
-
-## Rollback archive
-
-The exact pre-migration portfolio remains preserved in `archive/pre-sites-migration-2026-08-11`.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-## Privacy and Sites mirror
-
-The complete Sites source is in `sites/`. Run `npm run verify:mirror` to verify shared source, privacy and the static export. See [the privacy audit and reproduction instructions](docs/PRIVACY_AUDIT.md). The CV is served locally on both domains. The portfolio snapshot refresh is manual. Current daily editions are available on [CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/).
+The [MIT License](LICENSE) applies to original portfolio software and its associated technical documentation. Personal CVs, cover letters, photos, certificates, third-party logos, external data and trademarks are not granted an additional license by this repository: retain their applicable rights, attribution and permissions. Do not copy identity or credentials into a fork. Review dependencies under their own licenses.
