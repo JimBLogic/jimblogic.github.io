@@ -1,16 +1,17 @@
 # JimBLogic - Jaime Ramsden de Frutos
 
-Professional content reviewed: 2026-12-07.
-Cybersecurity, ethical hacking and AWS cloud candidate. Open to junior Red Team/pentesting, Blue Team/threat intelligence and cloud-security roles. UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours, 2024); AWS certifications in preparation.
+Professional content reviewed: 2026-12-26.
+Cybersecurity, ethical hacking and AWS cloud candidate. Seeking junior SOC / Blue Team and threat intelligence roles, with cloud-security and ethical-hacking foundations. UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours, 2024); AWS certifications in preparation.
 
 ## Original project repositories
 - CyberDailyLog (flagship): CISA KEV, NVD, FIRST EPSS, stateful CVE tracking and transitions, structured feeds and advisory text, correlation, prioritisation, reproducible reports, source health, explicit degradation and publication SLO monitoring. A learning project, not a SIEM or enterprise SOC service. https://github.com/JimBLogic/CyberDailyLog
 - State implementation: https://github.com/JimBLogic/CyberDailyLog/blob/main/src/cyberdailylog/state.py
-- Publication evidence: https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/publication-timing.json
+- Historical GitHub publication evidence (4 November 2026 snapshot; current dashboard: https://cyberdailylog.jimblogic.chatgpt.site/): https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/publication-timing.json
 - Defensive Homelab: local WSL2 / Docker Desktop LITE pilot, 4–5 November 2026. Four services running; Prometheus 2/2 UP. Filesystem telemetry recovered in the WSL2 FS-001 spot check (draft PR #18); no claim of sustained stability or Pi compatibility. Public PR #14: 31/31 synthetic tests; operator subsequently reported 35/35 local tests on 5 November (code tests, not live security controls). Raspberry Pi NOT TESTED; Exercise 001 open. https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14
-- Interactive Lab 3D: public portfolio with a 2D fallback. https://lab.jimblogic.chatgpt.site/
-- Austrian Business Cycle Monitor: educational macro-data project; no investment advice or guaranteed data availability. https://github.com/JimBLogic/AustrianBusinessCycleMonitor
+- BrangeCycle: educational macro-data public beta with explicit freshness and source health; not investment advice. https://brangecycle.jimblogic.chatgpt.site/ — ABCM is the historical predecessor: https://github.com/JimBLogic/AustrianBusinessCycleMonitor
 - Portfolio: https://github.com/JimBLogic/jimblogic.github.io
+- Interactive Lab 3D: public portfolio with a 2D fallback. https://lab.jimblogic.chatgpt.site/
+- SatsIsfactory: early-stage open-source Bitcoin-native commerce and dispute-resolution research, local Regtest and synthetic fixtures only. No real funds, deployed product, independent human arbitration or economic viability demonstrated. https://github.com/JimBLogic/SatsIsfactory — evidence and limits: https://github.com/JimBLogic/SatsIsfactory/blob/main/docs/evidence-map.md
 
 ## Learning and certification status
 - UpgradeHub: completed Cybersecurity, Ethical Hacking & Cloud bootcamp, 350 hours (2024). Diploma: https://portfolio.jimblogic.chatgpt.site/documents/UpgradeHub-Cert.pdf

@@ -59,10 +59,20 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /EU \+ UK work rights/);
   assert.match(html, /first exam attempt on 29 September 2026/);
   assert.match(html, /GitHub main mirror/);
+  assert.match(html, /<h3>BrangeCycle<\/h3>/);
+  assert.match(html, /<h3>SatsIsfactory<\/h3>/);
+  assert.ok(html.indexOf("<h3>BrangeCycle</h3>") < html.indexOf("<h3>SatsIsfactory</h3>"));
+  assert.match(html, /No real funds, product deployment/);
+  for (const pathname of ["/certifications", "/labs/cyberdailylog", "/labs/austrian-monitor"]) {
+    assert.ok(html.includes(`href="${pathname}"`), pathname);
+  }
+  assert.ok(html.includes('href="/documents/Jaime-Ramsden-de-Frutos-CV.pdf"'));
+
   assert.match(html, /https:\/\/lab\.jimblogic\.chatgpt\.site\//);
   assert.match(html, /defensive-homelab-blue-team\/pull\/18/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /ProfilePage/);
+  assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/?"/);
   assert.match(html, /SoftwareSourceCode/);
   assert.match(html, /JimBLogic Portfolio/);
   assert.match(html, /sitemap\.xml|manifest\.webmanifest/);
@@ -94,8 +104,23 @@ test("renders every public portfolio route from the same production worker", asy
     assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
     const html = await response.text();
     assert.match(html, expected);
-    assert.ok(html.includes(`href="https://jimblogic.github.io${pathname}/"`), pathname);
+    const canonicals = html.match(/<link[^>]+rel="canonical"[^>]*>/g) ?? [];
+    assert.equal(canonicals.length, 1, pathname);
+    const expectedUrl = `https://portfolio.jimblogic.chatgpt.site${pathname}${pathname === "/privacy" ? "/" : ""}`;
+    assert.ok(canonicals[0].includes(`href="${expectedUrl}"`), pathname);
+    if (pathname !== "/privacy") {
+      const openGraph = html.match(/<meta[^>]+property="og:url"[^>]+>/g) ?? [];
+      assert.equal(openGraph.length, 1, pathname);
+      assert.ok(openGraph[0].includes(`content="${expectedUrl}"`), pathname);
+    }
     assert.equal(response.headers.get("set-cookie"), null);
+    if (pathname === "/labs/austrian-monitor") {
+      assert.match(html, /read-only archive/i);
+      assert.match(html, /originally automated with GitHub Actions/);
+      assert.match(html, /BrangeCycle is its successor and is available as a public beta/);
+      assert.match(html, /https:\/\/austrian-business-cycle-monitor\.jimblogic\.chatgpt\.site/);
+      assert.match(html, /href="https:\/\/brangecycle\.jimblogic\.chatgpt\.site\/" target="_blank" rel="noopener noreferrer"/);
+    }
     if (pathname === "/labs/cyberdailylog") {
       assert.match(html, /SOC case study: a verifiable closure/);
       assert.match(html, /05:02:45/);
@@ -124,7 +149,7 @@ test("serves crawl discovery routes", async () => {
   const robotsText = await robots.text();
   assert.match(robotsText, /User-Agent: \*/);
   assert.match(robotsText, /User-Agent: Googlebot/);
-  assert.match(robotsText, /Sitemap: .*\/sitemap\.xml/);
+  assert.match(robotsText, /Sitemap: https:\/\/portfolio\.jimblogic\.chatgpt\.site\/sitemap\.xml/);
 
   const sitemap = await worker.fetch(
     new Request("https://portfolio.jimblogic.chatgpt.site/sitemap.xml"),
@@ -133,7 +158,17 @@ test("serves crawl discovery routes", async () => {
   );
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
-  assert.match(xml, /<loc>.*\/certifications\/<\/loc>/);
+  for (const pathname of ["/certifications", "/labs/cyberdailylog", "/labs/austrian-monitor"]) {
+    const expectedUrl = `https://portfolio.jimblogic.chatgpt.site${pathname}`;
+    assert.ok(xml.includes(`<loc>${expectedUrl}</loc>`), pathname);
+    assert.ok(!xml.includes(`<loc>${expectedUrl}/</loc>`), pathname);
+    const direct = await worker.fetch(new Request(expectedUrl), env, ctx);
+    assert.equal(direct.status, 200, pathname);
+    assert.equal(direct.headers.get("location"), null, pathname);
+  }
+  assert.match(xml, /austrian-monitor<\/loc>\s*<lastmod>2026-12-10/);
+  assert.doesNotMatch(xml, /jimblogic\.github\.io/);
+  assert.match(xml, /<lastmod>2026-12-07/);
   assert.match(xml, /<lastmod>2026-11-16/);
 
   const manifest = await worker.fetch(

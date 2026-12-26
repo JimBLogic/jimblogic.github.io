@@ -69,6 +69,7 @@ The check runs lint, byte-for-byte shared-source comparison, privacy and profess
 
 The public GitHub repository preserves the source and build instructions. Shared application files should match the Sites mirror, while platform-specific adapters keep separate build configurations. A GitHub commit is not proof of a Sites deployment.
 
+- [26 December portfolio review and validation](docs/PORTFOLIO_REVIEW_2026-12-26.md)
 - [Architecture and stable public paths](docs/ARCHITECTURE.md)
 - [Development and validation](docs/DEVELOPMENT.md)
 - [Deployment and rollback](docs/DEPLOYMENT.md)

@@ -1,13 +1,13 @@
 # JimBLogic Portfolio
 
-Source for Jaime Ramsden de Frutos' multilingual cybersecurity portfolio: ethical hacking, Red Team/pentesting, Blue Team/threat intelligence and AWS cloud foundations.
+Source for Jaime Ramsden de Frutos' multilingual cybersecurity portfolio: Junior SOC, Blue Team, cloud security and practical automation.
 
 The `main` branch is the canonical reproducible mirror of the version published through ChatGPT Sites. The same application can run locally or in a self-hosted container without rewriting the portfolio into a second codebase.
 
 ## What is included
 
 - Recruiter-first portfolio in English, Spanish and Catalan
-- Auditable project summaries for CyberDailyLog, Defensive Homelab and Austrian Business Cycle Monitor
+- Auditable project summaries ordered CyberDailyLog, Defensive Homelab, BrangeCycle (ABCM archive), portfolio/3D Lab, and early-stage SatsIsfactory research
 - Searchable credential catalogue
 - Responsive and keyboard-accessible navigation
 - Production metadata, sitemap, manifest, structured data and security headers
@@ -94,7 +94,7 @@ main source
   └─ Docker self-host
 ```
 
-ChatGPT Sites uses `.openai/hosting.json` only to identify the Sites project. Local and Docker execution do not require a ChatGPT sign-in or external database. The CyberDailyLog live snapshot is an optional public fetch with a static fallback, so the portfolio remains useful if that feed is unavailable.
+ChatGPT Sites uses `.openai/hosting.json` only to identify the Sites project. Local and Docker execution do not require a ChatGPT sign-in or external database. The CyberDailyLog snapshot is an optional public fetch with a dated static fallback. Snapshots older than 48 hours are visibly labelled historical; the current dashboard remains the destination for current data. SatsIsfactory is a local Regtest/synthetic research project, not a financial product.
 
 ## Security and privacy notes
 

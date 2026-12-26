@@ -28,6 +28,9 @@ const links = {
     "https://cyberdailylog.jimblogic.chatgpt.site",
   cyberDailyReport:
     "https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/latest.md",
+  brange: "https://brangecycle.jimblogic.chatgpt.site/",
+  sats: "https://github.com/JimBLogic/SatsIsfactory",
+  satsEvidence: "https://github.com/JimBLogic/SatsIsfactory/blob/main/docs/evidence-map.md",
   austrianMonitorLab: "/labs/austrian-monitor",
   austrianMonitorLive:
     "https://austrian-business-cycle-monitor.jimblogic.chatgpt.site",
@@ -88,7 +91,7 @@ const content = {
       statementStart: "I turn operational pressure into",
       statementAccent: "documented security practice.",
       intro:
-        "UpgradeHub graduate in Cybersecurity, Ethical Hacking & Cloud (350 hours). Open to junior roles in Red Team / pentesting, Blue Team / threat intelligence and AWS cloud security. I combine authorised lab practice, Linux, Docker and documented technical work with operational experience.",
+        "UpgradeHub graduate in Cybersecurity, Ethical Hacking & Cloud (350 hours). Seeking junior SOC / Blue Team and threat intelligence roles, with cloud-security and authorised ethical-hacking foundations. I combine authorised lab practice, Linux, Docker and documented technical work with operational experience.",
       explore: "Explore proof of work",
       cv: "Open CV",
       location: "Menorca · Remote across Spain / EU · UK eligible",
@@ -121,6 +124,7 @@ const content = {
     },
     liveFeed: {
       snapshot: "Dated report snapshot",
+      historicalSnapshot: "Archived report snapshot",
       current: "See current status in CyberDailyLog",
       assessed: "developments assessed",
       threshold: "above threshold",
@@ -202,13 +206,34 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Economics + data provenance + product thinking",
+          title: "BrangeCycle",
+          summary: "A public beta for educational macro-data analysis, combining source provenance, freshness and model limitations. BrangeCycle succeeds Austrian Business Cycle Monitor (ABCM), which remains a read-only historical archive.",
+          metrics: [
+            ["BETA", "public dashboard"],
+            ["MACRO", "economic indicators"],
+            ["ABCM", "historical predecessor"],
+          ],
+          notes: [
+            "Liquidity, credit and market-structure signals",
+            "Source provenance, visible data freshness and degradation",
+            "Transparent model and educational interpretation",
+            "Not financial advice; historical ABCM remains inspectable",
+          ],
+          href: links.brange,
+          secondaryHref: links.austrianMonitorLab,
+          secondaryLabel: "Historical ABCM brief",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Product + QA + secure delivery",
           title: "This portfolio",
           summary:
             "A multilingual portfolio treated as a small production system: recruiter-first content, accessible controls, content security policy, responsive QA and exact-artifact deployment.",
           metrics: [
             ["3", "languages"],
-            ["CI", "build + route checks"],
+            ["QA", "build + route checks"],
             ["A11y", "keyboard + motion"],
           ],
           notes: [
@@ -230,25 +255,23 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
-          kicker: "Economics + data provenance + product thinking",
-          title: "Austrian Business Cycle Monitor",
-          summary:
-            "A transparent macro dashboard that connects liquidity, credit conditions, productive activity and market structure through an Austrian-economics lens, while keeping source health and model limits visible. Originally automated with GitHub Actions. ABCM is now a read-only historical archive; its successor, BrangeCycle, is available as a public beta on Sites.",
+          index: "05",
+          kicker: "Early-stage research · Rust + Bitcoin + Lightning",
+          title: "SatsIsfactory",
+          summary: "An open-source research laboratory for Bitcoin-native peer-to-peer commerce and dispute resolution. Local Regtest and synthetic fixtures examine signatures, spending conditions, private evidence and reviewer rewards.",
           metrics: [
-            ["3", "analytical pillars"],
-            ["MACRO", "economic indicators"],
-            ["ARCHIVE", "historical data"],
+            ["REGTEST", "isolated test chains"],
+            ["RUST", "policy and verification"],
+            ["EARLY", "experimental research"],
           ],
           notes: [
-            "Liquidity, credit and market-structure layers",
-            "Productive-activity and market indicators",
-            "Visible divergence and data-freshness states",
-            "Educational analysis, not trading advice",
+            "Documented local Core/LND experiments and reproducible Windows/Linux checks",
+            "Signed synthetic Nostr evidence; no public relay or human-arbitration proof",
+            "No real funds, product deployment, or claim of economic viability",
           ],
-          href: links.austrianMonitorLab,
-          secondaryHref: links.austrianMonitorRepo,
-          secondaryLabel: "Inspect repository",
+          href: links.sats,
+          secondaryHref: links.satsEvidence,
+          secondaryLabel: "Inspect evidence and limits",
           featured: false,
         },
       ],
@@ -437,7 +460,7 @@ const content = {
       eyebrow: "Contact",
       title: "Let’s talk about useful junior security work.",
       text:
-        "I am open to junior cybersecurity roles across Red Team / pentesting, Blue Team / security operations and AWS cloud security. I bring verified training, repeatable lab practice and clear technical documentation.",
+        "I am seeking junior SOC / Blue Team and threat intelligence roles, with cloud-security and ethical-hacking foundations. I bring verified training, repeatable lab practice and clear technical documentation.",
       email: "Email Jaime",
       linkedin: "LinkedIn",
       github: "GitHub",
@@ -475,7 +498,7 @@ const content = {
       statementStart: "Convierto presión operativa en",
       statementAccent: "práctica de seguridad documentada.",
       intro:
-        "Titulado en Ciberseguridad, Hacking Ético y Cloud por UpgradeHub (350 horas). Abierto a puestos junior de Red Team / pentesting, Blue Team / inteligencia de amenazas y seguridad AWS Cloud. Combino laboratorios autorizados, Linux, Docker y documentación técnica rigurosa con experiencia operativa.",
+        "Titulado en Ciberseguridad, Hacking Ético y Cloud por UpgradeHub (350 horas). Busco puestos junior de SOC / Blue Team e inteligencia de amenazas, con fundamentos de seguridad cloud y hacking ético autorizado. Combino laboratorios autorizados, Linux, Docker y documentación técnica rigurosa con experiencia operativa.",
       explore: "Explorar evidencia práctica",
       cv: "Abrir CV",
       location: "Menorca · Remoto en España / UE · habilitado para Reino Unido",
@@ -508,6 +531,7 @@ const content = {
     },
     liveFeed: {
       snapshot: "Copia fechada del informe",
+      historicalSnapshot: "Copia histórica del informe",
       current: "Ver el estado actual en CyberDailyLog",
       assessed: "novedades analizadas",
       threshold: "sobre el umbral",
@@ -589,13 +613,34 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Economía + procedencia de datos + producto",
+          title: "BrangeCycle",
+          summary: "Beta pública de análisis macroeconómico educativo que muestra la procedencia y actualidad de los datos y los límites del modelo. BrangeCycle sucede a Austrian Business Cycle Monitor (ABCM), conservado como archivo histórico de solo lectura.",
+          metrics: [
+            ["BETA", "dashboard público"],
+            ["MACRO", "indicadores económicos"],
+            ["ABCM", "predecesor histórico"],
+          ],
+          notes: [
+            "Señales de liquidez, crédito y estructura de mercado",
+            "Procedencia, actualidad y degradación visible de los datos",
+            "Modelo transparente e interpretación educativa",
+            "No es asesoramiento financiero; ABCM sigue consultable",
+          ],
+          href: links.brange,
+          secondaryHref: links.austrianMonitorLab,
+          secondaryLabel: "Ver archivo ABCM",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Producto + QA + entrega segura",
           title: "Este portfolio",
           summary:
             "Un portfolio multilingüe tratado como un pequeño sistema de producción: contenido para recruiters, controles accesibles, CSP, QA responsive y despliegue del artefacto exacto probado.",
           metrics: [
             ["3", "idiomas"],
-            ["CI", "build + validación de rutas"],
+            ["QA", "build + validación de rutas"],
             ["A11y", "teclado + movimiento"],
           ],
           notes: [
@@ -617,25 +662,23 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
-          kicker: "Economía + procedencia de datos + producto",
-          title: "Austrian Business Cycle Monitor",
-          summary:
-            "Un dashboard macro transparente que conecta liquidez, condiciones de crédito, actividad productiva y estructura de mercado desde una óptica de economía austriaca, mostrando la salud de las fuentes y los límites del modelo. Automaticé ABCM originalmente con GitHub Actions. Hoy se conserva como archivo histórico de solo lectura; su sucesor, BrangeCycle, está disponible como beta pública en Sites.",
+          index: "05",
+          kicker: "Investigación inicial · Rust + Bitcoin + Lightning",
+          title: "SatsIsfactory",
+          summary: "Laboratorio de investigación de código abierto para comercio entre pares y resolución de disputas con Bitcoin. Regtest local y casos sintéticos permiten estudiar firmas, condiciones de gasto, evidencia privada y recompensas a revisores.",
           metrics: [
-            ["3", "pilares analíticos"],
-            ["MACRO", "indicadores económicos"],
-            ["ARCHIVO", "datos históricos"],
+            ["REGTEST", "cadenas de prueba aisladas"],
+            ["RUST", "políticas y verificación"],
+            ["INICIAL", "investigación experimental"],
           ],
           notes: [
-            "Capas de liquidez, crédito y estructura de mercado",
-            "Indicadores de actividad productiva y mercados",
-            "Estados visibles de divergencia y actualidad de datos",
-            "Análisis educativo, no asesoramiento financiero",
+            "Experimentos locales con Core/LND y comprobaciones reproducibles en Windows y Linux",
+            "Evidencia sintética Nostr firmada; sin relays públicos ni arbitraje humano demostrado",
+            "Sin fondos reales, producto desplegado ni viabilidad económica demostrada",
           ],
-          href: links.austrianMonitorLab,
-          secondaryHref: links.austrianMonitorRepo,
-          secondaryLabel: "Revisar repositorio",
+          href: links.sats,
+          secondaryHref: links.satsEvidence,
+          secondaryLabel: "Consultar evidencia y límites",
           featured: false,
         },
       ],
@@ -824,7 +867,7 @@ const content = {
       eyebrow: "Contacto",
       title: "Hablemos de trabajo junior de seguridad que aporte valor.",
       text:
-        "Busco oportunidades junior de ciberseguridad en Red Team / pentesting, Blue Team / operaciones de seguridad y AWS Cloud. Aporto formación acreditada, laboratorios reproducibles y documentación técnica rigurosa.",
+        "Busco oportunidades junior de SOC / Blue Team e inteligencia de amenazas, con fundamentos de seguridad cloud y hacking ético. Aporto formación acreditada, laboratorios reproducibles y documentación técnica rigurosa.",
       email: "Escribir a Jaime",
       linkedin: "LinkedIn",
       github: "GitHub",
@@ -862,7 +905,7 @@ const content = {
       statementStart: "Converteixo pressió operativa en",
       statementAccent: "pràctica de seguretat documentada.",
       intro:
-        "Titulat en Ciberseguretat, Hacking Ètic i Cloud per UpgradeHub (350 hores). Obert a llocs junior de Red Team / pentesting, Blue Team / intel·ligència d’amenaces i seguretat AWS Cloud. Combino laboratoris autoritzats, Linux, Docker i documentació tècnica rigorosa amb experiència operativa.",
+        "Titulat en Ciberseguretat, Hacking Ètic i Cloud per UpgradeHub (350 hores). Cerco llocs junior de SOC / Blue Team i intel·ligència d’amenaces, amb fonaments de seguretat cloud i hacking ètic autoritzat. Combino laboratoris autoritzats, Linux, Docker i documentació tècnica rigorosa amb experiència operativa.",
       explore: "Explorar evidència pràctica",
       cv: "Obrir CV",
       location: "Menorca · Remot a Espanya / UE · habilitat per al Regne Unit",
@@ -895,6 +938,7 @@ const content = {
     },
     liveFeed: {
       snapshot: "Còpia datada de l’informe",
+      historicalSnapshot: "Còpia històrica de l’informe",
       current: "Consulta l’estat actual a CyberDailyLog",
       assessed: "novetats analitzades",
       threshold: "sobre el llindar",
@@ -976,13 +1020,34 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Economia + procedència de dades + producte",
+          title: "BrangeCycle",
+          summary: "Beta pública d’anàlisi macroeconòmica educativa que mostra la procedència i actualitat de les dades i els límits del model. BrangeCycle és el successor d’Austrian Business Cycle Monitor (ABCM), conservat com a arxiu històric de només lectura.",
+          metrics: [
+            ["BETA", "dashboard públic"],
+            ["MACRO", "indicadors econòmics"],
+            ["ABCM", "predecessor històric"],
+          ],
+          notes: [
+            "Senyals de liquiditat, crèdit i estructura de mercat",
+            "Procedència, actualitat i degradació visible de les dades",
+            "Model transparent i interpretació educativa",
+            "No és assessorament financer; ABCM es pot consultar",
+          ],
+          href: links.brange,
+          secondaryHref: links.austrianMonitorLab,
+          secondaryLabel: "Veure arxiu ABCM",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Producte + QA + lliurament segur",
           title: "Aquest portfolio",
           summary:
             "Un portfolio multilingüe tractat com un petit sistema de producció: contingut per a recruiters, controls accessibles, CSP, QA responsive i desplegament de l’artefacte exacte.",
           metrics: [
             ["3", "idiomes"],
-            ["CI", "build + validació de rutes"],
+            ["QA", "build + validació de rutes"],
             ["A11y", "teclat + moviment"],
           ],
           notes: [
@@ -1004,25 +1069,23 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
-          kicker: "Economia + procedència de dades + producte",
-          title: "Austrian Business Cycle Monitor",
-          summary:
-            "Un dashboard macro transparent que connecta liquiditat, condicions de crèdit, activitat productiva i estructura de mercat des d’una òptica d’economia austríaca, mostrant la salut de les fonts i els límits del model. Vaig automatitzar ABCM inicialment amb GitHub Actions. Ara es conserva com a arxiu històric de només lectura; el seu successor, BrangeCycle, està disponible en beta pública a Sites.",
+          index: "05",
+          kicker: "Recerca inicial · Rust + Bitcoin + Lightning",
+          title: "SatsIsfactory",
+          summary: "Laboratori de recerca de codi obert per al comerç entre iguals i la resolució de disputes amb Bitcoin. Regtest local i casos sintètics permeten estudiar signatures, condicions de despesa, evidència privada i recompenses a revisors.",
           metrics: [
-            ["3", "pilars analítics"],
-            ["MACRO", "indicadors econòmics"],
-            ["ARXIU", "dades històriques"],
+            ["REGTEST", "cadenes de prova aïllades"],
+            ["RUST", "polítiques i verificació"],
+            ["INICIAL", "recerca experimental"],
           ],
           notes: [
-            "Capes de liquiditat, crèdit i estructura de mercat",
-            "Indicadors d’activitat productiva i mercats",
-            "Estats visibles de divergència i actualitat de dades",
-            "Anàlisi educativa, no assessorament financer",
+            "Experiments locals amb Core/LND i comprovacions reproduïbles a Windows i Linux",
+            "Evidència sintètica Nostr signada; sense relays públics ni arbitratge humà demostrat",
+            "Sense fons reals, producte desplegat ni viabilitat econòmica demostrada",
           ],
-          href: links.austrianMonitorLab,
-          secondaryHref: links.austrianMonitorRepo,
-          secondaryLabel: "Revisar repositori",
+          href: links.sats,
+          secondaryHref: links.satsEvidence,
+          secondaryLabel: "Consultar evidència i límits",
           featured: false,
         },
       ],
@@ -1211,7 +1274,7 @@ const content = {
       eyebrow: "Contacte",
       title: "Parlem de feina junior de seguretat que aporti valor.",
       text:
-        "Busco oportunitats junior de ciberseguretat en Red Team / pentesting, Blue Team / operacions de seguretat i AWS Cloud. Aporto formació acreditada, laboratoris reproduïbles i documentació tècnica rigorosa.",
+        "Cerco oportunitats junior de SOC / Blue Team i intel·ligència d’amenaces, amb fonaments de seguretat cloud i hacking ètic. Aporto formació acreditada, laboratoris reproduïbles i documentació tècnica rigorosa.",
       email: "Escriure a Jaime",
       linkedin: "LinkedIn",
       github: "GitHub",
@@ -1238,6 +1301,7 @@ export default function Home() {
   const [showTop, setShowTop] = useState(false);
   const [cyberDailySnapshot, setCyberDailySnapshot] =
     useState<CyberDailySnapshot | null>(null);
+  const [snapshotHistorical, setSnapshotHistorical] = useState(false);
   const t = content[language];
 
   useEffect(() => {
@@ -1309,6 +1373,7 @@ export default function Home() {
       })
       .then((data) => {
         if (cancelled || !isCyberDailySnapshot(data)) return;
+        setSnapshotHistorical(Date.now() - Date.parse(data.generated_at) > 48 * 60 * 60 * 1000);
         setCyberDailySnapshot(data);
 
       })
@@ -1348,7 +1413,7 @@ export default function Home() {
     index === 0 && cyberDailySnapshot
       ? {
           ...signal,
-          status: t.liveFeed.snapshot,
+          status: snapshotHistorical ? t.liveFeed.historicalSnapshot : t.liveFeed.snapshot,
           detail: `${cyberDailySnapshot.qualified_developments} ${t.liveFeed.assessed} · ${cyberDailySnapshot.above_threshold} ${t.liveFeed.threshold}`,
           stamp: t.liveFeed.snapshotTag,
           href: links.cyberDailyLive,
@@ -1558,7 +1623,7 @@ export default function Home() {
             <div className="work-grid">
               {t.work.cards.map((project) => (
                 <article
-                  className={`project-card ${project.featured ? "is-featured" : ""} ${project.index === "04" ? "is-wide" : ""}`}
+                  className={`project-card ${project.featured ? "is-featured" : ""}`}
                   key={project.title}
                 >
                   <div className="project-topline">
@@ -1656,8 +1721,8 @@ export default function Home() {
                       <a
                         className="quiet-link"
                         href={project.secondaryHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={project.secondaryHref.startsWith("/") ? undefined : "_blank"}
+                        rel={project.secondaryHref.startsWith("/") ? undefined : "noopener noreferrer"}
                       >
                         {project.secondaryLabel} <Arrow />
                       </a>
