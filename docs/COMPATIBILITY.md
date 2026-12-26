@@ -10,8 +10,8 @@ The root is the GitHub Pages static export; `sites/` contains the complete Sites
 
 Run `npm ci` then `npm run verify:mirror`. To verify the Sites adapter, run `npm ci` and `npm run verify` in `sites/`. The two lockfiles and build configurations remain adapter-specific.
 
-The canonical origin is https://jimblogic.github.io/ on both publications. Each content route has its own canonical URL. The source snapshot preserves the existing Sites project identity; credentials and generated output are excluded. Forks must register their own Site identity.
+The maintained canonical origin in shared source is https://portfolio.jimblogic.chatgpt.site/ on both build adapters. An older independently published Pages artifact may still contain previous metadata. Each content route has its own canonical URL. The source snapshot preserves the existing Sites project identity; credentials and generated output are excluded. Forks must register their own Site identity.
 
-A GitHub push updates the source mirror but does not publish Pages. The current custom Pages workflow is manual and is not part of the Sites release. Sites publication uses the native Sites workflow after checking the same application source. Daily public feed updates are mirrored in source and served by Sites through its own server, without browser calls to GitHub.
+A GitHub push updates the source mirror but does not publish Pages. The current custom Pages workflow is manual and is not part of the Sites release. Sites publication uses the native Sites workflow after checking the same application source. The portfolio feed is a historical public snapshot; its source timestamp is preserved. Sites serves the feed via its own server with a bundled fallback, without browser calls to GitHub. Current daily intelligence is available on [CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/).
 
 See [the privacy inventory and deployment procedure](PRIVACY_AUDIT.md).
