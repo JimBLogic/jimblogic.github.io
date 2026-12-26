@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | JimBLogic",
   },
   description:
-    "Cybersecurity, ethical hacking and AWS cloud portfolio by Jaime Ramsden de Frutos. Open to junior Red Team/pentesting, Blue Team/security operations and cloud roles; verified UpgradeHub training and practical labs.",
+    "Cybersecurity, ethical hacking and AWS cloud portfolio by Jaime Ramsden de Frutos. Seeking junior SOC / Blue Team, threat intelligence and cloud-security roles; verified UpgradeHub training and practical labs.",
   keywords: [
     "Junior Pentester",
     "Red Team",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JimBLogic | Cybersecurity, Ethical Hacking & AWS Cloud Portfolio",
     description:
-      "Cybersecurity practice across Red Team/pentesting, Blue Team/threat intelligence and AWS cloud foundations.",
+      "Cybersecurity practice centred on SOC / Blue Team, threat intelligence and AWS cloud foundations.",
     images: ["/images/generic-sbc-homelab.webp"],
   },
   icons: {
@@ -106,7 +106,7 @@ const structuredData = {
       alternateName: "JimBLogic",
       url: siteUrl,
       email: "mailto:jrf91@pm.me",
-      description: "Junior cybersecurity candidate open to Red Team/pentesting, Blue Team and AWS cloud security. UpgradeHub Cybersecurity, Ethical Hacking and Cloud bootcamp graduate (350 hours), with practical labs and CTI automation.",
+      description: "Junior cybersecurity candidate focused on SOC / Blue Team, threat intelligence and AWS cloud security. UpgradeHub Cybersecurity, Ethical Hacking and Cloud bootcamp graduate (350 hours), with practical labs and CTI automation.",
       knowsLanguage: ["English", "Spanish", "Catalan"],
       homeLocation: {
         "@type": "Place",
@@ -137,13 +137,13 @@ const structuredData = {
       url: siteUrl,
       name: "JimBLogic Portfolio",
       description:
-        "Auditable cybersecurity proof of work by cybersecurity and junior pentesting candidate Jaime Ramsden de Frutos.",
+        "Auditable cybersecurity proof of work by junior SOC / Blue Team candidate Jaime Ramsden de Frutos.",
       inLanguage: ["en", "es", "ca"],
       author: { "@id": `${siteUrl}/#person` },
     },
     {
       "@type": "ProfilePage",
-      dateModified: "2026-12-07",
+      dateModified: "2026-12-26",
       "@id": `${siteUrl}/#profile-page`,
       url: siteUrl,
       name: "JimBLogic — Cybersecurity & Ethical Hacking Portfolio",
@@ -192,8 +192,17 @@ const structuredData = {
       "@type": "SoftwareSourceCode",
       "@id": "https://github.com/JimBLogic/jimblogic.github.io#software",
       name: "JimBLogic Portfolio",
-      description: "Original multilingual portfolio with shared professional content across GitHub Pages and Sites, privacy controls and CI checks.",
+      description: "Original multilingual portfolio with shared professional content across GitHub Pages and Sites, privacy controls and local artifact checks.",
       codeRepository: "https://github.com/JimBLogic/jimblogic.github.io",
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/JimBLogic/SatsIsfactory#software",
+      name: "SatsIsfactory",
+      description: "Early-stage research laboratory for Bitcoin-native commerce and dispute resolution using local Regtest and synthetic fixtures; not a production service or financial product.",
+      codeRepository: "https://github.com/JimBLogic/SatsIsfactory",
+      programmingLanguage: "Rust",
       author: { "@id": `${siteUrl}/#person` },
     },
   ],

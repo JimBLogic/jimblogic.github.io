@@ -33,16 +33,22 @@ test('published sources do not revive unsupported claims or excluded projects', 
   assert.match(structured, /operational validation in progress/);
 });
 
-test('portfolio presents Red Team, Blue Team and AWS Cloud options without claiming AWS certification', async () => {
+
+test('all three project lists keep experimental research last', async () => {
   const home = await readFile('app/page.tsx', 'utf8');
-  const metadata = await readFile('app/layout.tsx', 'utf8');
-  for (const headline of [
-    'Cybersecurity · Ethical Hacking · AWS Cloud',
-    'Ciberseguridad · Hacking Ético · AWS Cloud',
-    'Ciberseguretat · Hacking Ètic · AWS Cloud',
-  ]) assert.ok(home.includes(headline), headline);
-  assert.ok((home.match(/Red Team \/ pentesting/g) ?? []).length >= 3);
-  assert.match(home, /Certification exams remain in preparation/);
-  assert.match(metadata, /AWS Cloud/);
-  assert.match(home, /Blue Team Junior Analyst Pathway/); // authentic training stays visible
+  const cards = [...home.matchAll(/cards: \[([\s\S]*?)\n      \],\n    \},\n    capabilities:/g)];
+  assert.equal(cards.length, 3);
+  for (const [, list] of cards) {
+    const titles = [...list.matchAll(/          title: "([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(titles.length, 5);
+    assert.equal(titles[0], 'CyberDailyLog');
+    assert.equal(titles[2], 'BrangeCycle');
+    assert.equal(titles[4], 'SatsIsfactory');
+    assert.match(list, /href: links\.sats/);
+    assert.match(list, /secondaryHref: links\.satsEvidence/);
+  }
+  assert.match(home, /Early-stage research/);
+  assert.match(home, /No real funds, product deployment/);
+  assert.match(home, /Investigación inicial/);
+  assert.match(home, /Recerca inicial/);
 });

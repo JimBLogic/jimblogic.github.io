@@ -32,7 +32,7 @@ Primary references: [AEPD cookie guide](https://www.aepd.es/guias/guia-cookies.p
 
 ## CyberDailyLog snapshot
 
-Manual dispatch of the Pages workflow reads the archived CyberDailyLog GitHub feed, records any snapshot changes in both copies, and builds and deploys the checked artifact. Sites reads the published Pages snapshot on its server. The portfolio snapshot retains the source edition date, including when the workflow uses its bundled fallback. Current daily editions are available on [CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/).
+The legacy Pages workflow is manual-only; the maintained portfolio is published independently through Sites. Sites reads the dated public Pages snapshot on its server and falls back to the bundled dated data. Snapshots older than 48 hours are visibly marked historical; the current edition is available on CyberDailyLog. No failure produces an invented timestamp or a current-coverage claim.
 
 
 ## 28 September 2026 — Sites responsibilities review
