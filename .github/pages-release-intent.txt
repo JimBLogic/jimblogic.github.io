@@ -1,0 +1,2 @@
+2026-12-29 — explicit promotion of the reviewed Pages/Sites source from PR #76.
+No scheduled release; no billing change or paid runner requested.
