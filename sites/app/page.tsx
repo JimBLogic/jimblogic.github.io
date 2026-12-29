@@ -30,6 +30,8 @@ const links = {
   cyberDailyReport:
     "https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/latest.md",
   brange: "https://brangecycle.jimblogic.chatgpt.site/",
+  fib: "https://github.com/JimBLogic/firmware-integrity-baseline",
+  fibEs: "https://github.com/JimBLogic/firmware-integrity-baseline/blob/main/README.es.md",
   sats: "https://github.com/JimBLogic/SatsIsfactory",
   satsEvidence: "https://github.com/JimBLogic/SatsIsfactory/blob/main/docs/evidence-map.md",
   austrianMonitorLab: "/labs/austrian-monitor",
@@ -207,6 +209,17 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Documentation preview · Defensive firmware",
+          title: "Firmware Integrity Baseline",
+          summary: "Public, documentation-only research into how to record firmware observations and compare them over time.",
+          metrics: [["DOCS", "documentation only"]],
+          notes: ["Native Windows, Debian and Raspberry Pi checks are pending. No executable tooling is included."],
+          href: links.fib,
+          primaryLabel: "Read the documentation",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Economics + data provenance + product thinking",
           title: "BrangeCycle",
           summary: "A public beta for educational macro-data analysis, combining source provenance, freshness and model limitations. BrangeCycle succeeds Austrian Business Cycle Monitor (ABCM), which remains a read-only historical archive.",
@@ -227,7 +240,7 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
+          index: "05",
           kicker: "Product + QA + secure delivery",
           title: "This portfolio",
           summary:
@@ -256,7 +269,7 @@ const content = {
           featured: false,
         },
         {
-          index: "05",
+          index: "06",
           kicker: "Early-stage research · Rust + Bitcoin + Lightning",
           title: "SatsIsfactory",
           summary: "An open-source research laboratory for Bitcoin-native peer-to-peer commerce and dispute resolution. Local Regtest and synthetic fixtures examine signatures, spending conditions, private evidence and reviewer rewards.",
@@ -616,6 +629,17 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Vista previa documental · Firmware defensivo",
+          title: "Firmware Integrity Baseline",
+          summary: "Investigación pública, solo documental, sobre cómo registrar observaciones del firmware y compararlas en el tiempo.",
+          metrics: [["DOCS", "solo documentación"]],
+          notes: ["Pendientes las pruebas nativas en Windows, Debian y Raspberry Pi. No incluye herramientas ejecutables."],
+          href: links.fibEs,
+          primaryLabel: "Leer la documentación",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Economía + procedencia de datos + producto",
           title: "BrangeCycle",
           summary: "Beta pública de análisis macroeconómico educativo que muestra la procedencia y actualidad de los datos y los límites del modelo. BrangeCycle sucede a Austrian Business Cycle Monitor (ABCM), conservado como archivo histórico de solo lectura.",
@@ -636,7 +660,7 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
+          index: "05",
           kicker: "Producto + QA + entrega segura",
           title: "Este portfolio",
           summary:
@@ -665,7 +689,7 @@ const content = {
           featured: false,
         },
         {
-          index: "05",
+          index: "06",
           kicker: "Investigación inicial · Rust + Bitcoin + Lightning",
           title: "SatsIsfactory",
           summary: "Laboratorio de investigación de código abierto para comercio entre pares y resolución de disputas con Bitcoin. Regtest local y casos sintéticos permiten estudiar firmas, condiciones de gasto, evidencia privada y recompensas a revisores.",
@@ -1025,6 +1049,17 @@ const content = {
         },
         {
           index: "03",
+          kicker: "Vista prèvia documental · Firmware defensiu",
+          title: "Firmware Integrity Baseline",
+          summary: "Recerca pública, només documental, sobre com registrar observacions del firmware i comparar-les al llarg del temps.",
+          metrics: [["DOCS", "només documentació"]],
+          notes: ["Pendents les proves natives a Windows, Debian i Raspberry Pi. No inclou eines executables."],
+          href: links.fib,
+          primaryLabel: "Llegir la documentació (anglès)",
+          featured: false,
+        },
+        {
+          index: "04",
           kicker: "Economia + procedència de dades + producte",
           title: "BrangeCycle",
           summary: "Beta pública d’anàlisi macroeconòmica educativa que mostra la procedència i actualitat de les dades i els límits del model. BrangeCycle és el successor d’Austrian Business Cycle Monitor (ABCM), conservat com a arxiu històric de només lectura.",
@@ -1045,7 +1080,7 @@ const content = {
           featured: false,
         },
         {
-          index: "04",
+          index: "05",
           kicker: "Producte + QA + lliurament segur",
           title: "Aquest portfolio",
           summary:
@@ -1074,7 +1109,7 @@ const content = {
           featured: false,
         },
         {
-          index: "05",
+          index: "06",
           kicker: "Recerca inicial · Rust + Bitcoin + Lightning",
           title: "SatsIsfactory",
           summary: "Laboratori de recerca de codi obert per al comerç entre iguals i la resolució de disputes amb Bitcoin. Regtest local i casos sintètics permeten estudiar signatures, condicions de despesa, evidència privada i recompenses a revisors.",
@@ -1501,8 +1536,8 @@ export default function Home() {
           </div>
         </header>
 
-        <main id="main">
-          <section className="hero" id="top" aria-labelledby="hero-title">
+        <main id="main" tabIndex={-1}>
+          <section className="hero" id="top" tabIndex={-1} aria-labelledby="hero-title">
             <div className="hero-copy">
               <div className="trace trace-a" aria-hidden="true">
                 07:00:00Z
@@ -1620,7 +1655,7 @@ export default function Home() {
             </ol>
           </section>
 
-          <section className="section work-section" id="work">
+          <section className="section work-section" id="work" tabIndex={-1}>
             <div className="section-heading">
               <p className="eyebrow">{t.work.eyebrow}</p>
               <h2>{t.work.title}</h2>
@@ -1722,9 +1757,9 @@ export default function Home() {
                           : "noopener noreferrer"
                       }
                     >
-                      {project.href.startsWith("/") ? t.work.brief : t.work.open} <Arrow />
+                      {"primaryLabel" in project ? project.primaryLabel : project.href.startsWith("/") ? t.work.brief : t.work.open} <Arrow />
                     </a>
-                    {project.secondaryHref ? (
+                    {"secondaryHref" in project && project.secondaryHref ? (
                       <a
                         className="quiet-link"
                         href={project.secondaryHref}
@@ -1740,7 +1775,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="section capabilities-section" id="capabilities">
+          <section className="section capabilities-section" id="capabilities" tabIndex={-1}>
             <div className="section-heading split-heading">
               <div>
                 <p className="eyebrow">{t.capabilities.eyebrow}</p>
@@ -1764,7 +1799,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="section evidence-section" id="evidence">
+          <section className="section evidence-section" id="evidence" tabIndex={-1}>
             <div className="section-heading evidence-heading">
               <div>
                 <p className="eyebrow">{t.evidence.eyebrow}</p>
@@ -1809,7 +1844,7 @@ export default function Home() {
             </a>
           </section>
 
-          <section className="section background-section" id="background">
+          <section className="section background-section" id="background" tabIndex={-1}>
             <div className="section-heading split-heading">
               <div>
                 <p className="eyebrow">{t.background.eyebrow}</p>
@@ -1862,7 +1897,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="section about-section" id="about">
+          <section className="section about-section" id="about" tabIndex={-1}>
             <div className="section-heading">
               <p className="eyebrow">{t.about.eyebrow}</p>
               <h2>{t.about.title}</h2>
@@ -1888,7 +1923,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="contact-section" id="contact">
+          <section className="contact-section" id="contact" tabIndex={-1}>
             <p className="eyebrow">{t.contact.eyebrow}</p>
             <h2>{t.contact.title}</h2>
             <p className="contact-copy">{t.contact.text}</p>

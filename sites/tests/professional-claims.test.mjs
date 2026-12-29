@@ -40,10 +40,12 @@ test('all three project lists keep experimental research last', async () => {
   assert.equal(cards.length, 3);
   for (const [, list] of cards) {
     const titles = [...list.matchAll(/          title: "([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(titles.length, 5);
+    assert.equal(titles.length, 6);
     assert.equal(titles[0], 'CyberDailyLog');
-    assert.equal(titles[2], 'BrangeCycle');
-    assert.equal(titles[4], 'SatsIsfactory');
+    assert.equal(titles[3], 'BrangeCycle');
+    assert.equal(titles[2], 'Firmware Integrity Baseline');
+    assert.equal(titles[5], 'SatsIsfactory');
+    assert.match(list, /href: links\.fib(?:Es)?,/);
     assert.match(list, /href: links\.sats/);
     assert.match(list, /secondaryHref: links\.satsEvidence/);
   }
@@ -69,4 +71,13 @@ test('all three languages distinguish the canonical production and Sites backup 
   }
   assert.ok(home.includes('href={`${siteUrl}/`}'));
   assert.ok(home.includes('href={`${backupUrl}/`}'));
+});
+
+
+test('native section links retain focusable destinations without replacing browser navigation', async () => {
+  const home = await readFile('app/page.tsx', 'utf8');
+  for (const id of ['main', 'top', 'work', 'capabilities', 'evidence', 'background', 'about', 'contact']) {
+    assert.ok(home.includes(`id="${id}" tabIndex={-1}`), id);
+  }
+  assert.match(home, /<a className="skip-link" href="#main">/);
 });
