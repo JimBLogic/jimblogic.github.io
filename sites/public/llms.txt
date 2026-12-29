@@ -14,19 +14,19 @@ Cybersecurity, ethical hacking and AWS cloud candidate. Seeking junior SOC / Blu
 - SatsIsfactory: early-stage open-source Bitcoin-native commerce and dispute-resolution research, local Regtest and synthetic fixtures only. No real funds, deployed product, independent human arbitration or economic viability demonstrated. https://github.com/JimBLogic/SatsIsfactory — evidence and limits: https://github.com/JimBLogic/SatsIsfactory/blob/main/docs/evidence-map.md
 
 ## Learning and certification status
-- UpgradeHub: completed Cybersecurity, Ethical Hacking & Cloud bootcamp, 350 hours (2024). Diploma: https://portfolio.jimblogic.chatgpt.site/documents/UpgradeHub-Cert.pdf
+- UpgradeHub: completed Cybersecurity, Ethical Hacking & Cloud bootcamp, 350 hours (2024). Diploma: https://jimblogic.github.io/documents/UpgradeHub-Cert.pdf
 - AIF-C01: first attempt completed 29 September 2026, not passed; targeted AWS AI study continues before a future retake. Not an earned AWS certification.
 - AWS Cloud Practitioner CLF-C02: preparing, not certified.
 - AWS SimuLearn and Skill Builder badges: learning activities, not AWS Certification exam passes.
 - TryHackMe, Security Blue Team and guided Splunk exercises: training, not professional SOC employment. https://tryhackme.com/p/JimBLogic
-- Individual learning records: https://portfolio.jimblogic.chatgpt.site/certifications
+- Individual learning records: https://jimblogic.github.io/certifications/
 
 ## Professional background
 Administration, customer operations and practical IT support. No paid SOC experience is claimed. Languages: English and Spanish (native), Catalan (professional). Menorca; remote/hybrid Spain and EU, UK eligible.
 
-Canonical: https://portfolio.jimblogic.chatgpt.site/
+Canonical: https://jimblogic.github.io/
 GitHub source mirror: https://github.com/JimBLogic/jimblogic.github.io
-GitHub Pages (may not reflect the latest update): https://jimblogic.github.io/
-Privacy: https://portfolio.jimblogic.chatgpt.site/privacy/
-CV: https://portfolio.jimblogic.chatgpt.site/documents/Jaime-Ramsden-de-Frutos-CV.pdf
+Backup / preview (ChatGPT Sites): https://portfolio.jimblogic.chatgpt.site/
+Privacy: https://jimblogic.github.io/privacy/
+CV: https://jimblogic.github.io/documents/Jaime-Ramsden-de-Frutos-CV.pdf
 Contact: mailto:jrf91@pm.me

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { ProfessionalEvidence } from "@/app/ProfessionalEvidence";
 import { careerStatus } from "@/lib/career-status";
+import { backupUrl, siteUrl } from "@/lib/portfolio-origin";
 import { useLanguage } from "@/lib/use-language";
 import type { Language } from "@/lib/local-preferences";
 
@@ -239,15 +240,15 @@ const content = {
           notes: [
             "EN / ES / CA with safe content fallbacks",
             "Accessible mobile navigation and strict-storage resilience",
-            "The published Sites source mirrored to GitHub main",
+            "Sites preview tested before GitHub Pages promotion",
             "Local production checks and container-ready self-hosting",
           ],
           delivery: {
-            label: "One reviewed source, three reproducible delivery paths",
+            label: "One reviewed source, three delivery environments",
             source: "GitHub main mirror",
             checks: "Lint · production build · route checks",
             artifact: "Verified deployable artifact",
-            targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
+            targets: ["GitHub Pages", "Sites preview", "Local / Docker"],
           },
           href: links.portfolio,
           secondaryHref: links.interactiveLab,
@@ -470,6 +471,8 @@ const content = {
     footer: {
       note: "Built as auditable proof of work.",
       privacy: "Privacy & local storage",
+      production: "Official portfolio (GitHub Pages)",
+      backup: "Backup / preview (Sites)",
       legal: "© 2026 Jaime Ramsden de Frutos",
     },
   },
@@ -646,15 +649,15 @@ const content = {
           notes: [
             "EN / ES / CA con fallbacks de contenido seguros",
             "Navegación móvil accesible y resistente a almacenamiento estricto",
-            "La fuente publicada en Sites reflejada en GitHub main",
+            "Pruebas en Sites antes de promover a GitHub Pages",
             "Comprobaciones locales y self-hosting preparado para contenedor",
           ],
           delivery: {
-            label: "Una fuente revisada, tres rutas de entrega reproducibles",
+            label: "Una fuente revisada, tres entornos de entrega",
             source: "Espejo en GitHub main",
             checks: "Lint · build de producción · pruebas de rutas",
             artifact: "Artefacto desplegable verificado",
-            targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
+            targets: ["GitHub Pages", "Sites pruebas", "Local / Docker"],
           },
           href: links.portfolio,
           secondaryHref: links.interactiveLab,
@@ -877,6 +880,8 @@ const content = {
     footer: {
       note: "Construido como evidencia práctica auditable.",
       privacy: "Privacidad y almacenamiento local",
+      production: "Portfolio oficial (GitHub Pages)",
+      backup: "Alternativa / pruebas (Sites)",
       legal: "© 2026 Jaime Ramsden de Frutos",
     },
   },
@@ -1053,15 +1058,15 @@ const content = {
           notes: [
             "EN / ES / CA amb alternatives de contingut segures",
             "Navegació mòbil accessible i resistent a l’emmagatzematge estricte",
-            "La font publicada a Sites reflectida a GitHub main",
+            "Proves a Sites abans de publicar a GitHub Pages",
             "Comprovacions locals i self-hosting preparat per a contenidor",
           ],
           delivery: {
-            label: "Una font revisada, tres rutes de lliurament reproduïbles",
+            label: "Una font revisada, tres entorns de lliurament",
             source: "Mirall a GitHub main",
             checks: "Lint · build de producció · proves de rutes",
             artifact: "Artefacte desplegable verificat",
-            targets: ["ChatGPT Sites", "Localhost", "Docker self-host"],
+            targets: ["GitHub Pages", "Sites proves", "Local / Docker"],
           },
           href: links.portfolio,
           secondaryHref: links.interactiveLab,
@@ -1284,6 +1289,8 @@ const content = {
     footer: {
       note: "Construït com a evidència pràctica auditable.",
       privacy: "Privacitat i emmagatzematge local",
+      production: "Portafolis oficial (GitHub Pages)",
+      backup: "Alternativa / proves (Sites)",
       legal: "© 2026 Jaime Ramsden de Frutos",
     },
   },
@@ -1907,7 +1914,7 @@ export default function Home() {
           <a className="wordmark" href="#top">
             JimBLogic<span>.</span>
           </a>
-          <div className="footer-centre"><p>{t.footer.note}</p><a href="/privacy/">{t.footer.privacy}</a></div>
+          <div className="footer-centre"><p>{t.footer.note}</p><a href="/privacy/">{t.footer.privacy}</a><a href={`${siteUrl}/`}>{t.footer.production}</a><a href={`${backupUrl}/`}>{t.footer.backup}</a></div>
           <p>{t.footer.legal}</p>
         </footer>
       </div>

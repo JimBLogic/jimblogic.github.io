@@ -1,2 +1,3 @@
-// Canonical origin for the maintained portfolio. The Pages repository is its source mirror.
-export const siteUrl = "https://portfolio.jimblogic.chatgpt.site";
+// Canonical public release origin; Sites remains the public preview and fallback.
+export const siteUrl = "https://jimblogic.github.io";
+export const backupUrl = "https://portfolio.jimblogic.chatgpt.site";

@@ -72,9 +72,12 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /defensive-homelab-blue-team\/pull\/18/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /ProfilePage/);
-  assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/?"/);
+  assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/jimblogic\.github\.io\/?"/);
   assert.match(html, /SoftwareSourceCode/);
   assert.match(html, /JimBLogic Portfolio/);
+  assert.match(html, /href="https:\/\/jimblogic\.github\.io\/"/);
+  assert.match(html, /href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/"/);
+  assert.match(html, /Backup \/ preview \(Sites\)/);
   assert.match(html, /sitemap\.xml|manifest\.webmanifest/);
   assert.match(html, /src="\/images\/jaime-ramsden\.webp"/);
   assert.match(html, /src="\/images\/generic-sbc-homelab\.webp"/);
@@ -106,7 +109,7 @@ test("renders every public portfolio route from the same production worker", asy
     assert.match(html, expected);
     const canonicals = html.match(/<link[^>]+rel="canonical"[^>]*>/g) ?? [];
     assert.equal(canonicals.length, 1, pathname);
-    const expectedUrl = `https://portfolio.jimblogic.chatgpt.site${pathname}${pathname === "/privacy" ? "/" : ""}`;
+    const expectedUrl = `https://jimblogic.github.io${pathname}/`;
     assert.ok(canonicals[0].includes(`href="${expectedUrl}"`), pathname);
     if (pathname !== "/privacy") {
       const openGraph = html.match(/<meta[^>]+property="og:url"[^>]+>/g) ?? [];
@@ -149,7 +152,7 @@ test("serves crawl discovery routes", async () => {
   const robotsText = await robots.text();
   assert.match(robotsText, /User-Agent: \*/);
   assert.match(robotsText, /User-Agent: Googlebot/);
-  assert.match(robotsText, /Sitemap: https:\/\/portfolio\.jimblogic\.chatgpt\.site\/sitemap\.xml/);
+  assert.match(robotsText, /Sitemap: https:\/\/jimblogic\.github\.io\/sitemap\.xml/);
 
   const sitemap = await worker.fetch(
     new Request("https://portfolio.jimblogic.chatgpt.site/sitemap.xml"),
@@ -159,15 +162,15 @@ test("serves crawl discovery routes", async () => {
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
   for (const pathname of ["/certifications", "/labs/cyberdailylog", "/labs/austrian-monitor"]) {
-    const expectedUrl = `https://portfolio.jimblogic.chatgpt.site${pathname}`;
+    const expectedUrl = `https://jimblogic.github.io${pathname}/`;
     assert.ok(xml.includes(`<loc>${expectedUrl}</loc>`), pathname);
-    assert.ok(!xml.includes(`<loc>${expectedUrl}/</loc>`), pathname);
-    const direct = await worker.fetch(new Request(expectedUrl), env, ctx);
+    assert.ok(!xml.includes(`<loc>https://jimblogic.github.io${pathname}</loc>`), pathname);
+    const direct = await worker.fetch(new Request(`https://portfolio.jimblogic.chatgpt.site${pathname}`), env, ctx);
     assert.equal(direct.status, 200, pathname);
     assert.equal(direct.headers.get("location"), null, pathname);
   }
-  assert.match(xml, /austrian-monitor<\/loc>\s*<lastmod>2026-12-10/);
-  assert.doesNotMatch(xml, /jimblogic\.github\.io/);
+  assert.match(xml, /austrian-monitor\/<\/loc>\s*<lastmod>2026-12-10/);
+  assert.doesNotMatch(xml, /portfolio\.jimblogic\.chatgpt\.site/);
   assert.match(xml, /<lastmod>2026-12-07/);
   assert.match(xml, /<lastmod>2026-11-16/);
 

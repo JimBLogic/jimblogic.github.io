@@ -2,19 +2,23 @@
 
 The root application generates a portable static `out/` directory. The source repository is updated through ordinary commits and pull requests, **without requiring GitHub Actions**. Cloudflare Pages or another static host can deploy `out/`; ChatGPT Sites publishes its independent `sites/` build through the native Sites editor.
 
-## Historical GitHub Pages URL
+## Release contract: Sites → GitHub Pages
 
-`https://jimblogic.github.io/` may continue serving its last successful GitHub Pages deployment, but **commits to `main` do not update that URL** while GitHub Actions publishing is unavailable. Do not describe source merges as live deployments. The legacy workflow is manual-only to stop automatic failed runs.
+- **Production target:** https://jimblogic.github.io/ (canonical recruiter-facing URL).
+- **Public preview and backup:** https://portfolio.jimblogic.chatgpt.site/ (not a replacement for a verified production release).
+- Preserve the last known working deployment while testing. Do not copy a newer but unverified stage into production simply because its version number is higher.
 
-Verify the existing URL only as a historical mirror (not proof of the latest release):
-   - <https://jimblogic.github.io/>
-   - <https://jimblogic.github.io/certifications/>
-   - <https://jimblogic.github.io/labs/cyberdailylog/>
-   - <https://jimblogic.github.io/labs/austrian-monitor/>
-   - <https://jimblogic.github.io/robots.txt>
-   - <https://jimblogic.github.io/sitemap.xml>
+### Promotion checklist
 
-Pull requests and pushes update repository code only. For new releases, validate locally and publish via Sites or a separate free static host; verify live output before switching recruiter links.
+1. Test the candidate in Sites and review desktop/mobile navigation, keyboard accessibility, EN/ES/CA copy and CV/certificate downloads. Capture evidence and distinguish actual browser checks from static checks.
+2. Synchronise the shared source files and verify both targets. Run `npm ci` and `npm run verify:mirror` in the root. In `sites/`, run `npm run install:ci` and `npm run verify`. The static export intentionally differs from the Worker feed proxy: it includes the validated historical snapshot and links to the current CyberDailyLog dashboard. It does not collect visitor data or make a browser cross-origin feed request.
+3. Review the pull request; merge only the verified revision. In the repository's [Actions tab](https://github.com/JimBLogic/jimblogic.github.io/actions), select the manual **Build and deploy portfolio** workflow, choose `main`, and run it. The release performs no feed refresh or push, uses the committed lockfile, validates the static output, and only then deploys it to the existing GitHub Pages environment. Do not run it repeatedly if GitHub reports an account or payment problem.
+4. Check the actual public site and the expected source revision at `/release.json`; compare all five routes and the CV, sitemap and robots files. Run `node scripts/verify-live-pages.mjs <expected-main-commit>` after a successful deployment. This verifies HTTP and release identity, not visual UX. Manually confirm the browser experience and document exceptions before changing recruiter links or publishing new canonical metadata on Sites.
+5. Publish the compatible Sites backup following the native Sites workflow, keeping the production link first. Update the GitHub profile, other portfolio redirects and future CV links to GitHub Pages, with the Sites alternative clearly identified. Confirm the new public links; do not redirect distinct product dashboards to the portfolio.
+
+### Current transition and blocker
+
+The latest observed successful Pages deployment was [4 November 2026](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/41885515541). The [16 November 2026 failed run](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/43839019684) reports that the account was locked due to a billing issue before its build ran. On 29 December 2026 the public homepage still supplied a 4 November Last-Modified header. The Sites v38 source is already mirrored in the repository; the Pages site is not yet a verified v38-or-later production release. The account owner must check [GitHub billing settings](https://github.com/settings/billing) and resolve the blocker if it remains. No paid plan or payment is required by this release procedure; no billing change is authorised. All GitHub Pages publishing modes eventually deploy through a Pages workflow; changing publishing branches does not guarantee a route around an account lock. See [official publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Docker Compose
 

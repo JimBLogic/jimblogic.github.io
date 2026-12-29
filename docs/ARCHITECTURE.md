@@ -6,9 +6,9 @@ The portfolio uses Next.js 16, React 19 and TypeScript, but its production outpu
 
 The compatibility artifact is used by the two portable deployment paths, while the same UI source is mirrored to Sites:
 
-1. The repository can build `out/` for GitHub Pages; its historical workflow is manual-only and the old public deployment does not track ordinary source merges.
+1. GitHub Pages is the intended canonical production host, publishing a validated `out/` artifact through a manual release workflow. Ordinary source merges are not deployments.
 2. Docker copies `out/` into a small Nginx runtime image.
-3. ChatGPT Sites builds the equivalent routes with its Cloudflare-compatible Vinext adapter.
+3. ChatGPT Sites is the public test and backup host; its Cloudflare-compatible Vinext adapter builds the same UI and static assets. New changes are evaluated there and in the Pages export before production promotion.
 
 Shared-file verification prevents source drift; a source match does not imply the separate public deployments are current.
 
