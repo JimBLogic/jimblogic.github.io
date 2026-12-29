@@ -22,7 +22,11 @@ The root application generates a portable static `out/` directory. The source re
 
 **ES** · Ejecuta la comprobación en vivo desde la revisión publicada. El control compara los inventarios y los hashes SHA-256 de `app/`, `lib/` y `public/` en ambos sentidos. Solo Sites admite `app/chatgpt-auth.ts`. Las verificaciones estática y pública cotejan el CV, la carta de presentación y el certificado con los PDF originales. Ante una diferencia, detente y comprueba el identificador de la versión antes de volver a publicar.
 
-### Verified production release — 29 December 2026
+### Verified production release #121 — 29 December 2026
+
+[Pages run #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608) deployed exact main revision `4f36b468f06ebddcde71d89b23587dc225c50d9a`. Sites v40 source `92be7e16d588c46e6fb37cb4c18ce830ced2f0aa` is the matched public backup. Both origins and all three source PDFs were verified. See [FIB curation evidence](PORTFOLIO_CURATION_2026-12-29.md).
+
+### Previous verified production release #120 — 29 December 2026
 
 [Pages run #120](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52522269237) succeeded, deploying exact main revision `669225394f1689a6566fe89caf2c97dbdbc46d0d`. [The live release marker](https://jimblogic.github.io/release.json) and five pages, discovery files and both PDFs were independently checked. The public Sites v39 backup followed, with the same tested shared source and the Pages canonical origin. Both hosts returned 200 on 18 combined route/document/discovery checks and the CV and diploma matched byte for byte. The GitHub profile links were promoted with [profile PR #5](https://github.com/JimBLogic/JimBLogic/pull/5).
 

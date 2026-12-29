@@ -11,3 +11,7 @@ This release candidate keeps GitHub Pages as the canonical portfolio and Sites a
 - Public Sites browser: FIB displayed third and Sats last, EN / ES / CA switched correctly; Spanish opens Spanish FIB documentation and Catalan labels its English link. Keyboard activation of #work focused that section. At observed desktop width 1348 px, scroll width equals viewport. Local preview startup failed on an environment-specific dev-registry path; mobile and full keyboard/motion matrix not newly tested.
 
 No changes to the previously published PDFs, live feed collection, third-party links outside this scope, privacy permissions, or historic project evidence. Pages release must still pass its own workflow and live revision check. The previous good release remains available until promotion succeeds.
+
+## Production confirmation
+
+[Pages release #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608) completed both validate and deploy successfully. Live release marker matched exact deployed main revision `4f36b468f06ebddcde71d89b23587dc225c50d9a`. The read-only Pages verifier confirmed five pages, discovery files and all three PDFs. Independently, both public origins returned HTTP 200 on five pages and three PDFs (16 route/document checks), the FIB link appeared on both homepages, and all three PDFs on each host matched their source bytes. Sites v40 remains the public backup. Desktop interaction was tested on Sites, not a new mobile or WCAG conformance audit. This final verification note is documentation only, not a new deployment.
