@@ -3,6 +3,10 @@ name: Build and deploy portfolio
 # Explicit promotion of validated main, not a scheduled data refresh.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/pages-release-intent.txt'
 
 permissions:
   contents: read
