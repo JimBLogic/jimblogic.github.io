@@ -116,7 +116,6 @@ const structuredData = {
         "https://github.com/JimBLogic",
         "https://www.linkedin.com/in/jimblogic/",
         "https://tryhackme.com/p/JimBLogic",
-        "https://jimblogic.github.io/",
       ],
       knowsAbout: [
         "Ethical hacking foundations",

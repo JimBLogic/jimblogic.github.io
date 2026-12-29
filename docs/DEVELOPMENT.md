@@ -41,6 +41,6 @@ npm run start
 2. Edit only the relevant source or public asset.
 3. Preserve the stable routes listed in [ARCHITECTURE.md](ARCHITECTURE.md).
 4. Run `npm run lint` and `npm test`.
-5. Run `npm run verify:mirror`, record actual check outcomes and open a pull request. The historical Pages workflow is manual-only: no automatic checks or deployment are implied by a PR. For Sites, follow the [mirror contract](COMPATIBILITY.md).
+5. Run `npm run verify:mirror`, record actual check outcomes and open a pull request. The Pages release workflow is manual-only: no deploy is implied by a PR. Before promotion, test the Sites candidate and Pages static output, verify the same functionality and preserve stable URLs. After deployment verify live release identity and routes; only then update public redirects. Follow the [mirror contract](COMPATIBILITY.md) and [release procedure](DEPLOYMENT.md).
 
 Generated directories (`.next/` and `out/`) are intentionally ignored and must not be committed.

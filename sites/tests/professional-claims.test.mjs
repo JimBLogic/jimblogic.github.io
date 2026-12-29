@@ -52,3 +52,21 @@ test('all three project lists keep experimental research last', async () => {
   assert.match(home, /Investigación inicial/);
   assert.match(home, /Recerca inicial/);
 });
+
+
+test('all three languages distinguish the canonical production and Sites backup links', async () => {
+  const home = await readFile('app/page.tsx','utf8');
+  const origin = await readFile('lib/portfolio-origin.ts','utf8');
+  assert.match(origin, /siteUrl = "https:\/\/jimblogic\.github\.io"/);
+  assert.match(origin, /backupUrl = "https:\/\/portfolio\.jimblogic\.chatgpt\.site"/);
+  for (const [production, backup] of [
+    ['Official portfolio (GitHub Pages)', 'Backup / preview (Sites)'],
+    ['Portfolio oficial (GitHub Pages)', 'Alternativa / pruebas (Sites)'],
+    ['Portafolis oficial (GitHub Pages)', 'Alternativa / proves (Sites)'],
+  ]) {
+    assert.ok(home.includes(`production: "${production}"`));
+    assert.ok(home.includes(`backup: "${backup}"`));
+  }
+  assert.ok(home.includes('href={`${siteUrl}/`}'));
+  assert.ok(home.includes('href={`${backupUrl}/`}'));
+});

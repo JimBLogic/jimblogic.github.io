@@ -4,13 +4,13 @@
 
 A multilingual (English, Spanish and Catalan) portfolio for Jaime Ramsden de Frutos, with reproducible project documentation, authorised lab practice, verified training evidence and professional background. The project is designed for technical review, not just a list of tools.
 
-[**Visit the maintained portfolio**](https://portfolio.jimblogic.chatgpt.site/) · [CV](https://portfolio.jimblogic.chatgpt.site/documents/Jaime-Ramsden-de-Frutos-CV.pdf) · [Training and certificates](https://portfolio.jimblogic.chatgpt.site/certifications/) · [GitHub profile](https://github.com/JimBLogic)
+[**Portfolio — GitHub Pages (production URL)**](https://jimblogic.github.io/) · [Backup / preview (Sites)](https://portfolio.jimblogic.chatgpt.site/) · [CV](https://jimblogic.github.io/documents/Jaime-Ramsden-de-Frutos-CV.pdf) · [Training and certificates](https://jimblogic.github.io/certifications/) · [GitHub profile](https://github.com/JimBLogic)
 
 ## Selected projects
 
 | Project | Scope and evidence |
 |---|---|
-| **[CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/)** | Defensive intelligence, source provenance and CVE prioritisation. [Case study](https://portfolio.jimblogic.chatgpt.site/labs/cyberdailylog/) · [Source](https://github.com/JimBLogic/CyberDailyLog). This portfolio's bundled snapshot is historical; open the live dashboard for current editions. |
+| **[CyberDailyLog](https://cyberdailylog.jimblogic.chatgpt.site/)** | Defensive intelligence, source provenance and CVE prioritisation. [Case study](https://jimblogic.github.io/labs/cyberdailylog/) · [Source](https://github.com/JimBLogic/CyberDailyLog). This portfolio's bundled snapshot is historical; open the live dashboard for current editions. |
 | **[Defensive Homelab](https://github.com/JimBLogic/defensive-homelab-blue-team)** | Repeatable monitoring and hardening experiments. [WSL2 pilot validation](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/14) · [FS-001 evidence and limitations](https://github.com/JimBLogic/defensive-homelab-blue-team/pull/18). Raspberry Pi deployment and full Exercise 001 remain unverified. |
 | **[BrangeCycle](https://brangecycle.jimblogic.chatgpt.site/)** | Educational macroeconomic data analysis, indicator freshness and provenance. [ABCM predecessor](https://github.com/JimBLogic/AustrianBusinessCycleMonitor) remains historical research, not an investment-advice service. |
 | **Portfolio / [Interactive Lab 3D](https://lab.jimblogic.chatgpt.site/)** | Multilingual publication, privacy by design, local source validation and an optional interactive learning environment. |
@@ -20,7 +20,7 @@ A multilingual (English, Spanish and Catalan) portfolio for Jaime Ramsden de Fru
 
 UpgradeHub Cybersecurity, Ethical Hacking & Cloud bootcamp graduate (350 hours). Open to junior SOC, Blue Team / threat-intelligence and cybersecurity roles, with related cloud-security and authorised-lab learning.
 
-- [UpgradeHub diploma](public/documents/UpgradeHub-Cert.pdf) · [Certification explorer](https://portfolio.jimblogic.chatgpt.site/certifications/) · [TryHackMe](https://tryhackme.com/p/JimBLogic).
+- [UpgradeHub diploma](public/documents/UpgradeHub-Cert.pdf) · [Certification explorer](https://jimblogic.github.io/certifications/) · [TryHackMe](https://tryhackme.com/p/JimBLogic).
 - AWS CLF-C02 in preparation; AIF-C01 attempted but not passed. AWS learning badges are not official AWS certifications.
 - [Professional claims review](docs/PROFESSIONAL_CLAIMS_AUDIT.md) records the historical evidence and explicit limitations. Guided labs and synthetic research do not establish professional SOC employment.
 
@@ -57,24 +57,24 @@ The check runs lint, byte-for-byte shared-source comparison, privacy and profess
 | [`scripts/`](scripts/) · [`tests/`](tests/) | Reproducible checks and tests |
 | [`docs/`](docs/) | Architecture, compatibility, deployment and historical audit notes |
 | [`infra/nginx/`](infra/nginx/) · [Dockerfile](Dockerfile) | Optional self-hosting |
-| [Pages workflow](.github/workflows/deploy-pages.yml) | Historical, manual-only workflow; not automatic CI or deployment |
+| [Pages workflow](.github/workflows/deploy-pages.yml) | Manual release workflow; validates and publishes the selected main revision, when Actions is available |
 
 ## Deployment and documentation
 
 | Destination | Status |
 |---|---|
-| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Maintained public portfolio and canonical origin. |
-| [GitHub Pages](https://jimblogic.github.io/) | Older independently published edition. Source merges do not republish it. |
+| [GitHub Pages](https://jimblogic.github.io/) | Canonical production target. Promotion requires a successful deployment and live verification. |
+| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Public staging / backup; use to test improvements before promotion. |
 | Local/Docker | Portable Next.js static export; [self-hosting guide](docs/DEPLOYMENT.md). |
 
-The public GitHub repository preserves the source and build instructions. Shared application files should match the Sites mirror, while platform-specific adapters keep separate build configurations. A GitHub commit is not proof of a Sites deployment.
+The public GitHub repository preserves the source and build instructions. Shared application files must match the Sites mirror; hosting adapters remain separate. A commit is not a deployment. **Transition:** the last observed successful Pages deployment was 4 November 2026; later Actions runs failed with a billing lock. Until a new release is verified live, use the Sites backup for the newer public content. See the [release procedure](docs/DEPLOYMENT.md).
 
 - [26 December portfolio review and validation](docs/PORTFOLIO_REVIEW_2026-12-26.md)
 - [Architecture and stable public paths](docs/ARCHITECTURE.md)
 - [Development and validation](docs/DEVELOPMENT.md)
 - [Deployment and rollback](docs/DEPLOYMENT.md)
 - [Compatibility and mirror contract](docs/COMPATIBILITY.md)
-- [Historical privacy audit](docs/PRIVACY_AUDIT.md) · [Current privacy notice](https://portfolio.jimblogic.chatgpt.site/privacy/)
+- [Historical privacy audit](docs/PRIVACY_AUDIT.md) · [Current privacy notice](https://jimblogic.github.io/privacy/)
 - [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
 ## License and reuse

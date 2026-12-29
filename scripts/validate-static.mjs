@@ -30,7 +30,9 @@ const [home, certifications, cyberDailyLog, austrianMonitor, robots, sitemap] = 
 assert.match(home, /JimBLogic \| Cybersecurity, Ethical Hacking &amp; AWS Cloud/);
 assert.match(home, /ProfilePage/);
 assert.match(home, /SoftwareSourceCode/);
-assert.match(home, /https:\/\/jimblogic\.github\.io/);
+assert.match(home, /href="https:\/\/jimblogic\.github\.io\/"/);
+assert.match(home, /href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/"/);
+assert.match(home, /Backup \/ preview \(Sites\)/);
 assert.match(home, /first exam attempt on 29 September 2026/);
 assert.match(home, /GitHub main mirror/);
 assert.doesNotMatch(home, /codex-preview/i);
@@ -46,10 +48,10 @@ assert.match(cyberDailyLog, /cyberdailylog\.jimblogic\.chatgpt\.site/);
 assert.doesNotMatch(cyberDailyLog, /cyberdailylog-dashboard\.jimblogic\.chatgpt\.site/);
 assert.match(austrianMonitor, /Austrian Business Cycle Monitor/);
 assert.match(austrianMonitor, /austrian-business-cycle-monitor\.jimblogic\.chatgpt\.site/);
-assert.match(robots, /Sitemap: https:\/\/portfolio\.jimblogic\.chatgpt\.site\/sitemap\.xml/);
-assert.match(sitemap, /https:\/\/portfolio\.jimblogic\.chatgpt\.site\/certifications/);
-assert.match(sitemap, /https:\/\/portfolio\.jimblogic\.chatgpt\.site\/labs\/cyberdailylog/);
-assert.match(sitemap, /https:\/\/portfolio\.jimblogic\.chatgpt\.site\/labs\/austrian-monitor/);
+assert.match(robots, /Sitemap: https:\/\/jimblogic\.github\.io\/sitemap\.xml/);
+assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/certifications/);
+assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/cyberdailylog/);
+assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/austrian-monitor/);
 
 console.log(`Validated ${required.length} static deployment artifacts.`);
 
@@ -57,10 +59,10 @@ const pages = [["", home], ["certifications/", certifications], ["labs/cyberdail
 for (const [route, html] of pages) {
   const tags = html.match(/<link[^>]+rel="canonical"[^>]*>/g) || [];
   assert.equal(tags.length, 1, route);
-  assert.ok(tags[0].includes(`href="https://portfolio.jimblogic.chatgpt.site/${route}"`), route);
+  assert.ok(tags[0].includes(`href="https://jimblogic.github.io/${route}"`), route);
   assert.match(html, /Content-Security-Policy/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|googletagmanager\.com/);
   if (route !== "privacy/") assert.match(html, /href="\/privacy\/"/);
 }
-assert.match(sitemap, /https:\/\/portfolio\.jimblogic\.chatgpt\.site\/privacy\//);
-console.log("Verified Sites canonicals, privacy links and CSP on all five routes.");
+assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/privacy\//);
+console.log("Verified GitHub Pages canonicals, privacy links and CSP on all five routes.");

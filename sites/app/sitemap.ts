@@ -17,19 +17,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}/certifications`,
+      url: `${siteUrl}/certifications/`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/labs/cyberdailylog`,
+      url: `${siteUrl}/labs/cyberdailylog/`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${siteUrl}/labs/austrian-monitor`,
+      url: `${siteUrl}/labs/austrian-monitor/`,
       lastModified: abcmLastModified,
       changeFrequency: "weekly",
       priority: 0.75,
