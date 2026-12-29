@@ -1,2 +1,2 @@
-2026-12-29 — explicit promotion of the reviewed Pages/Sites source from PR #76.
+2026-12-29 — explicit promotion of verified portfolio FIB addition, keyboard anchor improvement and mirror checks; Sites v40 source 92be7e16d588c46e6fb37cb4c18ce830ced2f0aa.
 No scheduled release; no billing change or paid runner requested.
