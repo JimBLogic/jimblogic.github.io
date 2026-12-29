@@ -16,6 +16,12 @@ The root application generates a portable static `out/` directory. The source re
 4. Check the actual public site and the expected source revision at `/release.json`; compare all five routes and the CV, sitemap and robots files. Run `node scripts/verify-live-pages.mjs <expected-main-commit>` after a successful deployment. This verifies HTTP and release identity, not visual UX. Manually confirm the browser experience and document exceptions before changing recruiter links or publishing new canonical metadata on Sites.
 5. Publish the compatible Sites backup following the native Sites workflow, keeping the production link first. Update the GitHub profile, other portfolio redirects and future CV links to GitHub Pages, with the Sites alternative clearly identified. Confirm the new public links; do not redirect distinct product dashboards to the portfolio.
 
+### Shared files and documents / Archivos y documentos compartidos
+
+**EN** · Run the live check from a checkout of the published revision. The mirror check compares both file lists and SHA-256 digests under `app/`, `lib/` and `public/`. Only Sites may add `app/chatgpt-auth.ts`. Static and live checks compare the CV, cover letter and certificate against their source PDFs. Stop on any difference and verify the release marker before publishing again.
+
+**ES** · Ejecuta la comprobación en vivo desde la revisión publicada. El control compara los inventarios y los hashes SHA-256 de `app/`, `lib/` y `public/` en ambos sentidos. Solo Sites admite `app/chatgpt-auth.ts`. Las verificaciones estática y pública cotejan el CV, la carta de presentación y el certificado con los PDF originales. Ante una diferencia, detente y comprueba el identificador de la versión antes de volver a publicar.
+
 ### Verified production release — 29 December 2026
 
 [Pages run #120](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52522269237) succeeded, deploying exact main revision `669225394f1689a6566fe89caf2c97dbdbc46d0d`. [The live release marker](https://jimblogic.github.io/release.json) and five pages, discovery files and both PDFs were independently checked. The public Sites v39 backup followed, with the same tested shared source and the Pages canonical origin. Both hosts returned 200 on 18 combined route/document/discovery checks and the CV and diploma matched byte for byte. The GitHub profile links were promoted with [profile PR #5](https://github.com/JimBLogic/JimBLogic/pull/5).

@@ -1,3 +1,4 @@
+import { documents, verifyDocument } from "./verify-documents.mjs";
 import assert from "node:assert/strict";
 
 // Read-only publication checks against the one canonical portfolio host.
@@ -28,9 +29,8 @@ const robots = await (await check("/robots.txt", /text\/plain/i)).text();
 assert.ok(robots.includes(`${origin}/sitemap.xml`));
 const sitemap = await (await check("/sitemap.xml", /xml/)).text();
 assert.ok(sitemap.includes(`${origin}/certifications/`));
-for (const path of ["/documents/Jaime-Ramsden-de-Frutos-CV.pdf", "/documents/UpgradeHub-Cert.pdf"]) {
-  const r = await check(path, /application\/pdf/i);
-  const bytes = new Uint8Array(await r.arrayBuffer());
-  assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), "%PDF-", path);
+for (const file of documents) {
+  const response = await check("/" + file, /application\/pdf/i);
+  await verifyDocument(file, Buffer.from(await response.arrayBuffer()));
 }
-console.log(`Verified live Pages release ${sha}: five pages, discovery and two PDF documents.`);
+console.log(`Verified live Pages release ${sha}: five pages, discovery and ${documents.length} PDF documents.`);
