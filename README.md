@@ -63,11 +63,11 @@ The check runs lint, byte-for-byte shared-source comparison, privacy and profess
 
 | Destination | Status |
 |---|---|
-| [GitHub Pages](https://jimblogic.github.io/) | Canonical production target. Promotion requires a successful deployment and live verification. |
-| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Public staging / backup; use to test improvements before promotion. |
+| [GitHub Pages](https://jimblogic.github.io/) | Canonical production portfolio. Release #120 verified live. |
+| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Public staging / backup (v39), verified against the production release. |
 | Local/Docker | Portable Next.js static export; [self-hosting guide](docs/DEPLOYMENT.md). |
 
-The public GitHub repository preserves the source and build instructions. Shared application files must match the Sites mirror; hosting adapters remain separate. A commit is not a deployment. **Transition:** the last observed successful Pages deployment was 4 November 2026; later Actions runs failed with a billing lock. Until a new release is verified live, use the Sites backup for the newer public content. See the [release procedure](docs/DEPLOYMENT.md).
+The public GitHub repository preserves the source and build instructions. Shared application files must match the Sites mirror; hosting adapters remain separate. A commit is not a deployment. **Verified release, 29 December 2026:** [Pages run #120](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52522269237), with the exact deployed revision at [release.json](https://jimblogic.github.io/release.json). Sites v39 is the matched backup. See the [release procedure](docs/DEPLOYMENT.md) and [verification record](docs/RELEASE_CANDIDATE_2026-12-29.md).
 
 - [26 December portfolio review and validation](docs/PORTFOLIO_REVIEW_2026-12-26.md)
 - [Architecture and stable public paths](docs/ARCHITECTURE.md)

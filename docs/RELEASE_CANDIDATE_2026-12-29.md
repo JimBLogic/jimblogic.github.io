@@ -16,3 +16,9 @@
 ## Release decision
 
 The candidate is suitable for review and release preparation; **not yet a live Pages deployment**. Until verified production publication, keep the current Sites v38 fallback available and avoid pointing recruiters exclusively to the older Pages content. After verified Pages publication, promote inbound portfolio links and update Sites canonical metadata with the validated shared source. Use the [release checklist](DEPLOYMENT.md).
+
+## Verified publication (same day)
+
+- Source PR [#76](https://github.com/JimBLogic/jimblogic.github.io/pull/76) and explicit release PR [#77](https://github.com/JimBLogic/jimblogic.github.io/pull/77) merged. [GitHub Actions #120](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52522269237) completed successfully. Live release marker matched `669225394f1689a6566fe89caf2c97dbdbc46d0d`; `verify-live-pages.mjs` passed. The CV now has the exact Sites v38/candidate SHA-256 recorded above. Browser verification on the live Pages homepage: EN → ES → CA → EN, translated primary/backup links visible, canonical Pages and 1363px desktop viewport without horizontal overflow. Mobile/browser accessibility audit not repeated.
+- Sites v39 saved from native source commit `6fcb7e85a1c0e9e5c14cbd917c4bec472f841de5`; 75/75 tracked native source files byte-identical to the GitHub `sites/` mirror, native full lint/build/test passed, deployed 29 December at 12:42:33 UTC. [Public backup](https://portfolio.jimblogic.chatgpt.site/) has the same canonical Pages origin.
+- Post-publication: **18/18** HTTP checks (five HTML routes, robots, sitemap and two PDFs per host), exact canonical routes and matching CV/diploma hashes. [Profile PR #5](https://github.com/JimBLogic/JimBLogic/pull/5) merged after Pages live verification: production first, Sites backup. No other project deployment or billing change. Subsequent documentation-only commits do not alter the deployed release marker.
