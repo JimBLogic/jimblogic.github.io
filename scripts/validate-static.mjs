@@ -1,3 +1,4 @@
+import { documents, verifyDocument } from "./verify-documents.mjs";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 
@@ -12,11 +13,12 @@ const required = [
   "out/sitemap.xml",
   "out/manifest.webmanifest",
   "out/llms.txt",
-  "out/documents/Jaime-Ramsden-de-Frutos-CV.pdf",
-  "out/documents/UpgradeHub-Cert.pdf",
+  ...documents.map((file) => "out/" + file),
 ];
 
 await Promise.all(required.map((path) => stat(path)));
+
+for (const file of documents) await verifyDocument(file, await readFile("out/" + file));
 
 const [home, certifications, cyberDailyLog, austrianMonitor, robots, sitemap] = await Promise.all([
   readFile("out/index.html", "utf8"),
