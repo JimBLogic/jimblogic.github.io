@@ -172,7 +172,7 @@ test("serves crawl discovery routes", async () => {
   assert.match(xml, /austrian-monitor\/<\/loc>\s*<lastmod>2026-12-10/);
   assert.doesNotMatch(xml, /portfolio\.jimblogic\.chatgpt\.site/);
   assert.match(xml, /<lastmod>2026-12-07/);
-  assert.match(xml, /<lastmod>2026-11-16/);
+  assert.match(xml, /<loc>https:\/\/jimblogic\.github\.io\/privacy\/<\/loc>\s*<lastmod>2026-12-30/);
 
   const manifest = await worker.fetch(
     new Request("https://portfolio.jimblogic.chatgpt.site/manifest.webmanifest"),
