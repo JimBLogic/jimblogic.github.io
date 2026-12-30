@@ -60,8 +60,14 @@ assert.match(home, /GitHub main mirror/);
 assert.doesNotMatch(home, /codex-preview/i);
 assert.match(certifications, /Credentials, without the badge wall/);
 assert.match(cyberDailyLog, /View the complete live application/);
-assert.match(cyberDailyLog, /How to evaluate the project/);
-assert.match(cyberDailyLog, /SOC case study: a verifiable closure/);
+assert.match(cyberDailyLog, /Advanced · review process and historical evidence/);
+assert.match(cyberDailyLog, /Historical example: a verifiable closure/);
+for (const html of [home, cyberDailyLog]) {
+  assert.match(html, /Defensive vulnerability triage/);
+  assert.match(html, /211 dashboard tests and 20 Chromium journeys/);
+  assert.match(html, /0e90b93f9122a352812c462317f3fc82ecfb8371\/docs\/sites-release-2026-12-30-v72\.md/);
+  assert.match(html, /Leaving the sample is not remediation/);
+}
 assert.match(cyberDailyLog, /05:02:45/);
 assert.match(home, /https:\/\/lab\.jimblogic\.chatgpt\.site\//);
 assert.match(austrianMonitor, /href="https:\/\/brangecycle\.jimblogic\.chatgpt\.site\/?[^"]*"/i);
@@ -73,7 +79,7 @@ assert.match(austrianMonitor, /austrian-business-cycle-monitor\.jimblogic\.chatg
 assert.match(robots, /Sitemap: https:\/\/jimblogic\.github\.io\/sitemap\.xml/);
 assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/certifications/);
 assert.match(sitemap, /<loc>https:\/\/jimblogic\.github\.io\/<\/loc>\s*<lastmod>2026-12-30/);
-assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/cyberdailylog/);
+assert.match(sitemap, /labs\/cyberdailylog\/<\/loc>\s*<lastmod>2026-12-30/);
 assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/austrian-monitor/);
 
 console.log(`Validated ${required.length} static deployment artifacts.`);

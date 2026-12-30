@@ -113,7 +113,7 @@ test("renders every public portfolio route from the same production worker", asy
   const routes = [
     ["/certifications", /Credentials, without the badge wall\./],
     ["/privacy", /Privacy &amp; local storage|Privacy &amp; Local Storage|Privacy &amp;|Privacy & local storage/],
-    ["/labs/cyberdailylog", /How to evaluate the project\./],
+    ["/labs/cyberdailylog", /Advanced · review process and historical evidence/],
     ["/labs/austrian-monitor", /Austrian Business Cycle Monitor/],
   ];
 
@@ -145,8 +145,11 @@ test("renders every public portfolio route from the same production worker", asy
       assert.match(html, /href="https:\/\/brangecycle\.jimblogic\.chatgpt\.site\/" target="_blank" rel="noopener noreferrer"/);
     }
     if (pathname === "/labs/cyberdailylog") {
-      assert.match(html, /SOC case study: a verifiable closure/);
+      assert.match(html, /Historical example: a verifiable closure/);
       assert.match(html, /05:02:45/);
+      assert.match(html, /Defensive vulnerability triage/);
+      assert.match(html, /211 dashboard tests and 20 Chromium journeys passed/);
+      assert.match(html, /0e90b93f9122a352812c462317f3fc82ecfb8371\/docs\/sites-release-2026-12-30-v72\.md/);
       assert.match(html, /cyberdailylog\.jimblogic\.chatgpt\.site\/api\/health/);
       assert.match(html, /https:\/\/cyberdailylog\.jimblogic\.chatgpt\.site/);
       assert.doesNotMatch(
@@ -192,7 +195,8 @@ test("serves crawl discovery routes", async () => {
   assert.match(xml, /<loc>https:\/\/jimblogic\.github\.io\/<\/loc>\s*<lastmod>2026-12-30/);
   assert.match(xml, /austrian-monitor\/<\/loc>\s*<lastmod>2026-12-10/);
   assert.doesNotMatch(xml, /portfolio\.jimblogic\.chatgpt\.site/);
-  assert.match(xml, /<lastmod>2026-12-07/);
+  assert.match(xml, /certifications\/<\/loc>\s*<lastmod>2026-12-07/);
+  assert.match(xml, /labs\/cyberdailylog\/<\/loc>\s*<lastmod>2026-12-30/);
   assert.match(xml, /<loc>https:\/\/jimblogic\.github\.io\/privacy\/<\/loc>\s*<lastmod>2026-12-30/);
 
   const manifest = await worker.fetch(

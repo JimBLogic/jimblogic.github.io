@@ -1,2 +1,3 @@
-2026-12-30 — promote the verified privacy control contrast correction from PR #87 (d223d450cfac73ae6ae7e8a92fb59cd5c0dbd92d).
-Shared Sites source 62548704e95aedf2f84276fd932d9d40efba0080; same 77-file mirror tree 84c5d930110b940664adab13776576cd2f3d6dc4. Sites v44 published; control and scoped deletion verified in public browser. No scheduled refresh or changes to credentials.
+2026-12-30 — promote the reviewed trilingual recruiter proof path and dated CyberDailyLog v72 case.
+Shared Sites source 28c16674fd4df822f55afb06c86e112d403760ea; Sites v46 saved for validation, 79 tracked Sites paths; public assets and credential records unchanged.
+Merge only after browser candidate checks, source parity and Sites candidate validation; verify canonical Pages release before promoting the public Sites backup. No feed refresh or new collection.
