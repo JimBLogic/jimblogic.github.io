@@ -1,2 +1,2 @@
-2026-12-30 — promote verified privacy disclosures and semantic SEO metadata from PRs #82 and #83.
-Shared Sites source 2b8abe4aaeb2dc9aaedf851f27d8e84ea914ec0e; same 75-file mirror tree fa387245d24ead5c1aa44e639be4912a908fc742. No scheduled refresh or changes to credentials.
+2026-12-30 — promote verified issuer source links and third-party credits from PR #86 (3131105ac9a702a236bcab0c3b10cf085f3f989f).
+Shared Sites source 8a6d2e7d38abd6b6ff0a613952f699daad19cf7d; same 77-file mirror tree 053a32c2d0981c0ded01b9f229a4b6af9ef4a27a. No scheduled refresh or changes to credentials.
