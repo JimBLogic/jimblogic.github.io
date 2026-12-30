@@ -56,6 +56,23 @@ test('all three project lists keep experimental research last', async () => {
 });
 
 
+test('FIB describes the offline comparison and its limits in each language', async () => {
+  const home = await readFile('app/page.tsx', 'utf8');
+  const cards = [...home.matchAll(/title: "Firmware Integrity Baseline",([\s\S]*?)featured: false,/g)];
+  const limits = [
+    [/offline/i, /synthetic data/, /No device data is collected/, /pending/, 'fibDemo'],
+    [/sin conexión/i, /datos sintéticos/, /No recoge datos del dispositivo/, /pendientes/, 'fibDemoEs'],
+    [/sense connexió/i, /dades sintètiques/, /No recull dades del dispositiu/, /pendents/, 'fibDemo'],
+  ];
+  assert.equal(cards.length, limits.length);
+  for (const [i, [, card]] of cards.entries()) {
+    const [offline, synthetic, scope, pending, guide] = limits[i];
+    for (const pattern of [offline, synthetic, scope, pending]) assert.match(card, pattern);
+    assert.ok(card.includes(`secondaryHref: links.${guide},`));
+  }
+});
+
+
 test('all three languages distinguish the canonical production and Sites backup links', async () => {
   const home = await readFile('app/page.tsx','utf8');
   const origin = await readFile('lib/portfolio-origin.ts','utf8');

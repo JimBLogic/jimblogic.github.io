@@ -1,2 +1,2 @@
-2026-12-29 — explicit promotion of verified portfolio FIB addition, keyboard anchor improvement and mirror checks; Sites v40 source 92be7e16d588c46e6fb37cb4c18ce830ced2f0aa.
-No scheduled release; no billing change or paid runner requested.
+2026-12-30 — publish the verified FIB offline demo description and guide links in EN, ES and CA.
+Shared Sites source 8164885b2ef6ba5409f2bea5a3287e1872669ce2. No scheduled refresh or changes to credentials.
