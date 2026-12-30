@@ -42,7 +42,7 @@ def scan(page,route,w,lang,mode,results):
     r=page.evaluate('async () => await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]}})')
     assert r['testEngine']['version']=='4.11.0'
     def summarize(items):
-        return [{'id':x['id'],'impact':x.get('impact'),'nodes':len(x['nodes']),'targets':[n['target'] for n in x['nodes']]} for x in items]
+        return [{'id':x['id'],'impact':x.get('impact'),'nodes':len(x['nodes']),'sampleTargets':[n['target'] for n in x['nodes'][:8]]} for x in items]
     row={'route':route,'viewport':w,'language':lang,'mode':mode,'passes':len(r['passes']),'inapplicable':len(r['inapplicable']),'violations':summarize(r['violations']),'incomplete':summarize(r['incomplete'])}
     results.append(row); print(json.dumps(row),flush=True)
 
@@ -69,7 +69,7 @@ def main():
                             page.wait_for_load_state('load'); page.evaluate('async () => {await document.fonts.ready; return true;}')
                             scan(page,route,w,lang,'simple',results)
                             if route in ['/','/labs/cyberdailylog/'] and lang=='en':
-                                page.locator('.cdl-proof summary').first().press('Enter'); assert page.locator('.cdl-proof details').first().evaluate('(d)=>d.open'); scan(page,route,w,lang,'advanced',results)
+                                page.locator('.cdl-proof summary').first.press('Enter'); assert page.locator('.cdl-proof details').first.evaluate('(d)=>d.open'); scan(page,route,w,lang,'advanced',results)
                             assert not blocked and not errors,(route,w,lang,blocked,errors)
                         finally:ctx.close()
                 finally:browser.close()
