@@ -1,6 +1,8 @@
 name: Portfolio browser QA (read-only)
 on:
   workflow_dispatch:
+  push:
+    branches: ["camelot/**"]
   pull_request:
     paths:
       - 'app/**'
