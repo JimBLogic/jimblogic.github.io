@@ -69,3 +69,29 @@ test("each language distinguishes the primary host, automatic mirror analytics a
   assert.ok(page.includes("managing-a-site#review-site-analytics"));
   assert.ok(page.includes("cloudflare-cookies/#__cf_bm-cookie-for-cloudflare-bot-products"));
 });
+test("privacy clear control has readable text and a visible keyboard focus ring", () => {
+  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  const rule = selector => {
+    const start = css.indexOf(selector + " {");
+    assert.ok(start >= 0, selector);
+    return css.slice(start, css.indexOf("}", start) + 1);
+  };
+  const color = (block, prop) => {
+    const value = block.match(new RegExp("(?:^|[;{]\\s*)" + prop + ":\\s*([^;]+);"))?.[1].trim();
+    assert.ok(value, prop);
+    const variable = value.match(/^var\((--[\w-]+)\)$/)?.[1];
+    const hex = variable ? rule(":root").match(new RegExp(variable + ":\\s*(#[0-9a-f]{6});", "i"))?.[1] : value;
+    assert.match(hex ?? "", /^#[0-9a-f]{6}$/i);
+    return hex;
+  };
+  const luminance = hex => hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255)
+    .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) /
+    (Math.min(luminance(a), luminance(b)) + 0.05);
+  const base = rule(".privacy-clear");
+  assert.ok(contrast(color(base, "color"), color(base, "background")) >= 4.5);
+  assert.ok(contrast(color(base, "color"), color(rule(".privacy-clear:hover"), "background")) >= 4.5);
+  assert.match(rule(".privacy-clear:focus-visible"), /outline: 2px solid var\(--paper\);/);
+  assert.match(rule(".privacy-page button"), /min-height: 44px;/);
+});

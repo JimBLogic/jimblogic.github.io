@@ -2865,8 +2865,9 @@ footer {
 .privacy-page a { color: var(--orange); text-underline-offset: 4px; }
 .privacy-page a:hover { text-decoration: underline; }
 .privacy-page button { min-height: 44px; font-size: .875rem; }
-.privacy-clear { border: 1px solid var(--orange); background: transparent; color: var(--ink); border-radius: 8px; padding: 12px 20px; cursor: pointer; }
-.privacy-clear:hover { background: rgba(247,147,26,.12); }
+.privacy-clear { border: 1px solid var(--orange); background: var(--orange); color: var(--ink); border-radius: 8px; padding: 12px 20px; cursor: pointer; font-weight: 700; }
+.privacy-clear:hover { background: #ffac4b; }
+.privacy-clear:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 .privacy-result { min-height: 3.4em; }
 .privacy-table-wrap { overflow-x: auto; }
 .privacy-page table { width: 100%; border-collapse: collapse; }
