@@ -87,5 +87,5 @@ for (const [route, html] of pages) {
   assert.doesNotMatch(html, /fonts\.googleapis\.com|googletagmanager\.com/);
   if (route !== "privacy/") assert.match(html, /href="\/privacy\/"/);
 }
-assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/privacy\//);
+assert.match(sitemap, /<loc>https:\/\/jimblogic\.github\.io\/privacy\/<\/loc>\s*<lastmod>2026-12-30/);
 console.log("Verified GitHub Pages canonicals, privacy links and CSP on all five routes.");

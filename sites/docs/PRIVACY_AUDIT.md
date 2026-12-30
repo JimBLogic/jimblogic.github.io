@@ -13,7 +13,7 @@ Scope: the public portfolio at `jimblogic.github.io` and `portfolio.jimblogic.ch
 | Fonts / images / CV | Local assets, served by the domain being visited |
 | Public news snapshot | Browser fetches only `/data/cyberdailylog.json`, omitting credentials and referrer |
 | Sites snapshot adapter | Fixed public GitHub Pages URL; no visitor headers forwarded; validated fields only; 15-minute memory cache and bundled fallback |
-| Hosting | GitHub may process technical/usage data; Sites automatically measures visitors and page views independently of the application |
+| Hosting | GitHub Pages documents security logging of visitor IP addresses, including signed-out visits. OpenAI Sites automatically measures traffic, reporting unique visitors and page-view counts to the site owner independently of this application. Hosting mechanisms and retention are not established by this source audit. |
 
 Deletion affects only the current origin. It preserves unrelated storage and reports failure when browser storage is blocked. It cannot erase hosting logs or disable platform analytics. No fictional accept/reject control has been added.
 
@@ -32,7 +32,7 @@ Primary references: [AEPD cookie guide](https://www.aepd.es/guias/guia-cookies.p
 
 ## CyberDailyLog snapshot
 
-The legacy Pages workflow is manual-only; the maintained portfolio is published independently through Sites. Sites reads the dated public Pages snapshot on its server and falls back to the bundled dated data. Snapshots older than 48 hours are visibly marked historical; the current edition is available on CyberDailyLog. No failure produces an invented timestamp or a current-coverage claim.
+GitHub Pages is the primary portfolio; Sites is an alternative mirror with its own publication workflow. Sites reads the dated public Pages snapshot on its server and falls back to the bundled dated data. Snapshots older than 48 hours are visibly marked historical; the current edition is available on CyberDailyLog. No failure produces an invented timestamp or a current-coverage claim.
 
 
 ## 28 September 2026 — Sites responsibilities review
@@ -46,3 +46,19 @@ Changes: expanded EN/ES/CA privacy information with controller, purposes, legal 
 Remaining owner checks: verify account-specific Sites contractual terms, retention and transfer safeguards; confirm rights to supplied photos/diplomas and accuracy of CV/credentials. A professional portfolio may require further LSSI identification details depending on its economic activity (Article 10); no residential address or tax identifier has been invented or published. Review linked projects separately: their code, current contents and providers are not audited by this portfolio change. No blanket legal certification or full live-platform cookie audit is claimed.
 
 References consulted: OpenAI Sites responsibilities supplied by the owner; https://help.openai.com/articles/20001340 ; https://openai.com/policies/chatgpt-sites-terms/ ; https://openai.com/policies/chatgpt-sites-data-processing-addendum/ ; https://www.aepd.es/guias/guia-cookies.pdf ; https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758 ; GDPR Regulation (EU) 2016/679.
+
+## 30 December 2026 — hosting-disclosure review (documentation only)
+
+GitHub Pages is the primary public address (https://jimblogic.github.io/); OpenAI Sites is an alternative mirror (https://portfolio.jimblogic.chatgpt.site/). Both source copies of the EN/ES/CA policy disclose the hosting distinction and automatic platform analytics. The AEPD exception for explicitly requested language preferences applies to that preference, not automatically to hosting analytics. No new tracking, cookie, storage operation, consent control or data-processing integration was implemented. The source-text regression checks confirm disclosure only; they do not prove deployed policy parity, actual browser storage behavior at either host, the platform's underlying analytics mechanism or legal compliance.
+
+Outstanding owner checks: confirm account-specific controller/processor terms, transfer safeguards and retention (including security and analytics records); verify the actual analytics/storage mechanisms and assess whether any consent requirement applies. Reassess upon a change of hosting or analytics functionality. This does not claim that a blanket privacy/consent exemption applies.
+
+Official references checked:
+- [GitHub Pages data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
+- [ChatGPT Sites analytics](https://learn.chatgpt.com/docs/sites/managing-a-site#review-site-analytics)
+- [OpenAI Sites data protection](https://help.openai.com/articles/20001340)
+- [AEPD cookie guidance](https://www.aepd.es/guias/guia-cookies.pdf#page=12)
+
+### Bounded public HTTP response-header observation — 30 December 2026
+
+On the published Sites v41, responses from `/`, `/privacy/` and `/certifications/` included a `Set-Cookie` header for the Cloudflare `__cf_bm` cookie. On the primary GitHub Pages host, the same three checked responses did not include `Set-Cookie`. Only the cookie name and attributes were noted; values were not retained. [Official Cloudflare documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/#__cf_bm-cookie-for-cloudflare-bot-products) describes a bot-protection purpose and expiry following 30 minutes of continuous inactivity. This dated sample is distinct from application-code checks and does not establish other cookies, browser storage behavior or actual infrastructure retention. Provider documentation does not establish a legal exemption for this deployment. No hosting or consent settings were changed.
