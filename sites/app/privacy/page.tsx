@@ -14,6 +14,7 @@ const copy = {
     requests: "You may also request portability where applicable. To exercise a right, write to the contact address below; only information necessary to verify your request will be sought. The normal response period is one month, with any legally permitted extension explained to you. Do not send passwords, payment-card details, health records or confidential third-party information.",
     terms: "About this portfolio and its content",
     termsText: "This is a personal professional portfolio for recruiters and adults interested in technical projects. It has no visitor accounts, public posts, uploads, purchases or financial transactions, and is not directed at children. Cybersecurity projects are for defensive learning and testing with the system owner’s authorisation. Economic projects are educational and do not provide personalised investment advice.",
+    attribution: "Third-party licence notices", attributionSources: "Asset sources and rights boundaries",
     ownership: "Third-party names, trademarks and credentials identify their respective organisations; they do not imply sponsorship, affiliation or endorsement. Course completion is distinct from passing a professional certification exam. External projects have their own terms and privacy practices. If you identify content that may infringe your rights or disclose confidential information, email its URL and the reason so it can be reviewed and, where appropriate, corrected or removed.",
     title: "Privacy & local storage", back: "Back to portfolio", language: "Language",
     updated: "Hosting disclosure reviewed: 30 December 2026", local: "What stays on your device",
@@ -40,6 +41,7 @@ const copy = {
     requests: "También puedes solicitar la portabilidad cuando proceda. Para ejercer tus derechos, escribe al contacto indicado; solo se solicitará la información necesaria para verificar tu petición. El plazo ordinario de respuesta es de un mes, informándote de cualquier ampliación legalmente permitida. No envíes contraseñas, datos de tarjetas, información sanitaria ni información confidencial de terceros.",
     terms: "Sobre el portfolio y sus contenidos",
     termsText: "Es un portfolio profesional personal dirigido a reclutadores y adultos interesados en proyectos técnicos. No ofrece cuentas de visitantes, publicaciones públicas, subidas de archivos, compras ni transacciones financieras, y no se dirige a menores. Los proyectos de ciberseguridad tienen fines de aprendizaje defensivo y pruebas con autorización del titular del sistema. Los proyectos económicos son educativos y no ofrecen asesoramiento personalizado de inversión.",
+    attribution: "Avisos de licencias de terceros", attributionSources: "Fuentes y límites de reutilización",
     ownership: "Los nombres, marcas y credenciales de terceros identifican a sus respectivas organizaciones; no implican patrocinio, afiliación ni respaldo. Completar un curso no equivale a superar un examen de certificación profesional. Los proyectos externos tienen sus propias condiciones y prácticas de privacidad. Si detectas contenido que pueda vulnerar tus derechos o divulgar información confidencial, comunica por correo su URL y el motivo para revisarlo y, cuando proceda, corregirlo o retirarlo.",
     title: "Privacidad y almacenamiento local", back: "Volver al portfolio", language: "Idioma",
     updated: "Información del alojamiento revisada: 30 de diciembre de 2026", local: "Qué queda en tu dispositivo",
@@ -66,6 +68,7 @@ const copy = {
     requests: "També pots demanar la portabilitat quan correspongui. Per exercir els drets, escriu al contacte indicat; només es demanarà la informació necessària per verificar la petició. El termini ordinari de resposta és d’un mes, informant-te de qualsevol ampliació legalment permesa. No enviïs contrasenyes, dades de targetes, informació sanitària ni informació confidencial de tercers.",
     terms: "Sobre el portfolio i els continguts",
     termsText: "És un portfolio professional personal adreçat a reclutadors i adults interessats en projectes tècnics. No ofereix comptes de visitants, publicacions públiques, càrregues de fitxers, compres ni transaccions financeres, i no s’adreça a menors. Els projectes de ciberseguretat són d’aprenentatge defensiu i proves amb autorització del titular del sistema. Els projectes econòmics són educatius i no ofereixen assessorament personalitzat d’inversió.",
+    attribution: "Avisos de llicències de tercers", attributionSources: "Fonts i límits de reutilització",
     ownership: "Els noms, marques i credencials de tercers identifiquen les seves organitzacions; no impliquen patrocini, afiliació ni suport. Completar un curs no equival a superar un examen de certificació professional. Els projectes externs tenen condicions i pràctiques de privacitat pròpies. Si detectes contingut que pugui vulnerar els teus drets o divulgar informació confidencial, comunica per correu la URL i el motiu per revisar-lo i, quan correspongui, corregir-lo o retirar-lo.",
     title: "Privacitat i emmagatzematge local", back: "Tornar al portfolio", language: "Idioma",
     updated: "Informació de l’allotjament revisada: 30 de desembre de 2026", local: "Què queda al teu dispositiu",
@@ -110,7 +113,7 @@ export default function PrivacyPage() {
     </section>
     <section><h2>{t.processing}</h2><p>{t.processingText}</p></section>
     <section><h2>{t.retention}</h2><p>{t.retentionText}</p></section>
-    <section><h2>{t.terms}</h2><p>{t.termsText}</p><p>{t.ownership}</p></section>
+    <section><h2>{t.terms}</h2><p>{t.termsText}</p><p>{t.ownership}</p><p><a href="/third-party-notices.txt">{t.attribution}</a>{" · "}<a href="https://github.com/JimBLogic/jimblogic.github.io/blob/main/docs/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">{t.attributionSources}</a></p></section>
     <section><h2>{t.contact}</h2><p>{t.rights}</p><p>{t.requests}</p><a href="mailto:jrf91@pm.me">jrf91@pm.me</a>
       <h3>{t.sources}</h3><ul>
         <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages · Data collection</a></li>

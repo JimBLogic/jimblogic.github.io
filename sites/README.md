@@ -115,3 +115,5 @@ ChatGPT Sites uses `.openai/hosting.json` only to identify the Sites project. Lo
 ## License and personal content
 
 The code may be inspected and reused as a technical reference. Jaime Ramsden de Frutos' name, portrait, CV and personal career content are not granted for impersonation or republication as another person's portfolio.
+
+See [third-party attribution and notices](docs/THIRD_PARTY_NOTICES.md) for original sources, licence notices and rights boundaries.
