@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { readSavedLanguage, rememberLanguage, clearLocalPreferences } from "../lib/local-preferences.ts";
 import { isCyberDailySnapshot } from "../lib/feed.ts";
 
@@ -46,4 +47,24 @@ test("feed validation rejects invalid dates and non-numeric counts before render
   assert.equal(isCyberDailySnapshot({ ...data, generated_at: "not a date" }), false);
   assert.equal(isCyberDailySnapshot({ ...data, above_threshold: -1 }), false);
   assert.equal(isCyberDailySnapshot(null), false);
+});
+
+test("each language distinguishes the primary host, automatic mirror analytics and scoped local preference", () => {
+  const page = readFileSync(new URL("../app/privacy/page.tsx", import.meta.url), "utf8");
+  const requirements = {
+    en: ["IP addresses are logged", "automatically measures traffic", "unique visitors and page views", "does not determine whether hosting analytics needs consent", "do not disable platform analytics"],
+    es: ["registra las direcciones IP", "mide el tráfico automáticamente", "visitantes únicos y páginas vistas", "no determina si la analítica del alojamiento requiere consentimiento", "no desactivan la analítica"],
+    ca: ["registra les adreces IP", "mesura el trànsit automàticament", "visitants únics i pàgines vistes", "no determina si l’analítica de l’allotjament requereix consentiment", "no desactiven l’analítica"],
+  };
+  for (const [language, phrases] of Object.entries(requirements)) {
+    const start = page.indexOf(`  ${language}: {`);
+    const end = page.indexOf("\n  },", start);
+    assert.ok(start >= 0 && end > start, language);
+    const copy = page.slice(start, end);
+    for (const phrase of ["jimblogic.github.io", "portfolio.jimblogic.chatgpt.site", ...phrases]) {
+      assert.ok(copy.includes(phrase), `${language}: ${phrase}`);
+    }
+  }
+  assert.ok(page.includes("what-is-github-pages#data-collection"));
+  assert.ok(page.includes("managing-a-site#review-site-analytics"));
 });
