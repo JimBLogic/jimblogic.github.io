@@ -1,2 +1,2 @@
-2026-12-30 — publish the verified FIB offline demo description and guide links in EN, ES and CA.
-Shared Sites source 8164885b2ef6ba5409f2bea5a3287e1872669ce2. No scheduled refresh or changes to credentials.
+2026-12-30 — promote verified privacy disclosures and semantic SEO metadata from PRs #82 and #83.
+Shared Sites source 2b8abe4aaeb2dc9aaedf851f27d8e84ea914ec0e; same 75-file mirror tree fa387245d24ead5c1aa44e639be4912a908fc742. No scheduled refresh or changes to credentials.
