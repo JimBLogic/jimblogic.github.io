@@ -1,3 +1,3 @@
 2026-12-30 — promote the reviewed trilingual recruiter proof path and dated CyberDailyLog v72 case.
-Shared Sites source 0941ba43f1e97ad4972d22934adc27b4e086111e; 79 tracked Sites paths; public assets and credential records unchanged.
-Merge only after the browser candidate checks, source parity, and Sites release verification; no feed refresh or new collection.
+Shared Sites source 28c16674fd4df822f55afb06c86e112d403760ea; Sites v46 saved for validation, 79 tracked Sites paths; public assets and credential records unchanged.
+Merge only after browser candidate checks, source parity and Sites candidate validation; verify canonical Pages release before promoting the public Sites backup. No feed refresh or new collection.

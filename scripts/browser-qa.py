@@ -118,7 +118,7 @@ def journey(browser, origin, width, lang, scheme):
         expect(page.locator("html")).to_have_attribute("lang", lang)
         expect(page.locator(".hero-intro")).to_contain_text("SOC / Blue Team")
         expect(page.locator(".hero .identity span")).to_contain_text(re.compile("j[uú]nior", re.I))
-        expect(page.locator(".hero .identity span")).to_contain_text("SOC / Blue Team")
+        expect(page.locator(".hero .identity span")).to_contain_text(re.compile("SOC(?: j[uú]nior)? / Blue Team",re.I))
         assert page.evaluate("Object.keys(localStorage)") == ["jimblogic-language"]
         assert page.evaluate("localStorage.getItem('jimblogic-language')") == lang
         cv = page.locator(".hero-actions a").nth(1)

@@ -55,6 +55,8 @@ npm run start
 
 The check runs lint, byte-for-byte shared-source comparison, privacy and professional-claim tests, a historical framework dependency-floor regression check, a production build and static-artifact validation. See [development and validation](docs/DEVELOPMENT.md) for the individual commands. The start script serves the generated `out/` artifact and may fetch its declared serving utility if it is not already available.
 
+Optional: [reproduce the recruiter-path browser checks](docs/RECRUITER_PATH_QA.md).
+
 ## Repository map
 
 | Path | Purpose |

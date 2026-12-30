@@ -55,6 +55,8 @@ npm run start
 
 El control ejecuta el análisis estático, la comparación byte a byte del código compartido, las pruebas de privacidad y de afirmaciones profesionales, una comprobación de regresión histórica de la versión mínima de dependencias del framework, una compilación de producción y la validación del resultado estático. Consulta [desarrollo y validación](docs/DEVELOPMENT.md) para los comandos individuales. El script de inicio sirve los archivos generados en `out/` y puede descargar la utilidad de servicio declarada si todavía no está disponible.
 
+Opcional: [reproduce las pruebas de navegador del recorrido profesional](docs/RECRUITER_PATH_QA.es.md).
+
 ## Mapa del repositorio
 
 | Ruta | Finalidad |
