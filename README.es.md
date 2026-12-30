@@ -57,6 +57,8 @@ El control ejecuta el análisis estático, la comparación byte a byte del códi
 
 Opcional: [reproduce las pruebas de navegador del recorrido profesional](docs/RECRUITER_PATH_QA.es.md).
 
+[Publicación verificada del recorrido profesional, 30 de diciembre de 2026](docs/RECRUITER_PATH_RELEASE_2026-12-30.es.md).
+
 ## Mapa del repositorio
 
 | Ruta | Finalidad |

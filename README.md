@@ -57,6 +57,8 @@ The check runs lint, byte-for-byte shared-source comparison, privacy and profess
 
 Optional: [reproduce the recruiter-path browser checks](docs/RECRUITER_PATH_QA.md).
 
+[Verified recruiter-path release, 30 December 2026](docs/RECRUITER_PATH_RELEASE_2026-12-30.md).
+
 ## Repository map
 
 | Path | Purpose |
