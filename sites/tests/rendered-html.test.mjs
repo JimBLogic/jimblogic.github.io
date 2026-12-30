@@ -74,6 +74,26 @@ test("renders production portfolio metadata and content", async () => {
   assert.match(html, /ProfilePage/);
   assert.match(html, /<link[^>]+rel="canonical"[^>]+href="https:\/\/jimblogic\.github\.io\/?"/);
   assert.match(html, /SoftwareSourceCode/);
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, "one JSON-LD script");
+  const graph = JSON.parse(scripts[0][1])["@graph"];
+  const entity = (name) => {
+    const matches = graph.filter((item) => item.name === name);
+    assert.equal(matches.length, 1, name);
+    return matches[0];
+  };
+  assert.equal(graph.find((item) => item["@type"] === "ProfilePage").dateModified, "2026-12-30");
+  assert.deepEqual(entity("CyberDailyLog").programmingLanguage, ["Python", "TypeScript"]);
+  const fib = entity("Firmware Integrity Baseline");
+  assert.equal(fib.codeRepository, "https://github.com/JimBLogic/firmware-integrity-baseline");
+  assert.match(fib.description, /Synthetic data only; no device data is collected.*pending/);
+  const brange = entity("BrangeCycle");
+  assert.equal(brange.url, "https://brangecycle.jimblogic.chatgpt.site/");
+  assert.match(brange.description, /Public beta.*not investment advice/);
+  assert.equal(brange.codeRepository, undefined);
+  assert.match(entity("Austrian Business Cycle Monitor").description, /Read-only historical archive/);
+  assert.match(entity("SatsIsfactory").description, /No real funds, product deployment, independent human arbitration or economic viability demonstrated/);
+
   assert.match(html, /JimBLogic Portfolio/);
   assert.match(html, /href="https:\/\/jimblogic\.github\.io\/"/);
   assert.match(html, /href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/"/);
@@ -169,6 +189,7 @@ test("serves crawl discovery routes", async () => {
     assert.equal(direct.status, 200, pathname);
     assert.equal(direct.headers.get("location"), null, pathname);
   }
+  assert.match(xml, /<loc>https:\/\/jimblogic\.github\.io\/<\/loc>\s*<lastmod>2026-12-30/);
   assert.match(xml, /austrian-monitor\/<\/loc>\s*<lastmod>2026-12-10/);
   assert.doesNotMatch(xml, /portfolio\.jimblogic\.chatgpt\.site/);
   assert.match(xml, /<lastmod>2026-12-07/);

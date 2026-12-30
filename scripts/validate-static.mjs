@@ -32,6 +32,26 @@ const [home, certifications, cyberDailyLog, austrianMonitor, robots, sitemap] = 
 assert.match(home, /JimBLogic \| Cybersecurity, Ethical Hacking &amp; AWS Cloud/);
 assert.match(home, /ProfilePage/);
 assert.match(home, /SoftwareSourceCode/);
+const scripts = [...home.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length, 1, "one JSON-LD script");
+const graph = JSON.parse(scripts[0][1])["@graph"];
+const entity = (name) => {
+  const matches = graph.filter((item) => item.name === name);
+  assert.equal(matches.length, 1, name);
+  return matches[0];
+};
+assert.equal(graph.find((item) => item["@type"] === "ProfilePage").dateModified, "2026-12-30");
+assert.deepEqual(entity("CyberDailyLog").programmingLanguage, ["Python", "TypeScript"]);
+const fib = entity("Firmware Integrity Baseline");
+assert.equal(fib.codeRepository, "https://github.com/JimBLogic/firmware-integrity-baseline");
+assert.match(fib.description, /Synthetic data only; no device data is collected.*pending/);
+const brange = entity("BrangeCycle");
+assert.equal(brange.url, "https://brangecycle.jimblogic.chatgpt.site/");
+assert.match(brange.description, /Public beta.*not investment advice/);
+assert.equal(brange.codeRepository, undefined);
+assert.match(entity("Austrian Business Cycle Monitor").description, /Read-only historical archive/);
+assert.match(entity("SatsIsfactory").description, /No real funds, product deployment, independent human arbitration or economic viability demonstrated/);
+
 assert.match(home, /href="https:\/\/jimblogic\.github\.io\/"/);
 assert.match(home, /href="https:\/\/portfolio\.jimblogic\.chatgpt\.site\/"/);
 assert.match(home, /Backup \/ preview \(Sites\)/);
@@ -52,6 +72,7 @@ assert.match(austrianMonitor, /Austrian Business Cycle Monitor/);
 assert.match(austrianMonitor, /austrian-business-cycle-monitor\.jimblogic\.chatgpt\.site/);
 assert.match(robots, /Sitemap: https:\/\/jimblogic\.github\.io\/sitemap\.xml/);
 assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/certifications/);
+assert.match(sitemap, /<loc>https:\/\/jimblogic\.github\.io\/<\/loc>\s*<lastmod>2026-12-30/);
 assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/cyberdailylog/);
 assert.match(sitemap, /https:\/\/jimblogic\.github\.io\/labs\/austrian-monitor/);
 
