@@ -10,7 +10,7 @@ const copy = {
     next: "Next homelab evidence · pending", pending: "These are planned evidence deliverables, not completed exercises. Public templates and fictional examples do not prove operation.",
     checklist: ["Authentication triage", "Windows / Sysmon or equivalent telemetry", "SIEM query with explained results", "Sanitised incident note", "Detection tuning and before/after results"],
     labs: "TryHackMe and guided Blue Team / Splunk exercises are training. Professional experience remains administration, customer operations and practical IT support; no paid SOC role is claimed.",
-    evidence: "Inspect state tracking", timing: "Inspect publication timing", validation: "Inspect homelab validation script",
+    evidence: "Inspect historical Python state tracking", timing: "Inspect historical Python publication timing", validation: "Inspect homelab validation script",
   },
   es: {
     observed: "Observaciones locales, 4–5 de noviembre de 2026: cuatro servicios activos, Prometheus 2/2 UP, datasource de Grafana comprobado y paneles en localhost. La PR pública #14 registra 31/31 tests sintéticos y 56 PASS / 19 REVIEW_REQUIRED / 4 NOT_VERIFIED / 0 FAIL tras reiniciar. El operador comunicó después 35/35 tests locales el 5 de noviembre; son pruebas de código, no 35 controles de seguridad en vivo. La comprobación puntual FS-001 de la PR #18 (borrador) verificó la recuperación en WSL2: 9 series de tamaño y 9 de espacio libre. Quedan por verificar la revisión manual de montajes y la estabilidad de arranque. Raspberry Pi NOT TESTED; Exercise 001 sigue abierto.",
@@ -20,7 +20,7 @@ const copy = {
     next: "Próximas evidencias del homelab · pendientes", pending: "Son entregables previstos, no ejercicios completados. Las plantillas públicas y los ejemplos ficticios no acreditan operación real.",
     checklist: ["Triaje de autenticación", "Telemetría Windows / Sysmon o equivalente", "Consulta SIEM con resultados explicados", "Nota de incidente anonimizada", "Ajuste de detección y resultados antes/después"],
     labs: "TryHackMe y los ejercicios guiados Blue Team / Splunk son formación. La experiencia profesional corresponde a administración, atención al cliente y soporte IT práctico; no se afirma experiencia laboral SOC.",
-    evidence: "Revisar seguimiento de estados", timing: "Revisar tiempos de publicación", validation: "Revisar script de validación del homelab",
+    evidence: "Revisar seguimiento histórico de estados en Python", timing: "Revisar tiempos históricos de publicación en Python", validation: "Revisar script de validación del homelab",
   },
   ca: {
     observed: "Observacions locals, 4–5 de novembre de 2026: quatre serveis actius, Prometheus 2/2 UP, datasource de Grafana comprovat i panells a localhost. La PR pública #14 registra 31/31 tests sintètics i 56 PASS / 19 REVIEW_REQUIRED / 4 NOT_VERIFIED / 0 FAIL després de reiniciar. L’operador va comunicar després 35/35 tests locals el 5 de novembre; són proves de codi, no 35 controls de seguretat en viu. La comprovació puntual FS-001 de la PR #18 (esborrany) va verificar la recuperació a WSL2: 9 sèries de mida i 9 d’espai lliure. Resten per verificar la revisió manual de muntatges i l’estabilitat d’arrencada. Raspberry Pi NOT TESTED; Exercise 001 continua obert.",
@@ -30,13 +30,14 @@ const copy = {
     next: "Pròximes evidències del homelab · pendents", pending: "Són lliurables previstos, no exercicis completats. Les plantilles públiques i els exemples ficticis no acrediten operació real.",
     checklist: ["Triatge d’autenticació", "Telemetria Windows / Sysmon o equivalent", "Consulta SIEM amb resultats explicats", "Nota d’incident anonimitzada", "Ajust de detecció i resultats abans/després"],
     labs: "TryHackMe i els exercicis guiats Blue Team / Splunk són formació. L’experiència professional correspon a administració, atenció al client i suport IT pràctic; no s’afirma experiència laboral SOC.",
-    evidence: "Revisar seguiment d’estats", timing: "Revisar temps de publicació", validation: "Revisar script de validació del homelab",
+    evidence: "Revisar seguiment històric d’estats en Python", timing: "Revisar temps històrics de publicació en Python", validation: "Revisar script de validació del homelab",
   },
 };
 export function ProfessionalEvidence({ language }: { language: Language }) {
   const t = copy[language]; const status = careerStatus[language];
   return <section className="section professional-evidence" aria-labelledby="evidence-scope">
     <h2 id="evidence-scope">{t.title}</h2>
+    <details className="cdl-advanced-evidence"><summary>{({ en: "Advanced · evidence scope, training and historical notes", es: "Avanzado · alcance, formación y notas históricas", ca: "Avançat · abast, formació i notes històriques" } as const)[language]}</summary>
     <h3>{t.original}</h3><p>{t.originals}</p><p>{t.cti}</p>
     <p><a href="https://github.com/JimBLogic/CyberDailyLog/blob/main/src/cyberdailylog/state.py">{t.evidence}</a> · <a href="https://github.com/JimBLogic/CyberDailyLog/blob/main/reports/publication-timing.json">{t.timing}</a></p>
     <h3>Defensive Homelab</h3><p><strong>{status.baseline}</strong></p>
@@ -44,5 +45,6 @@ export function ProfessionalEvidence({ language }: { language: Language }) {
     <details><summary>{t.next}</summary><p>{t.pending}</p><ul>{t.checklist.map(item => <li key={item}>{item}</li>)}</ul><a href="https://github.com/JimBLogic/defensive-homelab-blue-team/blob/main/deploy/scripts/verify-stack.sh">{t.validation}</a></details>
     <h3>{t.learning}</h3><p>{t.labs}</p>
     <h3>{t.training}</h3><p>{status.aws}</p><p>{status.badge}</p>
+    </details>
   </section>;
 }

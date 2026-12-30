@@ -8,6 +8,12 @@ Portfolio multilingüe (inglés, español y catalán) de Jaime Ramsden de Frutos
 
 [**Portfolio — GitHub Pages (URL de producción)**](https://jimblogic.github.io/) · [Copia de respaldo / vista previa (Sites)](https://portfolio.jimblogic.chatgpt.site/) · [CV](https://jimblogic.github.io/documents/Jaime-Ramsden-de-Frutos-CV.pdf) · [Formación y certificados](https://jimblogic.github.io/certifications/) · [Perfil de GitHub](https://github.com/JimBLogic)
 
+## Empieza aquí: revisión profesional en 60 segundos
+
+1. Abre el [portfolio](https://jimblogic.github.io/) para conocer mi perfil y el puesto al que aspiro; puedes acceder directamente al CV mediante el enlace anterior.
+2. Abre el [caso práctico de CyberDailyLog](https://jimblogic.github.io/labs/cyberdailylog/) para entender un problema defensivo concreto, la decisión de diseño y el resultado verificado.
+3. Prueba el [panel en directo](https://cyberdailylog.jimblogic.chatgpt.site/) para consultar la edición actual. La [evidencia de publicación v72, del 30 de diciembre de 2026](https://github.com/JimBLogic/CyberDailyLog/blob/0e90b93f9122a352812c462317f3fc82ecfb8371/docs/sites-release-2026-12-30-v72.es.md) registra 211 pruebas del panel, 20 recorridos en Chromium, 145 archivos de código compartido coincidentes y observaciones intactas para la misma generación. Esto demuestra una presentación consciente de la procedencia de los datos y su validación, no la operación de un SOC empresarial ni la remediación de los CVE de la muestra.
+
 ## Proyectos seleccionados
 
 | Proyecto | Alcance y evidencias |
@@ -29,7 +35,7 @@ Graduado del bootcamp de Ciberseguridad, Hacking Ético y Cloud de UpgradeHub (3
 
 ## Inicio rápido
 
-Requisitos: Git, Node.js **22.13 o posterior** y npm. Utiliza el archivo de bloqueo de dependencias del repositorio.
+Requisitos: Git, Node.js **22.13 o posterior** y npm. Antes de continuar, comprueba los requisitos: `git --version`, `node --version` y `npm --version`. Utiliza el archivo de bloqueo de dependencias del repositorio.
 
 ```bash
 git clone https://github.com/JimBLogic/jimblogic.github.io.git
@@ -66,11 +72,11 @@ El control ejecuta el análisis estático, la comparación byte a byte del códi
 
 | Destino | Estado |
 |---|---|
-| [GitHub Pages](https://jimblogic.github.io/) | Portfolio canónico de producción. Publicación #123 completada correctamente. |
-| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Entorno público de preproducción y respaldo (v42). |
+| [GitHub Pages](https://jimblogic.github.io/) | Portfolio canónico de producción. Consulta [el indicador de publicación en directo](https://jimblogic.github.io/release.json) para conocer la revisión desplegada. |
+| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Entorno público de preproducción y respaldo. Las versiones del alojamiento se registran por separado de Pages. |
 | Local/Docker | Exportación estática portátil de Next.js; [guía de alojamiento propio](docs/DEPLOYMENT.md). |
 
-El repositorio público de GitHub conserva el código fuente y las instrucciones de compilación. Los archivos compartidos de la aplicación deben coincidir con la réplica de Sites; los adaptadores de alojamiento se mantienen separados. Un commit no es un despliegue. **Publicación histórica verificada, 29 de diciembre de 2026:** [ejecución de Pages #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608). El respaldo correspondiente en aquel momento era Sites v40. El [release.json](https://jimblogic.github.io/release.json) en directo identifica la revisión desplegada actualmente. La nueva publicación de privacidad y SEO del 30 de diciembre queda registrada en la [ejecución de Pages #123](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52714532595), completada correctamente, con su respaldo correspondiente en Sites v42. Consulta el [procedimiento de publicación](docs/DEPLOYMENT.md), el [registro de verificación de la revisión del portfolio](docs/PORTFOLIO_CURATION_2026-12-29.md) y el [registro de la publicación anterior](docs/RELEASE_CANDIDATE_2026-12-29.md).
+El repositorio público de GitHub conserva el código fuente y las instrucciones de compilación. Los archivos compartidos de la aplicación deben coincidir con la réplica de Sites; los adaptadores de alojamiento se mantienen separados. Un commit no es un despliegue. **Publicación histórica verificada, 29 de diciembre de 2026:** [ejecución de Pages #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608). El respaldo correspondiente en aquel momento era Sites v40. El [release.json](https://jimblogic.github.io/release.json) en directo identifica la revisión desplegada actualmente. La publicación histórica de privacidad y SEO del 30 de diciembre queda registrada en la [ejecución de Pages #123](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52714532595), completada correctamente, con su respaldo correspondiente en Sites v42. Consulta el [procedimiento de publicación](docs/DEPLOYMENT.md), el [registro de verificación de la revisión del portfolio](docs/PORTFOLIO_CURATION_2026-12-29.md) y el [registro de la publicación anterior](docs/RELEASE_CANDIDATE_2026-12-29.md).
 
 - [Revisión y validación del portfolio del 26 de diciembre](docs/PORTFOLIO_REVIEW_2026-12-26.md)
 - [Arquitectura y rutas públicas estables](docs/ARCHITECTURE.md)

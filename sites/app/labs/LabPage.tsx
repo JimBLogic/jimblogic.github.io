@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CyberDailyLogCase } from "@/app/CyberDailyLogCase";
 
 import { useLanguage } from "@/lib/use-language";
 export type LabId = "cyberdailylog" | "austrian-monitor";
@@ -24,9 +25,9 @@ const labConfig = {
 } as const;
 
 const closureEvidence = {
-  en: { title: "SOC case study: a verifiable closure", text: "On 7 December 2026 at 05:02:45 (Menorca), Sites confirmed a persisted daily report with CISA KEV and NVD complete. A later check did not publish a second edition. EPSS provides probability context, not confirmation of exploitation.", link: "Check the latest closure status" },
-  es: { title: "Caso SOC: un cierre verificable", text: "El 7 de diciembre de 2026 a las 05:02:45 (Menorca), Sites confirmó un informe diario guardado con CISA KEV y NVD completos. Una comprobación posterior no publicó otra edición. EPSS aporta una estimación, no confirma explotación.", link: "Comprobar el estado del último cierre" },
-  ca: { title: "Cas SOC: un tancament verificable", text: "El 7 de desembre de 2026 a les 05:02:45 (Menorca), Sites va confirmar un informe diari desat amb CISA KEV i NVD complets. Una comprovació posterior no va publicar una altra edició. EPSS aporta una estimació, no confirma explotació.", link: "Comprovar l’estat de l’últim tancament" },
+  en: { title: "Historical example: a verifiable closure", text: "On 7 December 2026 at 05:02:45 (Menorca), Sites confirmed a persisted daily report with CISA KEV and NVD complete. A later check did not publish a second edition. EPSS provides probability context, not confirmation of exploitation.", link: "Check the latest closure status" },
+  es: { title: "Ejemplo histórico: un cierre verificable", text: "El 7 de diciembre de 2026 a las 05:02:45 (Menorca), Sites confirmó un informe diario guardado con CISA KEV y NVD completos. Una comprobación posterior no publicó otra edición. EPSS aporta una estimación, no confirma explotación.", link: "Comprobar el estado del último cierre" },
+  ca: { title: "Exemple històric: un tancament verificable", text: "El 7 de desembre de 2026 a les 05:02:45 (Menorca), Sites va confirmar un informe diari desat amb CISA KEV i NVD complets. Una comprovació posterior no va publicar una altra edició. EPSS aporta una estimació, no confirma explotació.", link: "Comprovar l’estat de l’últim tancament" },
 } as const;
 
 const copy = {
@@ -84,9 +85,9 @@ const copy = {
         boundaryText:
           "A defensive research and learning project. It supports analyst review; it does not replace organisational telemetry, enrichment or human escalation decisions.",
         metrics: [
-          ["48 h", "NVD publication window"],
-          ["CVE", "KEV + EPSS"],
-          ["2", "core sources for closure"],
+          ["v72", "30 Dec 2026"],
+          ["211", "dashboard tests"],
+          ["20", "Chromium journeys"],
         ],
         accessTitle: "The working system, one click away",
         accessLead:
@@ -94,7 +95,7 @@ const copy = {
         findText:
           "A daily defensive brief, source health, observed history, watchlists and JSON/CSV exports.",
         showsText:
-          "Source validation, Python automation, data normalisation, prioritisation, documentation and bilingual product delivery.",
+          "Source validation, native dashboard engineering, data normalisation, prioritisation, documentation and bilingual product delivery.",
         relationshipText:
           "My main Blue Team experimentation project. It turns daily learning into an auditable analyst workflow supporting my wider cybersecurity and vulnerability-analysis practice.",
         accessItems: [
@@ -202,9 +203,9 @@ const copy = {
         boundaryText:
           "Proyecto defensivo de investigación y aprendizaje. Ayuda a la revisión del analista; no sustituye telemetría interna, enriquecimiento ni decisiones humanas de escalado.",
         metrics: [
-          ["48 h", "ventana de publicación NVD"],
-          ["CVE", "KEV + EPSS"],
-          ["2", "fuentes núcleo del cierre"],
+          ["v72", "30 dic 2026"],
+          ["211", "pruebas del panel"],
+          ["20", "recorridos Chromium"],
         ],
         accessTitle: "El sistema real, a un clic",
         accessLead:
@@ -212,7 +213,7 @@ const copy = {
         findText:
           "Un informe defensivo diario, salud de fuentes, histórico observado, listas de seguimiento y exportación JSON/CSV.",
         showsText:
-          "Validación de fuentes, automatización con Python, normalización de datos, priorización, documentación y entrega bilingüe de producto.",
+          "Validación de fuentes, ingeniería del panel nativo, normalización de datos, priorización, documentación y entrega bilingüe de producto.",
         relationshipText:
           "Mi principal proyecto de experimentación Blue Team. Convierte el aprendizaje diario en un flujo de analista auditable y que complementa mi práctica en ciberseguridad y análisis de vulnerabilidades.",
         accessItems: [
@@ -320,9 +321,9 @@ const copy = {
         boundaryText:
           "Projecte defensiu de recerca i aprenentatge. Ajuda la revisió de l’analista; no substitueix telemetria interna, enriquiment ni decisions humanes d’escalat.",
         metrics: [
-          ["48 h", "finestra de publicació NVD"],
-          ["CVE", "KEV + EPSS"],
-          ["2", "fonts nucli del tancament"],
+          ["v72", "30 des. 2026"],
+          ["211", "proves del tauler"],
+          ["20", "recorreguts Chromium"],
         ],
         accessTitle: "El sistema real, a un clic",
         accessLead:
@@ -330,7 +331,7 @@ const copy = {
         findText:
           "Un informe defensiu diari, salut de fonts, històric observat, llistes de seguiment i exportació JSON/CSV.",
         showsText:
-          "Validació de fonts, automatització amb Python, normalització de dades, priorització, documentació i lliurament bilingüe de producte.",
+          "Validació de fonts, enginyeria del tauler natiu, normalització de dades, priorització, documentació i lliurament bilingüe de producte.",
         relationshipText:
           "El meu principal projecte d’experimentació Blue Team. Converteix l’aprenentatge diari en un flux d’analista auditable i que complementa la meva pràctica en ciberseguretat i anàlisi de vulnerabilitats.",
         accessItems: [
@@ -508,6 +509,8 @@ export default function LabPage({ lab }: { lab: LabId }) {
             </aside>
           </section>
 
+          {!isArchive && <section className="lab-brief" aria-labelledby="cdl-proof-title"><CyberDailyLogCase language={language} headingLevel="h2" /></section>}
+
           <section className="lab-brief" aria-labelledby="lab-brief-title">
             <div className="section-heading compact">
               <p className="eyebrow">{t.briefEyebrow} · {config.code}</p>
@@ -533,7 +536,7 @@ export default function LabPage({ lab }: { lab: LabId }) {
             </div>
           </section>
 
-          <section className="lab-method" aria-labelledby="lab-method-title">
+          {isArchive ? <section className="lab-method" aria-labelledby="lab-method-title">
             <div className="section-heading compact">
               <p className="eyebrow">{t.context} · {config.code}</p>
               <h2 id="lab-method-title">{t.detailTitle}</h2>
@@ -564,17 +567,15 @@ export default function LabPage({ lab }: { lab: LabId }) {
                 <p>{project.boundaryText}</p>
               </aside>
             </div>
-          </section>
-
-          {!isArchive && (
-            <section className="lab-method" aria-labelledby="closure-evidence">
+          </section> : <details className="lab-method cdl-advanced-evidence"><summary>{({ en: "Advanced · review process and historical evidence", es: "Avanzado · proceso de revisión y evidencia histórica", ca: "Avançat · procés de revisió i evidència històrica" } as const)[language]}</summary><div className="lab-method-grid"><article><h3>{t.inside}</h3><ul>{project.insideItems.map(item => <li key={item}>{item}</li>)}</ul></article><article><h3>{t.review}</h3><ol>{project.reviewItems.map(item => <li key={item}>{item}</li>)}</ol></article></div>
+            <section aria-labelledby="closure-evidence">
               <div className="section-heading compact">
                 <h2 id="closure-evidence">{closureEvidence[language].title}</h2>
                 <p>{closureEvidence[language].text}</p>
                 <a className="lab-repo-link" href="https://cyberdailylog.jimblogic.chatgpt.site/api/health" target="_blank" rel="noopener noreferrer">{closureEvidence[language].link} <Arrow /></a>
               </div>
             </section>
-          )}
+          </details>}
 
           <nav className="lab-next" aria-label={t.related}>
             <a

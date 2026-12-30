@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { ProfessionalEvidence } from "@/app/ProfessionalEvidence";
+import { CyberDailyLogCase, cyberDailyRelease } from "@/app/CyberDailyLogCase";
 import { careerStatus } from "@/lib/career-status";
 import { backupUrl, siteUrl } from "@/lib/portfolio-origin";
 import { useLanguage } from "@/lib/use-language";
@@ -97,7 +98,7 @@ const content = {
       statementAccent: "documented security practice.",
       intro:
         "UpgradeHub graduate in Cybersecurity, Ethical Hacking & Cloud (350 hours). Seeking junior SOC / Blue Team and threat intelligence roles, with cloud-security and authorised ethical-hacking foundations. I combine authorised lab practice, Linux, Docker and documented technical work with operational experience.",
-      explore: "Explore proof of work",
+      explore: "See verified case · v72",
       cv: "Open CV",
       location: "Menorca · Remote across Spain / EU · UK eligible",
       availability:
@@ -141,10 +142,10 @@ const content = {
       intro:
         "Start with what I built, inspect how I explain decisions, then verify the training behind it.",
       steps: [
-        ["01", "See the output", "Open the live defensive intelligence project.", links.cyberDailyLab],
-        ["02", "Inspect the system", "Review the automation and validation.", links.cyberDailyLog],
-        ["03", "Follow the build", "Explore the defensive homelab baseline.", links.homelab],
-        ["04", "Verify the profile", "Open the CV and selected evidence.", links.cv],
+        ["01", "Read the defensive case", "See the problem, decision and dated result.", "#flagship-case"],
+        ["02", "Verify the release", "Inspect the v72 evidence and test scope.", cyberDailyRelease.en],
+        ["03", "Open my CV", "See my experience, skills and training.", links.cv],
+        ["04", "Explore the homelab", "Optional: see monitoring and triage practice.", links.homelab]
       ],
     },
     work: {
@@ -519,7 +520,7 @@ const content = {
       statementAccent: "práctica de seguridad documentada.",
       intro:
         "Titulado en Ciberseguridad, Hacking Ético y Cloud por UpgradeHub (350 horas). Busco puestos junior de SOC / Blue Team e inteligencia de amenazas, con fundamentos de seguridad cloud y hacking ético autorizado. Combino laboratorios autorizados, Linux, Docker y documentación técnica rigurosa con experiencia operativa.",
-      explore: "Explorar evidencia práctica",
+      explore: "Ver caso verificado · v72",
       cv: "Abrir CV",
       location: "Menorca · Remoto en España / UE · habilitado para Reino Unido",
       availability:
@@ -563,10 +564,10 @@ const content = {
       intro:
         "Empieza por lo que he construido, revisa cómo explico las decisiones y verifica después la formación que lo respalda.",
       steps: [
-        ["01", "Ver el resultado", "Abrir el proyecto de inteligencia defensiva en vivo.", links.cyberDailyLab],
-        ["02", "Revisar el sistema", "Examinar la automatización y sus validaciones.", links.cyberDailyLog],
-        ["03", "Seguir el despliegue", "Explorar la base del homelab defensivo.", links.homelab],
-        ["04", "Verificar el perfil", "Abrir el CV y la evidencia seleccionada.", links.cv],
+        ["01", "Leer el caso defensivo", "Consulta el problema, la decisión y el resultado fechado.", "#flagship-case"],
+        ["02", "Verificar la publicación", "Revisa las evidencias v72 y el alcance de las pruebas.", cyberDailyRelease.es],
+        ["03", "Abrir mi CV", "Consulta mi experiencia, competencias y formación.", links.cv],
+        ["04", "Explorar el homelab", "Opcional: práctica de monitorización y triaje.", links.homelab]
       ],
     },
     work: {
@@ -941,7 +942,7 @@ const content = {
       statementAccent: "pràctica de seguretat documentada.",
       intro:
         "Titulat en Ciberseguretat, Hacking Ètic i Cloud per UpgradeHub (350 hores). Cerco llocs junior de SOC / Blue Team i intel·ligència d’amenaces, amb fonaments de seguretat cloud i hacking ètic autoritzat. Combino laboratoris autoritzats, Linux, Docker i documentació tècnica rigorosa amb experiència operativa.",
-      explore: "Explorar evidència pràctica",
+      explore: "Veure cas verificat · v72",
       cv: "Obrir CV",
       location: "Menorca · Remot a Espanya / UE · habilitat per al Regne Unit",
       availability:
@@ -985,10 +986,10 @@ const content = {
       intro:
         "Comença pel que he construït, revisa com explico les decisions i verifica després la formació que ho sosté.",
       steps: [
-        ["01", "Veure el resultat", "Obrir el projecte d’intel·ligència defensiva en viu.", links.cyberDailyLab],
-        ["02", "Revisar el sistema", "Examinar l’automatització i les validacions.", links.cyberDailyLog],
-        ["03", "Seguir el desplegament", "Explorar la base de l’homelab defensiu.", links.homelab],
-        ["04", "Verificar el perfil", "Obrir el CV i l’evidència seleccionada.", links.cv],
+        ["01", "Llegir el cas defensiu", "Consulta el problema, la decisió i el resultat datat.", "#flagship-case"],
+        ["02", "Verificar la publicació", "Revisa les evidències v72 i l’abast de les proves (anglès).", cyberDailyRelease.ca],
+        ["03", "Obrir el meu CV", "Consulta la meva experiència, competències i formació.", links.cv],
+        ["04", "Explorar l’homelab", "Opcional: pràctica de monitoratge i triatge.", links.homelab]
       ],
     },
     work: {
@@ -1567,7 +1568,7 @@ export default function Home() {
               <p className="hero-intro">{t.hero.intro}</p>
 
               <div className="hero-actions">
-                <a className="button button-primary" href="#work">
+                <a className="button button-primary" href="#flagship-case">
                   {t.hero.explore} <span aria-hidden="true">→</span>
                 </a>
                 <a
@@ -1638,8 +1639,6 @@ export default function Home() {
             </aside>
           </section>
 
-          <ProfessionalEvidence language={language} />
-
           <section className="proof-path" aria-labelledby="proof-path-title">
             <div className="section-heading compact">
               <p className="eyebrow">{t.scan.eyebrow}</p>
@@ -1651,8 +1650,8 @@ export default function Home() {
                 <li key={number}>
                   <a
                     href={href}
-                    target={href.startsWith("/") ? undefined : "_blank"}
-                    rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
+                    target={/^[/#]/.test(href) ? undefined : "_blank"}
+                    rel={/^[/#]/.test(href) ? undefined : "noopener noreferrer"}
                   >
                     <span>{number}</span>
                     <strong>{title}</strong>
@@ -1675,6 +1674,8 @@ export default function Home() {
                 <article
                   className={`project-card ${project.featured ? "is-featured" : ""}`}
                   key={project.title}
+                  id={project.index === "01" ? "flagship-case" : undefined}
+                  tabIndex={project.index === "01" ? -1 : undefined}
                 >
                   <div className="project-topline">
                     <span>{project.index}</span>
@@ -1698,7 +1699,7 @@ export default function Home() {
                       </figcaption>
                     </figure>
                   ) : null}
-                  <p className="project-summary">{project.summary}</p>
+                  {project.index === "01" ? <CyberDailyLogCase language={language} /> : <p className="project-summary">{project.summary}</p>}
 
                   {"delivery" in project ? (
                     <figure className="delivery-map">
@@ -1726,7 +1727,7 @@ export default function Home() {
                   ) : null}
 
                   {"pipeline" in project ? (
-                    <figure className="project-pipeline">
+                    <details className="cdl-advanced-evidence"><summary>{({ en: "Advanced · pipeline overview", es: "Avanzado · esquema del proceso", ca: "Avançat · esquema del procés" } as const)[language]}</summary><figure className="project-pipeline">
                       <figcaption>{project.pipeline.label}</figcaption>
                       <ol>
                         {project.pipeline.stages.map(([number, title, detail]) => (
@@ -1737,23 +1738,23 @@ export default function Home() {
                           </li>
                         ))}
                       </ol>
-                    </figure>
+                    </figure></details>
                   ) : null}
 
-                  <dl className="project-metrics">
+                  {project.index !== "01" && <dl className="project-metrics">
                     {project.metrics.map(([value, label]) => (
                       <div key={label}>
                         <dt>{value}</dt>
                         <dd>{label}</dd>
                       </div>
                     ))}
-                  </dl>
+                  </dl>}
 
-                  <ul className="project-notes">
+                  {project.index !== "01" && <ul className="project-notes">
                     {project.notes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
-                  </ul>
+                  </ul>}
 
                   <div className="project-actions">
                     <a
@@ -1806,6 +1807,8 @@ export default function Home() {
               ))}
             </div>
           </section>
+
+          <ProfessionalEvidence language={language} />
 
           <section className="section evidence-section" id="evidence" tabIndex={-1}>
             <div className="section-heading evidence-heading">

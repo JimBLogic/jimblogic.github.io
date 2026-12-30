@@ -668,6 +668,8 @@ main section[id] {
   font-size: 11px;
 }
 
+.proof-path li > a[href^="#"] strong::after { content: "↓"; }
+
 .proof-path li p {
   margin: 10px 0 0;
   color: var(--steel);
@@ -2891,3 +2893,17 @@ footer {
 .capability-grid article:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 
 .project-card h3 { overflow-wrap: anywhere; }
+
+/* Proof-first recruiter card: evidence is visible; methodology is optional. */
+.cdl-proof { min-width: 0; color: var(--paper); }
+.cdl-proof :is(h2,h4) { margin-block: .5rem .85rem; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.cdl-proof p, .cdl-proof dd { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.cdl-proof-list { display: grid; gap: .75rem; margin-block: 0 1rem; }
+.cdl-proof-list > div { padding: .8rem 1rem; border-inline-start: 2px solid var(--orange); background: var(--ink-raised); }
+.cdl-proof-list dt { font-weight: 700; margin-bottom: .15rem; }
+.cdl-proof-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block: .75rem; }
+.cdl-proof-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.cdl-proof details, .cdl-advanced-evidence { border: 1px solid var(--rule-bright); border-radius: .5rem; padding: .4rem .8rem; }
+.cdl-proof summary, .cdl-advanced-evidence > summary { cursor: pointer; min-height: 44px; display: list-item; padding-block: .65rem; font-weight: 650; }
+.cdl-proof details[open] p { padding-bottom: .5rem; }
+#flagship-case { scroll-margin-block-start: 1rem; }
