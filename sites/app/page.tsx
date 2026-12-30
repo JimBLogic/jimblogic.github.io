@@ -1565,8 +1565,6 @@ export default function Home() {
                 <em>{t.hero.statementAccent}</em>
               </h1>
 
-              <p className="hero-intro">{t.hero.intro}</p>
-
               <div className="hero-actions">
                 <a className="button button-primary" href="#flagship-case">
                   {t.hero.explore} <span aria-hidden="true">→</span>
@@ -1580,6 +1578,8 @@ export default function Home() {
                   {t.hero.cv} <Arrow />
                 </a>
               </div>
+
+              <p className="hero-intro">{t.hero.intro}</p>
 
               <div className="hero-meta">
                 <p>

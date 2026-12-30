@@ -109,6 +109,12 @@ def journey(browser, origin, width, lang, scheme):
         top_positions = page.locator(".hero-actions a, .proof-path").evaluate_all(
             "(els) => els.map(e => Math.round(e.getBoundingClientRect().top + scrollY))"
         )
+        action_rects = page.locator(".hero-actions a").evaluate_all(
+            "(els) => els.map(e => {const r=e.getBoundingClientRect();return {top:Math.round(r.top+scrollY),bottom:Math.round(r.bottom+scrollY),height:Math.round(r.height)};})"
+        )
+        assert all(r["height"] >= 44 for r in action_rects), action_rects
+        assert all(r["bottom"] <= height for r in action_rects), ("CTA or CV below first viewport", width, lang, action_rects)
+        assert top_positions[2] <= height * (1.5 if width >= 1000 else 2.5), ("proof path too low", width, lang, top_positions)
         start = geometry(page, "home")
         background = page.locator("body").evaluate("(el) => getComputedStyle(el).backgroundColor")
         cta.focus()
@@ -137,7 +143,7 @@ def journey(browser, origin, width, lang, scheme):
         assert not blocked and not bad_local and not errors, (blocked, bad_local, errors)
         return {"width": width, "height": height, "language": lang, "osColorScheme": scheme,
                 "bodyBackground": background, "layouts": [start, end, lab_size],
-                "ctaCvPathTopPx": top_positions,
+                "ctaCvPathTopPx": top_positions, "actionRects": action_rects,
                 "visibleImages": home_images + lab_images,
                 "externalRequests": 0, "localHttpErrors": 0, "pageErrors": 0}
     finally:
