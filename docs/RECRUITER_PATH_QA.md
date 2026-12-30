@@ -55,3 +55,15 @@ The browser check reads the generated `out/` artifact and closes its isolated co
 ## Interpreting failures
 
 A missing browser binary or dependency is an environment failure, not proof of an application bug. A missing CV or case link, changed language state, overflow or unexpected request fails the candidate test. Investigate with the exact viewport/language in the workflow log; do not lower a threshold just to report PASS. The 60-second route is a design intention, not a timed study with human recruiters.
+
+## Additional release checks: internal links and accessibility
+
+After building the static artifact, run `python3 scripts/verify-static-links.py --self-test` (Windows: `py -3 scripts/verify-static-links.py --self-test`). It checks local paths and fragments declared in rendered HTML, including duplicate IDs, without fetching external links or inspecting PDF contents.
+
+The report-only accessibility scan uses the same isolated Playwright environment: `.venv-browser/bin/python scripts/browser-qa-axe.py` (Windows: `.\\.venv-browser\\Scripts\\python.exe scripts/browser-qa-axe.py`). It verifies the pinned official [axe-core 4.11.0](https://github.com/dequelabs/axe-core) npm tarball SHA-512 and extracted JavaScript SHA-256, then scans the trusted local static artifact with external browser requests blocked. No production dependency is added. A successful CI execution means the audit ran, not that every accessibility rule passed.
+
+### Dated audit · 30 December 2026
+
+[Actual CI run](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52818083367) on the already-published application source: 5 exported pages, 243 HTML references inspected, 146 local references including 93 asset references, 18 fragment references, 31 IDs, zero missing targets or duplicate IDs; 95 external references not fetched and two non-HTTP references. One positive fixture and five negative cases passed. These are repeated references, not unique URLs.
+
+Axe-core completed 34 scans (5 routes × 2 widths × 3 languages, plus 4 expanded cases). One distinct confirmed moderate best-practice rule: `landmark-complementary-is-top-level`, repeated in 22 scans / 28 node occurrences (home evidence rail, lab access card and archive boundary). Three incomplete/manual-review rules: `aria-prohibited-attr` (52 occurrences), `color-contrast` (4,282 occurrences; composited backgrounds require review), and `link-in-text-block` (6 occurrences on the privacy route). Total 74 incomplete rule occurrences and 4,340 incomplete node occurrences. These counts repeat the same elements across contexts; they are not unique failures. No confirmed WCAG violation was identified by these selected automated checks, and incomplete results are **not passes**. Next work: clarify nested landmark semantics, review named generic containers, manually check representative backgrounds and privacy link distinction. No change to the deployed version was made during this report-only audit.
