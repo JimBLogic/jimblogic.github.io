@@ -98,3 +98,20 @@ test('native section links retain focusable destinations without replacing brows
   }
   assert.match(home, /<a className="skip-link" href="#main">/);
 });
+
+test('semantic project metadata and crawl summary reflect the public evidence', async () => {
+  const layout = await readFile('app/layout.tsx', 'utf8');
+  const sitemap = await readFile('app/sitemap.ts', 'utf8');
+  const llms = await readFile('public/llms.txt', 'utf8');
+  assert.match(layout, /dateModified: "2026-12-30"/);
+  assert.match(sitemap, /homeLastModified = new Date\("2026-12-30T00:00:00.000Z"\)/);
+  assert.match(layout, /programmingLanguage: \["Python", "TypeScript"\]/);
+  assert.match(layout, /name: "Firmware Integrity Baseline",[\s\S]*?Synthetic data only; no device data is collected.*pending/);
+  assert.match(layout, /name: "BrangeCycle",[\s\S]*?Public beta.*not investment advice/);
+  assert.match(layout, /name: "Austrian Business Cycle Monitor",[\s\S]*?Read-only historical archive/);
+  assert.match(layout, /name: "SatsIsfactory",[\s\S]*?No real funds, product deployment, independent human arbitration or economic viability demonstrated/);
+  assert.match(llms, /Firmware Integrity Baseline: offline Python demo.*No device data is collected.*pending/);
+  assert.match(llms, /Python pipeline and TypeScript dashboard/);
+  assert.match(llms, /ABCM is the read-only historical archive/);
+  for (const source of [layout, sitemap, llms]) assert.doesNotMatch(source, /github\.com\/JimBLogic\/brangecycle|hreflang/i);
+});
