@@ -1,0 +1,32 @@
+Third-party notices — JimBLogic portfolio
+
+Next.js starter template icons (Vercel, Inc.)
+file.svg: https://github.com/vercel/next.js/blob/0197fe2c843eaedd7e39cfef8f8fb9e86351842c/packages/create-next-app/templates/app/ts/public/file.svg
+globe.svg: https://github.com/vercel/next.js/blob/0197fe2c843eaedd7e39cfef8f8fb9e86351842c/packages/create-next-app/templates/app/ts/public/globe.svg
+window.svg: https://github.com/vercel/next.js/blob/0197fe2c843eaedd7e39cfef8f8fb9e86351842c/packages/create-next-app/templates/app/ts/public/window.svg
+Original licence: https://github.com/vercel/next.js/blob/0197fe2c843eaedd7e39cfef8f8fb9e86351842c/license.md
+The three files in public/ are byte-identical (Git blob SHA matches) to these upstream assets, including the duplicate copies in the Sites mirror.
+
+Upstream licence notice, retained without modification:
+
+The MIT License (MIT)
+
+Copyright (c) 2025 Vercel, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

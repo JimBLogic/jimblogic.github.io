@@ -49,6 +49,16 @@ const certificates: Certificate[] = [
   { name: "Web Development with Python", issuer: "IBM", href: "https://www.credly.com/badges/377ba6ff-0d4b-41df-8477-5ba08748c63d" },
 ];
 
+const providerSources = [
+  { name: "UpgradeHub", href: "https://www.upgrade-hub.com/bootcamp/curso-ciberseguridad-hacking-cloud/" },
+  { name: "AWS", href: "https://aws.amazon.com/training/digital/immersive-learning/" },
+  { name: "Mossé Cyber Security Institute", href: "https://www.mosse-institute.com/knowledge-tests/kccs-knowledge-of-cybersecurity-skills.html" },
+  { name: "Cisco Networking Academy", href: "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US" },
+  { name: "Security Blue Team / Centri", href: "https://www.centri.org/training/" },
+  { name: "Cybrary", href: "https://www.cybrary.it/catalog" },
+  { name: "IBM SkillsBuild", href: "https://skillsbuild.org/learning-catalog" },
+] as const;
+
 const copy = {
   en: {
     skip: "Skip to credentials",
@@ -58,6 +68,7 @@ const copy = {
     intro: "A complete, searchable record. Featured credentials come first; every card opens the original PDF, repository evidence or issuer verification page.",
     records: "records",
     issuers: "issuers",
+    providerSources: "Official training providers",
     search: "Search",
     issuer: "Issuer",
     all: "All",
@@ -80,6 +91,7 @@ const copy = {
     intro: "Un registro completo y buscable. Las credenciales destacadas aparecen primero; cada tarjeta abre el PDF original, la evidencia del repositorio o la verificación del emisor.",
     records: "registros",
     issuers: "emisores",
+    providerSources: "Proveedores oficiales de formación",
     search: "Buscar",
     issuer: "Emisor",
     all: "Todos",
@@ -102,6 +114,7 @@ const copy = {
     intro: "Un registre complet i cercable. Les credencials destacades apareixen primer; cada targeta obre el PDF original, l’evidència del repositori o la verificació de l’emissor.",
     records: "registres",
     issuers: "emissors",
+    providerSources: "Proveïdors oficials de formació",
     search: "Cercar",
     issuer: "Emissor",
     all: "Tots",
@@ -163,6 +176,7 @@ export default function CertificationsPage() {
         <p className="cert-eyebrow">{t.eyebrow}</p>
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
+        <p className="cert-provider-links"><strong>{t.providerSources}:</strong>{" "}{providerSources.map((provider, index) => <span key={provider.name}>{index > 0 ? " · " : ""}<a href={provider.href} target="_blank" rel="noopener noreferrer">{provider.name}</a></span>)}</p>
         <p>{careerStatus[language].aws}</p><p>{careerStatus[language].badge}</p>
         <div className="cert-stats"><strong>{certificates.length}</strong><span>{t.records}</span><strong>{issuers.length - 1}</strong><span>{t.issuers}</span></div>
       </header>

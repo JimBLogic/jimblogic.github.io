@@ -82,4 +82,4 @@ The public GitHub repository preserves the source and build instructions. Shared
 
 ## License and reuse
 
-The [MIT License](LICENSE) applies to original portfolio software and its associated technical documentation. Personal CVs, cover letters, photos, certificates, third-party logos, external data and trademarks are not granted an additional license by this repository: retain their applicable rights, attribution and permissions. Do not copy identity or credentials into a fork. Review dependencies under their own licenses.
+The [MIT License](LICENSE) applies to original portfolio software and its associated technical documentation. Personal CVs, cover letters, photos, certificates, third-party logos, external data and trademarks are not granted an additional license by this repository: retain their applicable rights, attribution and permissions. Do not copy identity or credentials into a fork. Review dependencies under their own licenses. See [third-party attribution and notices](docs/THIRD_PARTY_NOTICES.md) for verified asset sources and unresolved rights.
