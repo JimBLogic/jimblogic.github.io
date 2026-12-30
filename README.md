@@ -1,5 +1,7 @@
 # JimBLogic — cybersecurity portfolio
 
+[Español](README.es.md)
+
 **Junior SOC / Blue Team candidate · Threat intelligence · Linux and cloud foundations**
 
 A multilingual (English, Spanish and Catalan) portfolio for Jaime Ramsden de Frutos, with reproducible project documentation, authorised lab practice, verified training evidence and professional background. The project is designed for technical review, not just a list of tools.
@@ -64,11 +66,11 @@ The check runs lint, byte-for-byte shared-source comparison, privacy and profess
 
 | Destination | Status |
 |---|---|
-| [GitHub Pages](https://jimblogic.github.io/) | Canonical production portfolio. Release #121 verified live. |
-| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Public staging / backup (v40), verified against the production release. |
+| [GitHub Pages](https://jimblogic.github.io/) | Canonical production portfolio. Release #123 completed successfully. |
+| [ChatGPT Sites](https://portfolio.jimblogic.chatgpt.site/) | Public staging / backup (v42). |
 | Local/Docker | Portable Next.js static export; [self-hosting guide](docs/DEPLOYMENT.md). |
 
-The public GitHub repository preserves the source and build instructions. Shared application files must match the Sites mirror; hosting adapters remain separate. A commit is not a deployment. **Verified release, 29 December 2026:** [Pages run #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608), with the exact deployed revision at [release.json](https://jimblogic.github.io/release.json). Sites v40 is the matched backup. See the [release procedure](docs/DEPLOYMENT.md), [curation verification record](docs/PORTFOLIO_CURATION_2026-12-29.md), and [previous release record](docs/RELEASE_CANDIDATE_2026-12-29.md).
+The public GitHub repository preserves the source and build instructions. Shared application files must match the Sites mirror; hosting adapters remain separate. A commit is not a deployment. **Historical verified release, 29 December 2026:** [Pages run #121](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52573071608). The matched backup at that time was Sites v40. The live [release.json](https://jimblogic.github.io/release.json) identifies the currently deployed revision. The newer privacy and SEO release of 30 December is recorded by [Pages run #123](https://github.com/JimBLogic/jimblogic.github.io/actions/runs/52714532595), completed successfully, and its matched Sites v42 backup. See the [release procedure](docs/DEPLOYMENT.md), [curation verification record](docs/PORTFOLIO_CURATION_2026-12-29.md), and [previous release record](docs/RELEASE_CANDIDATE_2026-12-29.md).
 
 - [26 December portfolio review and validation](docs/PORTFOLIO_REVIEW_2026-12-26.md)
 - [Architecture and stable public paths](docs/ARCHITECTURE.md)
