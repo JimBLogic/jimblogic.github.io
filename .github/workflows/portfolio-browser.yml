@@ -31,4 +31,5 @@ jobs:
           "$RUNNER_TEMP/portfolio-browser/bin/python" -m pip install playwright==1.62.0
           "$RUNNER_TEMP/portfolio-browser/bin/python" -m playwright install --with-deps chromium
       - name: Verify static artifact via local Chromium only
-        run: "$RUNNER_TEMP/portfolio-browser/bin/python" scripts/browser-qa.py
+        run: |
+          "$RUNNER_TEMP/portfolio-browser/bin/python" scripts/browser-qa.py
