@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 const lastModified = new Date("2026-12-07T00:00:00.000Z");
 const homeLastModified = new Date("2026-12-26T00:00:00.000Z");
 const abcmLastModified = new Date("2026-12-10T00:00:00.000Z");
-const privacyLastModified = new Date("2026-11-16T00:00:00.000Z");
+const privacyLastModified = new Date("2026-12-30T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
