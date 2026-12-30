@@ -93,7 +93,7 @@ const content = {
     },
     hero: {
       name: "Jaime Ramsden de Frutos",
-      role: "Cybersecurity · Ethical Hacking · AWS Cloud",
+      role: "Junior SOC / Blue Team candidate · CTI",
       statementStart: "I turn operational pressure into",
       statementAccent: "documented security practice.",
       intro:
@@ -515,7 +515,7 @@ const content = {
     },
     hero: {
       name: "Jaime Ramsden de Frutos",
-      role: "Ciberseguridad · Hacking Ético · AWS Cloud",
+      role: "Candidato a SOC junior / Blue Team · CTI",
       statementStart: "Convierto presión operativa en",
       statementAccent: "práctica de seguridad documentada.",
       intro:
@@ -937,7 +937,7 @@ const content = {
     },
     hero: {
       name: "Jaime Ramsden de Frutos",
-      role: "Ciberseguretat · Hacking Ètic · AWS Cloud",
+      role: "Candidat a SOC júnior / Blue Team · CTI",
       statementStart: "Converteixo pressió operativa en",
       statementAccent: "pràctica de seguretat documentada.",
       intro:

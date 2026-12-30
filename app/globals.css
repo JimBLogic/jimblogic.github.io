@@ -2946,3 +2946,10 @@ footer {
   .hero .signal-copy small { margin-top: 3px; font-size: 11px; }
   .proof-path { margin-top: 12px; padding-block: 28px; gap: 20px; }
 }
+
+/* Keep action labels readable at narrow effective viewport widths and browser zoom. */
+.hero .hero-actions .button { white-space: normal; overflow-wrap: anywhere; }
+.hero .hero-actions .button span { flex-shrink: 0; }
+@media (max-width: 340px) {
+  .hero .hero-actions { grid-template-columns: minmax(0, 1fr); }
+}

@@ -3,10 +3,10 @@ import { siteUrl } from "@/lib/portfolio-origin";
 import LabPage from "../LabPage";
 
 export const metadata: Metadata = {
-  title: "CyberDailyLog Live Lab",
+  title: "CyberDailyLog Defensive Triage Case Study",
   description:
-    "Explore the live CyberDailyLog intelligence dashboard from the JimBLogic portfolio.",
-  openGraph: { title: "CyberDailyLog Live Lab", url: `${siteUrl}/labs/cyberdailylog/`, type: "website" },
+    "A defensive vulnerability triage case study: source freshness, verified release evidence and limits, with a link to the live CyberDailyLog dashboard.",
+  openGraph: { title: "CyberDailyLog Defensive Triage Case Study", url: `${siteUrl}/labs/cyberdailylog/`, type: "website" },
   alternates: { canonical: "/labs/cyberdailylog/" },
 };
 
