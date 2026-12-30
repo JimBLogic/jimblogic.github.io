@@ -11,6 +11,8 @@ on:
       - 'sites/**'
       - 'scripts/browser-qa.py'
       - 'scripts/browser-qa-secondary.py'
+      - 'scripts/browser-qa-axe.py'
+      - 'scripts/verify-static-links.py'
       - '.github/workflows/portfolio-browser.yml'
 permissions:
   contents: read
@@ -28,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify:mirror
+      - name: Verify static links and fragments
+        run: python3 scripts/verify-static-links.py --self-test
       - name: Install isolated pinned browser dependency
         run: |
           python3 -m venv "$RUNNER_TEMP/portfolio-browser"
@@ -39,3 +43,6 @@ jobs:
       - name: Verify secondary portfolio routes via local Chromium
         run: |
           "$RUNNER_TEMP/portfolio-browser/bin/python" scripts/browser-qa-secondary.py
+      - name: Report-only automated accessibility audit
+        run: |
+          "$RUNNER_TEMP/portfolio-browser/bin/python" scripts/browser-qa-axe.py
