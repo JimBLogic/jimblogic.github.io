@@ -58,3 +58,7 @@ Official references checked:
 - [ChatGPT Sites analytics](https://learn.chatgpt.com/docs/sites/managing-a-site#review-site-analytics)
 - [OpenAI Sites data protection](https://help.openai.com/articles/20001340)
 - [AEPD cookie guidance](https://www.aepd.es/guias/guia-cookies.pdf#page=12)
+
+### Bounded public HTTP response-header observation — 30 December 2026
+
+On the published Sites v41, responses from `/`, `/privacy/` and `/certifications/` included a `Set-Cookie` header for the Cloudflare `__cf_bm` cookie. On the primary GitHub Pages host, the same three checked responses did not include `Set-Cookie`. Only the cookie name and attributes were noted; values were not retained. [Official Cloudflare documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/#__cf_bm-cookie-for-cloudflare-bot-products) describes a bot-protection purpose and expiry following 30 minutes of continuous inactivity. This dated sample is distinct from application-code checks and does not establish other cookies, browser storage behavior or actual infrastructure retention. Provider documentation does not establish a legal exemption for this deployment. No hosting or consent settings were changed.
